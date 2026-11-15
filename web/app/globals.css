@@ -3310,3 +3310,8 @@ tr:last-child td {
     transition: none;
   }
 }
+
+.code-label {
+  font-size: 11px;
+  color: #acb8c9;
+}

@@ -1,6 +1,6 @@
 import { isAdmin } from "@/lib/admin";
 import Link from "next/link";
-import { Database, ChartColumn, ScanLine, ArrowUpRight } from "lucide-react";
+import { Database, ChartColumn, ScanLine, Mic, ArrowUpRight } from "lucide-react";
 import { PageIntro } from "@/components/ui";
 export const metadata = { title: "API 카탈로그" };
 export default async function Apis() {
@@ -30,6 +30,16 @@ export default async function Apis() {
               ready: true,
             },
             {
+              title: "음성 합성 API",
+              desc: "음성 스튜디오에 등록한 목소리로 원고를 WAV·MP3 음성으로 만듭니다. 음성 서버 운영자가 발급한 토큰이 필요합니다.",
+              path: "POST tools.osh.ai.kr/voice-cloning/tts",
+              icon: Mic,
+              ready: true,
+              badge: "웹 도구 API · 토큰 필요",
+              href: "/apis/voice",
+              cta: "사용 방법 보기",
+            },
+            {
               title: "이미지 추론 API",
               desc: "안전보호구 등 현장 이미지의 탐지 결과를 반환할 예정입니다. 실제 모델을 준비 중입니다.",
               path: "POST /inference/v1/image",
@@ -38,12 +48,16 @@ export default async function Apis() {
             },
           ]
             .filter((item) => item.ready || admin)
-            .map(({ title, desc, path, icon: Icon, ready }) => (
+            .map(({ title, desc, path, icon: Icon, ready, ...item }) => (
               <article className="api-card" key={title}>
                 <Icon size={28} />
                 <div>
                   <span className={`badge ${ready ? "teal" : ""}`}>
-                    {ready ? "DEMO · 사용 가능" : "준비 중"}
+                    {"badge" in item
+                      ? item.badge
+                      : ready
+                        ? "DEMO · 사용 가능"
+                        : "준비 중"}
                   </span>
                 </div>
                 <h3>{title}</h3>
@@ -52,10 +66,20 @@ export default async function Apis() {
                   <code>{path}</code>
                 </div>
                 <Link
-                  href={ready ? "/developers" : "/playground"}
+                  href={
+                    "href" in item && item.href
+                      ? item.href
+                      : ready
+                        ? "/developers"
+                        : "/playground"
+                  }
                   className="text-link"
                 >
-                  {ready ? "문서 및 실행" : "준비 현황 보기"}
+                  {"cta" in item
+                    ? item.cta
+                    : ready
+                      ? "문서 및 실행"
+                      : "준비 현황 보기"}
                   <ArrowUpRight size={16} />
                 </Link>
               </article>

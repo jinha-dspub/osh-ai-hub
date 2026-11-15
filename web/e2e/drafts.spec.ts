@@ -37,6 +37,12 @@ test("visitors see working tools without draft cards or navigation", async ({
   await expect(
     page.getByRole("heading", { name: "데이터 카탈로그 API" }),
   ).toBeVisible();
+  await page.getByRole("link", { name: "사용 방법 보기" }).click();
+  await expect(page).toHaveURL(/\/apis\/voice$/);
+  await expect(
+    page.getByRole("heading", { name: "음성 합성 API 사용 안내" }),
+  ).toBeVisible();
+  await expect(page.getByText("Bearer $VOICE_API_TOKEN").first()).toBeVisible();
   await page.goto("/developers");
   await expect(page.locator('a[href^="/account/"]')).toHaveCount(0);
 });
