@@ -11,6 +11,9 @@ test("visitors see working tools without draft cards or navigation", async ({
     page.getByRole("link", { name: "건강검진 확인 바로가기" }),
   ).toBeVisible();
   await expect(
+    page.getByRole("link", { name: "음성 스튜디오 바로가기" }),
+  ).toHaveAttribute("href", "https://tools.osh.ai.kr/voice-cloning/");
+  await expect(
     page.getByRole("link", { name: "COPD 검색 DEMO" }),
   ).toBeVisible();
   for (const text of [

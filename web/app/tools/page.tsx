@@ -80,6 +80,23 @@ export default async function Tools() {
             </a>
           </article>
           <article className="tool-card">
+            <Mic size={29} />
+            <div>
+              <span className="badge">웹 도구 · tools.osh.ai.kr</span>
+            </div>
+            <h3>음성 복제 · Voice AI</h3>
+            <p>
+              스마트폰 녹음으로 본인 목소리를 복제하고 강의·보고서 원고를
+              자연스러운 음성(WAV/MP3)으로 합성합니다.
+            </p>
+            <a
+              href="https://tools.osh.ai.kr/voice-cloning/"
+              className="button secondary"
+            >
+              음성 스튜디오 바로가기 <ArrowUpRight size={14} />
+            </a>
+          </article>
+          <article className="tool-card">
             <HeartPulse size={29} />
             <div>
               <span className="badge">웹 도구 · 연구 참여</span>
