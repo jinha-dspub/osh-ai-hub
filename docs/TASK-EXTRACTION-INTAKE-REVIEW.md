@@ -41,3 +41,19 @@
 2. kcomwel: 표본 재식별 점검(업체명·직위·경위). 필요하면 원문 대목 열을 뺀 판.
 3. ksco8: 통계청 허락 또는 원문 구절을 뺀 판. 그 전에는 `ksco8TasksPublic`을 켜지 않는다(테스트가 막음).
 4. 다운로드를 열 때: `safetybread_apps.PACKAGES`·`upload_safetybread_storage.py`에 slug를 더하고 수식처럼 시작하는 칸을 처리한다.
+
+## 공개 (같은 날, 자료 소유자 결정)
+
+2026-12-10 자료 소유자가 "공개로 올려"라고 정해 네 소개 페이지를 모두 공개했다(`*Public = true`). 라이선스·연구책임자는 여전히 미확인이며 페이지에 그렇게 적었다.
+
+| slug | 소개 | 다운로드 |
+|---|---|---|
+| moel-work-code-action-decomposition | 공개 | 열림: `idx-records`, `full-zip` (버킷 `moel-work-code-action-research`) |
+| ncs-competency-unit-task-extraction | 공개 | 열림: `idx-records`, `idx-documents`, `full-zip` (버킷 `ncs-task-extraction-research`) |
+| kcomwel-occupational-disease-decision-task-extraction | 공개 | **닫음**: 원문 대목의 업체명 재식별 점검 전 |
+| ksco8-explanatory-task-extraction | 공개 | **닫음**: 공공누리 제3유형(변경금지) 원문 구절 포함 |
+
+- 소개 페이지는 통계·설명만 보이고 원문 대목은 보이지 않는다.
+- 업로드할 때 받은 파일은 그대로 두었다. `opendata/<slug>/dataset.json`(복사본)에만 `downloads` 목록을 더했고, 그래서 전체 zip 안의 dataset.json은 받은 것과 그 한 키만 다르다.
+- moel `calc_code_action_relation`의 `=` 33칸은 관계 기호라 그대로 두고 페이지에 적었다. ncs는 수식처럼 시작하는 칸이 0이다.
+- 운영 사이트에서 받은 records.csv의 SHA-256은 패키지 files.csv와 같다(moel `580cb185…`, ncs `15f6ca01…`).

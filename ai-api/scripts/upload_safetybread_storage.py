@@ -6,6 +6,8 @@
     python scripts/upload_safetybread_storage.py ksic-crosswalk
     python scripts/upload_safetybread_storage.py oiics-kosha-source
     python scripts/upload_safetybread_storage.py oiics-field-terms
+    python scripts/upload_safetybread_storage.py moel-work-code-action-decomposition
+    python scripts/upload_safetybread_storage.py ncs-competency-unit-task-extraction
 
 For each dataset: the author's release zip and the index files named in dataset.json
 `downloads` are uploaded byte-for-byte from the serving release (NAS serving/current; for KOSHA
@@ -40,6 +42,8 @@ SOURCES = {
     "ksic-crosswalk": sb.REPO / "opendata/ksic-crosswalk",
     "oiics-kosha-source": sb.REPO / "opendata/oiics-kosha-source",
     "oiics-field-terms": sb.REPO / "opendata/oiics-field-terms",
+    "moel-work-code-action-decomposition": sb.REPO / "opendata/moel-work-code-action-decomposition",
+    "ncs-competency-unit-task-extraction": sb.REPO / "opendata/ncs-competency-unit-task-extraction",
 }
 
 

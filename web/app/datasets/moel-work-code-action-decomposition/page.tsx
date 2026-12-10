@@ -14,7 +14,7 @@ export default async function MoelWorkCodePage() {
       spec={{
         title: "고용노동부 작업코드 행위 분해표",
         version: "2026-12-10.1",
-        badge: "실제 자료 + LLM 가공 · 초안 · 관리자 전용",
+        badge: "실제 자료 + LLM 가공 · 초안",
         intro: (
           <p className="osh-copy">
             고용노동부 산업재해 작업내용 코드 268개의 이름을 행위와 그 밖의
@@ -66,7 +66,21 @@ export default async function MoelWorkCodePage() {
         limits: [
           "라벨은 LLM이 만들었습니다. 사람이 본 178개는 모두 ‘맞음’이었지만 90개는 보지 않았고, 틀린 값이 있을 수 있습니다.",
           "같은 뜻의 다른 낱말(운반·이송 등)은 묶지 않았습니다. 상세정보 부족·기타 코드는 위 코드를 따랐습니다.",
-          "가공물 라이선스와 연구책임자·공개 문의처가 정해지지 않았습니다(패키지 ACCESS.md).",
+          "가공물 라이선스와 연구책임자·공개 문의처가 정해지지 않았습니다(패키지 ACCESS.md). calc_code_action_relation 열의 ‘=’ 33칸은 관계 기호이며 수식이 아닙니다.",
+        ],
+        files: [
+          {
+            label: "분해표",
+            href: "/demo/moel-work-code-action-decomposition/download/idx-records",
+            file: "records.csv",
+            note: "268행 · 15열",
+          },
+          {
+            label: "전체 패키지",
+            href: "/demo/moel-work-code-action-decomposition/download/full-zip",
+            file: "moel-work-code-action-decomposition-2026-12-10.1-full.zip",
+            note: "분해표·열 사전·지시문·품질·이용 조건 문서",
+          },
         ],
       }}
     />

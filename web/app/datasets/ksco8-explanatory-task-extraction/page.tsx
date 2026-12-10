@@ -6,8 +6,9 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "한국표준직업분류 해설서 작업 추출" };
 
 // Counts from the package's QUALITY.md and reports/STATS.json (2026-12-10.1), rechecked against
-// files.csv on intake (docs/TASK-EXTRACTION-INTAKE-REVIEW.md). The package itself is marked
-// 공개 보류 (KOGL type 3, no derivatives), so keep ksco8TasksPublic false until that is resolved.
+// files.csv on intake (docs/TASK-EXTRACTION-INTAKE-REVIEW.md). The package is marked 공개 보류
+// (KOGL type 3, no derivatives): the intro is public at the owner's decision, but the records quote
+// the 해설서, so there is no download until 통계청 permission or a version without quotes.
 export default async function Ksco8TasksPage() {
   if (!ksco8TasksPublic && !(await isAdmin())) notFound();
   return (
@@ -15,7 +16,7 @@ export default async function Ksco8TasksPage() {
       spec={{
         title: "한국표준직업분류 해설서 작업 추출",
         version: "2026-12-10.1",
-        badge: "실제 자료 + LLM 가공 · 공개 보류 · 관리자 전용",
+        badge: "실제 자료 + LLM 가공 · 다운로드 보류",
         intro: (
           <p className="osh-copy">
             한국표준직업분류 8차 해설서의 직무 설명 문장 3,466개에서 작업
@@ -65,7 +66,13 @@ export default async function Ksco8TasksPage() {
             body: "공개하려면 원문 구절을 뺀 판을 만들 수 있는지 검토하는 데 씁니다.",
           },
         ],
-        hold: "이 자료는 패키지에서 ‘공개 보류’로 표시돼 있습니다. 원문 구절이 든 가공본 공개가 공공누리 제3유형의 변경금지와 부딪힐 수 있어, 통계청 허락을 받거나 원문 구절을 뺀 판을 검토한 뒤에 공개를 정합니다.",
+        hold: (
+          <p className="osh-copy">
+            다운로드는 열지 않았습니다. 원문 구절이 든 가공본 배포가 공공누리
+            제3유형의 변경금지와 부딪힐 수 있어, 통계청 허락을 받거나 원문
+            구절을 뺀 판을 만든 뒤에 엽니다.
+          </p>
+        ),
         limits: [
           "라벨은 LLM이 만들었고 사람 정답과 견준 정확도가 없습니다.",
           "원문 대목을 담고 있어 원문 이용 조건(공공누리 제3유형, 변경금지)이 그대로 걸립니다.",

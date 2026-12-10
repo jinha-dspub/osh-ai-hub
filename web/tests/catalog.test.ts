@@ -158,7 +158,7 @@ describe("OIICS field-term candidates visibility", () => {
 });
 
 describe("task-extraction drafts", () => {
-  it("shows the four task-extraction packages to admins only", async () => {
+  it("lists the four task-extraction packages once published", async () => {
     const catalog = await import("../lib/catalog");
     const slugs = (admin: boolean) =>
       catalog.visibleDatasets(admin).map((d) => d.slug);
@@ -175,7 +175,5 @@ describe("task-extraction drafts", () => {
       expect(slugs(true)).toContain(slug);
       expect(slugs(false).includes(slug)).toBe(isPublic);
     }
-    // 공개 보류 in the package itself: must not go public by accident.
-    expect(catalog.ksco8TasksPublic).toBe(false);
   });
 });

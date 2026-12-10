@@ -91,6 +91,23 @@ PACKAGES = {
         "bucket": "oiics-field-terms-research",
         "digest": None,
     },
+    # 표준분류체계 2.0 task-extraction packages (2026-12-10, docs/TASK-EXTRACTION-INTAKE-REVIEW.md):
+    # downloads only, the kit-1.2 package folders as delivered plus a `downloads` list in the
+    # local dataset.json. kcomwel (re-identification) and ksco8 (KOGL type 3) have no downloads.
+    "moel-work-code-action-decomposition": {
+        "title": "고용노동부 작업코드 행위 분해표",
+        "module": None,
+        "version": "2026-12-10.1",
+        "bucket": "moel-work-code-action-research",
+        "digest": None,
+    },
+    "ncs-competency-unit-task-extraction": {
+        "title": "NCS 능력단위 작업 추출",
+        "module": None,
+        "version": "2026-12-10.1",
+        "bucket": "ncs-task-extraction-research",
+        "digest": None,
+    },
 }
 # The packaged templates set margins with inline style attributes; scripts stay 'self' only.
 CSP = (

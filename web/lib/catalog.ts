@@ -729,9 +729,9 @@ export const moelWorkCodeDataset: Dataset = {
   sample: [],
   variables: [],
 };
-// Admin-only draft: the package's ACCESS.md keeps 소개 admin and 다운로드 not_planned until the licence
-// and researcher are settled (docs/TASK-EXTRACTION-INTAKE-REVIEW.md).
-export const moelWorkCodePublic = false;
+// Public at the owner's decision (2026-12-10) with downloads, though the package's ACCESS.md left the
+// licence and researcher undecided (docs/TASK-EXTRACTION-INTAKE-REVIEW.md).
+export const moelWorkCodePublic = true;
 export const kcomwelTasksDataset: Dataset = {
   isReal: true,
   slug: "kcomwel-occupational-disease-decision-task-extraction",
@@ -750,9 +750,9 @@ export const kcomwelTasksDataset: Dataset = {
   sample: [],
   variables: [],
 };
-// Admin-only draft: licence undecided and no re-identification review yet; quoted passages name
-// workplaces (docs/TASK-EXTRACTION-INTAKE-REVIEW.md).
-export const kcomwelTasksPublic = false;
+// Intro public at the owner's decision (2026-12-10); no download until a re-identification review,
+// quoted passages name workplaces (docs/TASK-EXTRACTION-INTAKE-REVIEW.md).
+export const kcomwelTasksPublic = true;
 export const ncsTasksDataset: Dataset = {
   isReal: true,
   slug: "ncs-competency-unit-task-extraction",
@@ -771,9 +771,9 @@ export const ncsTasksDataset: Dataset = {
   sample: [],
   variables: [],
 };
-// Admin-only draft: the package's ACCESS.md keeps 소개 admin and 다운로드 not_planned until the licence
-// and researcher are settled (docs/TASK-EXTRACTION-INTAKE-REVIEW.md).
-export const ncsTasksPublic = false;
+// Public at the owner's decision (2026-12-10) with downloads, though the package's ACCESS.md left the
+// licence and researcher undecided (docs/TASK-EXTRACTION-INTAKE-REVIEW.md).
+export const ncsTasksPublic = true;
 export const ksco8TasksDataset: Dataset = {
   isReal: true,
   slug: "ksco8-explanatory-task-extraction",
@@ -792,9 +792,9 @@ export const ksco8TasksDataset: Dataset = {
   sample: [],
   variables: [],
 };
-// Admin-only: the package is marked 공개 보류 (해설서 is KOGL type 3, no derivatives, and the records
-// quote it) (docs/TASK-EXTRACTION-INTAKE-REVIEW.md).
-export const ksco8TasksPublic = false;
+// Intro public at the owner's decision (2026-12-10); no download: the package is marked 공개 보류
+// (해설서 is KOGL type 3, no derivatives, and the records quote it).
+export const ksco8TasksPublic = true;
 export const familyDesignDataset: Dataset = {
   isReal: true,
   slug: "family-design",

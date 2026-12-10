@@ -7,14 +7,16 @@ import {
 import {
   DatasetPage,
   DatasetSection,
+  Downloads,
   Limits,
   UseCases,
+  type DownloadFile,
   type UseCase,
 } from "@/components/dataset-page";
 
-// Intro-only page for the 표준분류체계 2.0 task-extraction packages (OSH 데이터 제작 키트 1.2).
-// Each package's ACCESS.md sets 소개 draft/admin and 다운로드 not_planned until the licence and
-// the responsible researcher are settled, so there is no download section, only a note.
+// Intro page for the 표준분류체계 2.0 task-extraction packages (OSH 데이터 제작 키트 1.2), public
+// at the owner's decision (2026-12-10). Packages with `files` get signed-link downloads through the
+// /demo gateway; the others show why downloads stay closed (`hold`).
 export type TaskExtractionSpec = {
   title: string;
   version: string;
@@ -27,6 +29,7 @@ export type TaskExtractionSpec = {
   note?: string;
   uses: readonly UseCase[];
   limits: readonly ReactNode[];
+  files?: readonly DownloadFile[];
   hold?: ReactNode;
 };
 
@@ -41,11 +44,14 @@ export function TaskExtractionPage({ spec }: { spec: TaskExtractionSpec }) {
           <p className="osh-help">
             버전 {spec.version} · 표준분류체계 2.0 연구 작업 공간에서 만든 초안
             패키지입니다. 연구책임자·공개 문의처·가공물 라이선스는 아직 정해지지
-            않아 관리자에게만 보입니다.
+            않았습니다.
           </p>
         </>
       }
       stats={spec.stats}
+      actions={
+        spec.files ? [{ label: "데이터 받기", href: "#download" }] : undefined
+      }
     >
       <DataIndex
         lead={spec.lead}
@@ -54,14 +60,18 @@ export function TaskExtractionPage({ spec }: { spec: TaskExtractionSpec }) {
         note={spec.note}
       />
       <UseCases items={spec.uses} />
-      <DatasetSection title="데이터 받기" id="download">
-        <p className="osh-copy">
-          다운로드는 열지 않았습니다. 패키지의 이용 조건(ACCESS.md)이 가공물
-          라이선스와 연구자 정보가 정해질 때까지 다운로드를 계획하지 않는다고
-          적고 있습니다.
-        </p>
-        {spec.hold && <p className="osh-copy">{spec.hold}</p>}
-      </DatasetSection>
+      {spec.files ? (
+        <Downloads groups={[{ files: spec.files }]}>
+          <p className="osh-help">
+            CSV는 UTF-8(BOM 없음)입니다. 행위·대상 등 여러 값은 JSON 배열
+            문자열이고, 코드는 앞자리 0이 있는 문자열이니 텍스트로 읽으세요.
+          </p>
+        </Downloads>
+      ) : (
+        <DatasetSection title="데이터 받기" id="download">
+          {spec.hold}
+        </DatasetSection>
+      )}
       <Limits
         credit={
           <>
