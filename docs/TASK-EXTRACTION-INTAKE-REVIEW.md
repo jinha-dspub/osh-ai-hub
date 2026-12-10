@@ -57,3 +57,10 @@
 - 업로드할 때 받은 파일은 그대로 두었다. `opendata/<slug>/dataset.json`(복사본)에만 `downloads` 목록을 더했고, 그래서 전체 zip 안의 dataset.json은 받은 것과 그 한 키만 다르다.
 - moel `calc_code_action_relation`의 `=` 33칸은 관계 기호라 그대로 두고 페이지에 적었다. ncs는 수식처럼 시작하는 칸이 0이다.
 - 운영 사이트에서 받은 records.csv의 SHA-256은 패키지 files.csv와 같다(moel `580cb185…`, ncs `15f6ca01…`).
+
+## 다운로드 모두 열기 (같은 날, 자료 소유자 결정)
+
+자료 소유자가 "괜찮아 그냥 열어"라고 정해 kcomwel과 ksco8 다운로드도 열었다(`idx-records`, `idx-documents`, `full-zip`; 버킷 `kcomwel-task-extraction-research`, `ksco8-task-extraction-research`). 위험은 페이지에 적었다.
+
+- kcomwel: 재식별 검토 없음. 업체 표시가 든 원문 대목 2,863개. 원문 자체는 공공데이터포털에 공개된 판정서다. ‘- ’ 글머리로 시작하는 26칸(+ ai_note 1칸)은 수식이 아니며 그대로 두었다.
+- ksco8: 패키지가 권고한 ‘공개 보류’(공공누리 제3유형, 변경금지)와 다르게 공개했다는 것을 페이지 한계에 적었다.

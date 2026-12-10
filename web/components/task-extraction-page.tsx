@@ -16,7 +16,7 @@ import {
 
 // Intro page for the 표준분류체계 2.0 task-extraction packages (OSH 데이터 제작 키트 1.2), public
 // at the owner's decision (2026-12-10). Packages with `files` get signed-link downloads through the
-// /demo gateway; the others show why downloads stay closed (`hold`).
+// /demo gateway; a package without them shows why downloads stay closed (`hold`).
 export type TaskExtractionSpec = {
   title: string;
   version: string;

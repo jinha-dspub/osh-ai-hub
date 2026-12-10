@@ -14,7 +14,7 @@ export default async function KcomwelTasksPage() {
       spec={{
         title: "업무상질병 판정서 작업 추출",
         version: "2026-12-10.1",
-        badge: "실제 자료 + LLM 가공 · 초안 · 다운로드 보류",
+        badge: "실제 자료 + LLM 가공 · 초안",
         intro: (
           <p className="osh-copy">
             근로복지공단 업무상질병 판정서 61,566건에서 신청인이 하던 작업
@@ -66,15 +66,29 @@ export default async function KcomwelTasksPage() {
         ],
         limits: [
           "라벨은 LLM이 만들었고 사람 정답과 견준 정확도가 없습니다.",
-          "원문 대목에 사업장 이름·직위·질병 경위가 들어 있습니다. 원문은 원 출처에서 ○○·□□로 가려져 있었지만, 인수 점검에서 ㈜·주식회사 같은 업체 표시가 든 대목이 2,863개 나왔고 재식별 검토는 하지 않았습니다. 공개 전에 재식별 점검이 필요합니다.",
+          "원문 대목에 사업장 이름·직위·질병 경위가 들어 있습니다. 원문은 원 출처에서 ○○·□□로 가려져 있었지만, 인수 점검에서 ㈜·주식회사 같은 업체 표시가 든 대목이 2,863개 나왔고 재식별 검토는 하지 않았습니다. 특정 사업장이나 사람을 찾는 데 쓰지 마세요. 원문 대목 26칸은 ‘- ’ 글머리로 시작해 Excel에서 수식으로 읽힐 수 있으니 텍스트로 여세요.",
           "가공물 라이선스와 연구책임자·공개 문의처가 정해지지 않았습니다(패키지 ACCESS.md).",
         ],
-        hold: (
-          <p className="osh-copy">
-            다운로드는 열지 않았습니다. 원문 대목에 업체 이름이 남아 있을 수
-            있어, 재식별 점검을 마친 뒤에 엽니다.
-          </p>
-        ),
+        files: [
+          {
+            label: "작업",
+            href: "/demo/kcomwel-occupational-disease-decision-task-extraction/download/idx-records",
+            file: "records.csv",
+            note: "309,976행 · 약 201MB",
+          },
+          {
+            label: "문서",
+            href: "/demo/kcomwel-occupational-disease-decision-task-extraction/download/idx-documents",
+            file: "documents.csv",
+            note: "판정서 61,566행",
+          },
+          {
+            label: "전체 패키지",
+            href: "/demo/kcomwel-occupational-disease-decision-task-extraction/download/full-zip",
+            file: "kcomwel-occupational-disease-decision-task-extraction-2026-12-10.1-full.zip",
+            note: "두 표·열 사전·지시문·품질·이용 조건 문서 · 약 48MB",
+          },
+        ],
       }}
     />
   );

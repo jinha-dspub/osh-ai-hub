@@ -93,7 +93,8 @@ PACKAGES = {
     },
     # 표준분류체계 2.0 task-extraction packages (2026-12-10, docs/TASK-EXTRACTION-INTAKE-REVIEW.md):
     # downloads only, the kit-1.2 package folders as delivered plus a `downloads` list in the
-    # local dataset.json. kcomwel (re-identification) and ksco8 (KOGL type 3) have no downloads.
+    # local dataset.json. kcomwel (no re-identification review) and ksco8 (KOGL type 3) opened at
+    # the owner's explicit decision, 2026-12-10.
     "moel-work-code-action-decomposition": {
         "title": "고용노동부 작업코드 행위 분해표",
         "module": None,
@@ -106,6 +107,20 @@ PACKAGES = {
         "module": None,
         "version": "2026-12-10.1",
         "bucket": "ncs-task-extraction-research",
+        "digest": None,
+    },
+    "kcomwel-occupational-disease-decision-task-extraction": {
+        "title": "업무상질병 판정서 작업 추출",
+        "module": None,
+        "version": "2026-12-10.1",
+        "bucket": "kcomwel-task-extraction-research",
+        "digest": None,
+    },
+    "ksco8-explanatory-task-extraction": {
+        "title": "한국표준직업분류 해설서 작업 추출",
+        "module": None,
+        "version": "2026-12-10.1",
+        "bucket": "ksco8-task-extraction-research",
         "digest": None,
     },
 }

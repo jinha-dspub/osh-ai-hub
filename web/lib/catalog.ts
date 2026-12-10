@@ -750,8 +750,8 @@ export const kcomwelTasksDataset: Dataset = {
   sample: [],
   variables: [],
 };
-// Intro public at the owner's decision (2026-12-10); no download until a re-identification review,
-// quoted passages name workplaces (docs/TASK-EXTRACTION-INTAKE-REVIEW.md).
+// Public with downloads at the owner's explicit decision (2026-12-10) although quoted passages name
+// workplaces and no re-identification review was done (docs/TASK-EXTRACTION-INTAKE-REVIEW.md).
 export const kcomwelTasksPublic = true;
 export const ncsTasksDataset: Dataset = {
   isReal: true,
@@ -792,8 +792,8 @@ export const ksco8TasksDataset: Dataset = {
   sample: [],
   variables: [],
 };
-// Intro public at the owner's decision (2026-12-10); no download: the package is marked 공개 보류
-// (해설서 is KOGL type 3, no derivatives, and the records quote it).
+// Public with downloads at the owner's explicit decision (2026-12-10) although the package advised
+// 공개 보류 (해설서 is KOGL type 3, no derivatives, and the records quote it).
 export const ksco8TasksPublic = true;
 export const familyDesignDataset: Dataset = {
   isReal: true,

@@ -8,6 +8,8 @@
     python scripts/upload_safetybread_storage.py oiics-field-terms
     python scripts/upload_safetybread_storage.py moel-work-code-action-decomposition
     python scripts/upload_safetybread_storage.py ncs-competency-unit-task-extraction
+    python scripts/upload_safetybread_storage.py kcomwel-occupational-disease-decision-task-extraction
+    python scripts/upload_safetybread_storage.py ksco8-explanatory-task-extraction
 
 For each dataset: the author's release zip and the index files named in dataset.json
 `downloads` are uploaded byte-for-byte from the serving release (NAS serving/current; for KOSHA
@@ -44,6 +46,9 @@ SOURCES = {
     "oiics-field-terms": sb.REPO / "opendata/oiics-field-terms",
     "moel-work-code-action-decomposition": sb.REPO / "opendata/moel-work-code-action-decomposition",
     "ncs-competency-unit-task-extraction": sb.REPO / "opendata/ncs-competency-unit-task-extraction",
+    "kcomwel-occupational-disease-decision-task-extraction": sb.REPO
+    / "opendata/kcomwel-occupational-disease-decision-task-extraction",
+    "ksco8-explanatory-task-extraction": sb.REPO / "opendata/ksco8-explanatory-task-extraction",
 }
 
 

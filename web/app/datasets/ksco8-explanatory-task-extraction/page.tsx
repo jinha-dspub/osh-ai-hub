@@ -6,9 +6,8 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "한국표준직업분류 해설서 작업 추출" };
 
 // Counts from the package's QUALITY.md and reports/STATS.json (2026-12-10.1), rechecked against
-// files.csv on intake (docs/TASK-EXTRACTION-INTAKE-REVIEW.md). The package is marked 공개 보류
-// (KOGL type 3, no derivatives): the intro is public at the owner's decision, but the records quote
-// the 해설서, so there is no download until 통계청 permission or a version without quotes.
+// files.csv on intake (docs/TASK-EXTRACTION-INTAKE-REVIEW.md). The package was marked 공개 보류
+// (KOGL type 3, no derivatives); downloads opened at the owner's explicit decision, 2026-12-10.
 export default async function Ksco8TasksPage() {
   if (!ksco8TasksPublic && !(await isAdmin())) notFound();
   return (
@@ -16,7 +15,7 @@ export default async function Ksco8TasksPage() {
       spec={{
         title: "한국표준직업분류 해설서 작업 추출",
         version: "2026-12-10.1",
-        badge: "실제 자료 + LLM 가공 · 다운로드 보류",
+        badge: "실제 자료 + LLM 가공 · 초안",
         intro: (
           <p className="osh-copy">
             한국표준직업분류 8차 해설서의 직무 설명 문장 3,466개에서 작업
@@ -61,21 +60,30 @@ export default async function Ksco8TasksPage() {
             title: "다른 작업 추출과 잇기",
             body: "직업분류 코드로 NCS·업무상질병 판정서 작업 추출과 견줍니다.",
           },
+        ],
+        files: [
           {
-            title: "원문 구절 없는 판 검토",
-            body: "공개하려면 원문 구절을 뺀 판을 만들 수 있는지 검토하는 데 씁니다.",
+            label: "작업",
+            href: "/demo/ksco8-explanatory-task-extraction/download/idx-records",
+            file: "records.csv",
+            note: "5,994행 · 약 1.6MB",
+          },
+          {
+            label: "문서",
+            href: "/demo/ksco8-explanatory-task-extraction/download/idx-documents",
+            file: "documents.csv",
+            note: "해설서 문장 3,466행",
+          },
+          {
+            label: "전체 패키지",
+            href: "/demo/ksco8-explanatory-task-extraction/download/full-zip",
+            file: "ksco8-explanatory-task-extraction-2026-12-10.1-full.zip",
+            note: "두 표·열 사전·지시문·품질·이용 조건 문서",
           },
         ],
-        hold: (
-          <p className="osh-copy">
-            다운로드는 열지 않았습니다. 원문 구절이 든 가공본 배포가 공공누리
-            제3유형의 변경금지와 부딪힐 수 있어, 통계청 허락을 받거나 원문
-            구절을 뺀 판을 만든 뒤에 엽니다.
-          </p>
-        ),
         limits: [
           "라벨은 LLM이 만들었고 사람 정답과 견준 정확도가 없습니다.",
-          "원문 대목을 담고 있어 원문 이용 조건(공공누리 제3유형, 변경금지)이 그대로 걸립니다.",
+          "원문 대목을 담고 있어 원문 이용 조건(공공누리 제3유형, 출처표시·변경금지)이 그대로 걸립니다. 패키지는 ‘공개 보류’를 권고했으나 자료 소유자의 결정으로 공개했습니다.",
           "가공물 라이선스와 연구책임자·공개 문의처가 정해지지 않았습니다(패키지 ACCESS.md).",
         ],
       }}

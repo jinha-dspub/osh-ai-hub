@@ -224,10 +224,12 @@ def test_oiics_is_download_only_with_its_own_bucket():
     assert spec["module"] is None and spec["bucket"] == "oiics-kosha-source-research"
     terms = sb.PACKAGES["oiics-field-terms"]
     assert terms["module"] is None and terms["bucket"] == "oiics-field-terms-research"
-    for slug in ("moel-work-code-action-decomposition", "ncs-competency-unit-task-extraction"):
+    for slug in (
+        "moel-work-code-action-decomposition",
+        "ncs-competency-unit-task-extraction",
+        "kcomwel-occupational-disease-decision-task-extraction",
+        "ksco8-explanatory-task-extraction",
+    ):
         assert sb.PACKAGES[slug]["module"] is None
-    # Downloads stay closed for these two (re-identification review; KOGL type 3).
-    assert "kcomwel-occupational-disease-decision-task-extraction" not in sb.PACKAGES
-    assert "ksco8-explanatory-task-extraction" not in sb.PACKAGES
     buckets = [p["bucket"] for p in sb.PACKAGES.values()]
     assert len(buckets) == len(set(buckets))
