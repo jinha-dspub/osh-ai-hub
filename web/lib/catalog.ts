@@ -669,6 +669,27 @@ export const ksicDataset: Dataset = {
 // Public at the owner's decision (2026-12-10); source reuse terms (통계청·국세청·KSIC R package)
 // unconfirmed (docs/KSIC-INTAKE-REVIEW.md).
 export const ksicPublic = true;
+export const oiicsDataset: Dataset = {
+  isReal: true,
+  slug: "oiics-kosha-source",
+  title: "기인물 분류 OIICS–KOSHA 매핑표",
+  description:
+    "미국 OIICS 기인물 코드 1,651개를 KOSHA 기인물 대·중·소분류와 5자리 세분류에 연결한 1,875행 매핑표입니다. 해외와 국내 재해 자료의 기인물을 같은 기준으로 묶어 보세요.",
+  category: "산업재해",
+  format: "CSV",
+  kind: "text",
+  tags: ["OIICS", "기인물", "KOSHA", "재해분류", "매핑표", "코드북"],
+  updated: "2026-12-10",
+  year: 2026,
+  api: false,
+  ai: false,
+  accent: "blue",
+  sample: [],
+  variables: [],
+};
+// Public at the owner's decision (2026-12-10) as a work in progress (보류 142 rows); reuse terms
+// of OIICS and the KOSHA classification unconfirmed (docs/OIICS-KOSHA-INTAKE-REVIEW.md).
+export const oiicsPublic = true;
 export const familyDesignDataset: Dataset = {
   isReal: true,
   slug: "family-design",
@@ -737,6 +758,7 @@ export function visibleDatasets(admin = false): Dataset[] {
     [synonymVocabDataset, synonymVocabPublic],
     [chemregDataset, chemregPublic],
     [ksicDataset, ksicPublic],
+    [oiicsDataset, oiicsPublic],
   ] as const;
   const published = [
     lifeYearsDataset,

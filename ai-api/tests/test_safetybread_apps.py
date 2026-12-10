@@ -217,3 +217,10 @@ def test_ksic_downloads_use_their_own_bucket_and_prefix(tmp_path, monkeypatch):
     assert "/object/sign/ksic-crosswalk-research/" + good in got.headers["location"]
     assert c.get(prefix + "/download/idx-other", headers=HEADERS).status_code == 503
     assert signed == ["object/sign/ksic-crosswalk-research/" + good]
+
+
+def test_oiics_is_download_only_with_its_own_bucket():
+    spec = sb.PACKAGES["oiics-kosha-source"]
+    assert spec["module"] is None and spec["bucket"] == "oiics-kosha-source-research"
+    buckets = [p["bucket"] for p in sb.PACKAGES.values()]
+    assert len(buckets) == len(set(buckets))

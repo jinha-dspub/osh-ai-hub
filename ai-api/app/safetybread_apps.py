@@ -1,5 +1,5 @@
 """Research handoff apps served as packaged under the /demo gateway, plus private object-storage
-downloads for the three 2026-10-06 safetybread datasets and the KSIC crosswalk workbook.
+downloads for the three 2026-10-06 safetybread datasets and the KSIC and OIICS workbooks.
 
 판례 (osh-precedents) and 유사어휘 (osh-synonym-vocab) ship a read-only FastAPI + Jinja2 search
 app whose links are built from the ASGI root_path, so each is mounted at /demo/<slug> from NAS
@@ -70,6 +70,15 @@ PACKAGES = {
         "module": None,
         "version": "2026-09-14",
         "bucket": "ksic-crosswalk-research",
+        "digest": None,
+    },
+    # 임이로's OIICS → KOSHA 기인물 mapping (2026-12-10 intake, docs/OIICS-KOSHA-INTAKE-REVIEW.md):
+    # downloads only, built by scripts/prepare_oiics.py from the workbook's 20261129 sheet.
+    "oiics-kosha-source": {
+        "title": "기인물 분류 OIICS–KOSHA 매핑표",
+        "module": None,
+        "version": "1.0",
+        "bucket": "oiics-kosha-source-research",
         "digest": None,
     },
 }

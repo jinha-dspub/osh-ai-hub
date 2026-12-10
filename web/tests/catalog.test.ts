@@ -136,3 +136,12 @@ describe("KSIC crosswalk visibility", () => {
     expect(slugs(false).includes("ksic-crosswalk")).toBe(ksicPublic);
   });
 });
+
+describe("OIICS–KOSHA mapping visibility", () => {
+  it("lists the OIICS mapping for every visitor once published", async () => {
+    const { visibleDatasets, oiicsPublic } = await import("../lib/catalog");
+    const slugs = (admin: boolean) => visibleDatasets(admin).map((d) => d.slug);
+    expect(slugs(true)).toContain("oiics-kosha-source");
+    expect(slugs(false).includes("oiics-kosha-source")).toBe(oiicsPublic);
+  });
+});

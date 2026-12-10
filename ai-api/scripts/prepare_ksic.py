@@ -56,8 +56,11 @@ def column_index(ref):
     return n - 1
 
 
-def read_workbook(path):
-    """{sheet name: list of rows as lists of str} with dates in DATE_COLUMNS as ISO dates."""
+def read_workbook(path, formulas=False):
+    """{sheet name: list of rows as lists of str} with dates in DATE_COLUMNS as ISO dates.
+
+    A formula cell stops the read unless formulas=True, which takes the value Excel last saved.
+    """
     with zipfile.ZipFile(path) as z:
         shared = []
         if "xl/sharedStrings.xml" in z.namelist():
@@ -74,7 +77,7 @@ def read_workbook(path):
             for row in ElementTree.fromstring(z.read(target)).iter(f"{{{NS['m']}}}row"):
                 values = {}
                 for c in row.findall("m:c", NS):
-                    if c.find("m:f", NS) is not None:
+                    if c.find("m:f", NS) is not None and not formulas:
                         raise ValueError(f"formula cell {c.get('r')} in {sheet.get('name')}")
                     kind, v = c.get("t"), c.find("m:v", NS)
                     if kind == "s":
