@@ -148,9 +148,34 @@ describe("OIICS–KOSHA mapping visibility", () => {
 
 describe("OIICS field-term candidates visibility", () => {
   it("lists the field-term candidates for every visitor once published", async () => {
-    const { visibleDatasets, oiicsTermsPublic } = await import("../lib/catalog");
+    const { visibleDatasets, oiicsTermsPublic } = await import(
+      "../lib/catalog"
+    );
     const slugs = (admin: boolean) => visibleDatasets(admin).map((d) => d.slug);
     expect(slugs(true)).toContain("oiics-field-terms");
     expect(slugs(false).includes("oiics-field-terms")).toBe(oiicsTermsPublic);
+  });
+});
+
+describe("task-extraction drafts", () => {
+  it("shows the four task-extraction packages to admins only", async () => {
+    const catalog = await import("../lib/catalog");
+    const slugs = (admin: boolean) =>
+      catalog.visibleDatasets(admin).map((d) => d.slug);
+    const drafts = [
+      ["moel-work-code-action-decomposition", catalog.moelWorkCodePublic],
+      [
+        "kcomwel-occupational-disease-decision-task-extraction",
+        catalog.kcomwelTasksPublic,
+      ],
+      ["ncs-competency-unit-task-extraction", catalog.ncsTasksPublic],
+      ["ksco8-explanatory-task-extraction", catalog.ksco8TasksPublic],
+    ] as const;
+    for (const [slug, isPublic] of drafts) {
+      expect(slugs(true)).toContain(slug);
+      expect(slugs(false).includes(slug)).toBe(isPublic);
+    }
+    // 공개 보류 in the package itself: must not go public by accident.
+    expect(catalog.ksco8TasksPublic).toBe(false);
   });
 });

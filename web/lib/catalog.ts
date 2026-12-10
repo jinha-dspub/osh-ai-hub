@@ -711,6 +711,90 @@ export const oiicsTermsDataset: Dataset = {
 // Public at the owner's decision (2026-12-10) as unreviewed embedding candidates; the embedding
 // model, the priority rule and the term sources are unconfirmed (docs/OIICS-KOSHA-INTAKE-REVIEW.md).
 export const oiicsTermsPublic = true;
+export const moelWorkCodeDataset: Dataset = {
+  isReal: true,
+  slug: "moel-work-code-action-decomposition",
+  title: "고용노동부 작업코드 행위 분해표",
+  description:
+    "고용노동부 산업재해 작업내용 코드 268개의 이름을 행위·대상·수단·함께 하던 작업·조건으로 나눈 표입니다. 라벨은 LLM이 만들고 178개를 사람이 확인했습니다.",
+  category: "산업재해",
+  format: "CSV",
+  kind: "text",
+  tags: ["작업코드", "고용노동부", "행위", "작업 추출", "LLM 라벨"],
+  updated: "2026-12-10",
+  year: 2026,
+  api: false,
+  ai: false,
+  accent: "blue",
+  sample: [],
+  variables: [],
+};
+// Admin-only draft: the package's ACCESS.md keeps 소개 admin and 다운로드 not_planned until the licence
+// and researcher are settled (docs/TASK-EXTRACTION-INTAKE-REVIEW.md).
+export const moelWorkCodePublic = false;
+export const kcomwelTasksDataset: Dataset = {
+  isReal: true,
+  slug: "kcomwel-occupational-disease-decision-task-extraction",
+  title: "업무상질병 판정서 작업 추출",
+  description:
+    "근로복지공단 업무상질병 판정서 61,566건에서 작업 309,976개를 가려내 행위·대상·수단·공간을 원문 낱말로 적은 자료입니다. 라벨은 LLM 생성입니다.",
+  category: "산업보건",
+  format: "CSV",
+  kind: "text",
+  tags: ["업무상질병", "판정서", "근로복지공단", "작업 추출", "LLM 라벨"],
+  updated: "2026-12-10",
+  year: 2026,
+  api: false,
+  ai: false,
+  accent: "blue",
+  sample: [],
+  variables: [],
+};
+// Admin-only draft: licence undecided and no re-identification review yet; quoted passages name
+// workplaces (docs/TASK-EXTRACTION-INTAKE-REVIEW.md).
+export const kcomwelTasksPublic = false;
+export const ncsTasksDataset: Dataset = {
+  isReal: true,
+  slug: "ncs-competency-unit-task-extraction",
+  title: "NCS 능력단위 작업 추출",
+  description:
+    "NCS 능력단위 문장 30,741개에서 작업 34,270개를 가려내 행위·대상·수단·공간을 원문 낱말로 적은 자료입니다. 라벨은 LLM 생성입니다.",
+  category: "근로환경",
+  format: "CSV",
+  kind: "text",
+  tags: ["NCS", "직무", "능력단위", "작업 추출", "LLM 라벨"],
+  updated: "2026-12-10",
+  year: 2026,
+  api: false,
+  ai: false,
+  accent: "blue",
+  sample: [],
+  variables: [],
+};
+// Admin-only draft: the package's ACCESS.md keeps 소개 admin and 다운로드 not_planned until the licence
+// and researcher are settled (docs/TASK-EXTRACTION-INTAKE-REVIEW.md).
+export const ncsTasksPublic = false;
+export const ksco8TasksDataset: Dataset = {
+  isReal: true,
+  slug: "ksco8-explanatory-task-extraction",
+  title: "한국표준직업분류 해설서 작업 추출",
+  description:
+    "한국표준직업분류 8차 해설서 문장 3,466개에서 작업 5,994개를 가려내 행위·대상·수단·공간을 원문 낱말로 적은 자료입니다. 라벨은 LLM 생성입니다.",
+  category: "근로환경",
+  format: "CSV",
+  kind: "text",
+  tags: ["직업분류", "KSCO", "통계청", "작업 추출", "LLM 라벨"],
+  updated: "2026-12-10",
+  year: 2026,
+  api: false,
+  ai: false,
+  accent: "blue",
+  sample: [],
+  variables: [],
+};
+// Admin-only: the package is marked 공개 보류 (해설서 is KOGL type 3, no derivatives, and the records
+// quote it) (docs/TASK-EXTRACTION-INTAKE-REVIEW.md).
+export const ksco8TasksPublic = false;
 export const familyDesignDataset: Dataset = {
   isReal: true,
   slug: "family-design",
@@ -781,6 +865,10 @@ export function visibleDatasets(admin = false): Dataset[] {
     [ksicDataset, ksicPublic],
     [oiicsDataset, oiicsPublic],
     [oiicsTermsDataset, oiicsTermsPublic],
+    [moelWorkCodeDataset, moelWorkCodePublic],
+    [kcomwelTasksDataset, kcomwelTasksPublic],
+    [ncsTasksDataset, ncsTasksPublic],
+    [ksco8TasksDataset, ksco8TasksPublic],
   ] as const;
   const published = [
     lifeYearsDataset,
