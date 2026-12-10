@@ -132,7 +132,7 @@ export default async function DatasetsPage({
         <div className="catalog-results">
           {(!f.category ||
             f.category === "전체" ||
-            f.category === "산업보건") && (
+            f.category === "산재·직업병") && (
             <div className="info-note teal-note">
               <strong>산재 판정사례 · 7개 질환군</strong>
               <p>61,566개 사례의 질환별 소개·검색·검증 현황을 살펴보세요.</p>

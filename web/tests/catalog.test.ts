@@ -13,7 +13,7 @@ describe("catalog search", () => {
       "occupational-cancer",
     ]);
     expect(
-      filterDatasets({ category: "산업재해", ai: "true", api: "true" }).map(
+      filterDatasets({ category: "산재·직업병", ai: "true", api: "true" }).map(
         (d) => d.slug,
       ),
     ).toEqual(["accident-narratives"]);

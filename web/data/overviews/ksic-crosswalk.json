@@ -1,0 +1,197 @@
+{
+ "slug": "ksic-crosswalk",
+ "version": "2026-09-14",
+ "headline": [
+  {
+   "label": "코드",
+   "value": 8549
+  },
+  {
+   "label": "연계",
+   "value": 9460
+  },
+  {
+   "label": "미연계",
+   "value": 77
+  }
+ ],
+ "charts": [
+  {
+   "id": "sections",
+   "title": "KSIC 11차 대분류별 세세분류 코드 수",
+   "kind": "bar",
+   "unit": "개",
+   "rows": [
+    {
+     "label": "A 농업, 임업 및 어업",
+     "value": 33
+    },
+    {
+     "label": "B 광업",
+     "value": 11
+    },
+    {
+     "label": "C 제조업",
+     "value": 480
+    },
+    {
+     "label": "D 전기, 가스, 증기 및 공기조절 공급업",
+     "value": 10
+    },
+    {
+     "label": "E 수도, 하수 및 폐기물 처리, 원료 재생업",
+     "value": 19
+    },
+    {
+     "label": "F 건설업",
+     "value": 46
+    },
+    {
+     "label": "G 도매 및 소매업",
+     "value": 186
+    },
+    {
+     "label": "H 운수 및 창고업",
+     "value": 47
+    },
+    {
+     "label": "I 숙박 및 음식점업",
+     "value": 30
+    },
+    {
+     "label": "J 정보통신업",
+     "value": 45
+    },
+    {
+     "label": "K 금융 및 보험업",
+     "value": 29
+    },
+    {
+     "label": "L 부동산업",
+     "value": 12
+    },
+    {
+     "label": "M 전문, 과학 및 기술 서비스업",
+     "value": 50
+    },
+    {
+     "label": "N 사업시설 관리, 사업 지원 및 임대 서비스업",
+     "value": 32
+    },
+    {
+     "label": "O 공공행정, 국방 및 사회보장 행정",
+     "value": 28
+    },
+    {
+     "label": "P 교육 서비스업",
+     "value": 33
+    },
+    {
+     "label": "Q 보건업 및 사회복지 서비스업",
+     "value": 25
+    },
+    {
+     "label": "R 예술, 스포츠 및 여가관련 서비스업",
+     "value": 43
+    },
+    {
+     "label": "S 협회 및 단체, 수리 및 기타 개인 서비스업",
+     "value": 41
+    },
+    {
+     "label": "T 가구 내 고용활동 및 달리 분류되지 않은 자가소비 생산활동",
+     "value": 3
+    },
+    {
+     "label": "U 국제 및 외국기관",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": "연계 대응유형별 연계 수",
+   "kind": "bar",
+   "unit": "건",
+   "rows": [
+    {
+     "label": "1:1",
+     "value": 5757
+    },
+    {
+     "label": "N:1",
+     "value": 1545
+    },
+    {
+     "label": "1:N",
+     "value": 1328
+    },
+    {
+     "label": "N:M",
+     "value": 753
+    },
+    {
+     "label": "미연계",
+     "value": 77
+    }
+   ],
+   "note": "1:1은 코드 하나가 하나로, N:M은 여러 코드가 여러 코드로 이어진 경우입니다."
+  },
+  {
+   "id": "pairs",
+   "title": "어느 판에서 어느 판으로 이었나",
+   "kind": "bar",
+   "unit": "건",
+   "rows": [
+    {
+     "label": "KSIC 9차 → KSIC 10차",
+     "value": 2369
+    },
+    {
+     "label": "KSIC 10차 → KSIC 11차",
+     "value": 2081
+    },
+    {
+     "label": "국세청 업종코드 2019년 귀속(개편 후) → KSIC 11차",
+     "value": 1737
+    },
+    {
+     "label": "국세청 업종코드 2019년 귀속(개편 후) → KSIC 10차",
+     "value": 1684
+    },
+    {
+     "label": "국세청 업종코드 2018년 귀속(개편 전) → 국세청 업종코드 2019년 귀속(개편 후)",
+     "value": 1589
+    }
+   ]
+  },
+  {
+   "id": "levels",
+   "title": "KSIC 11차 분류 단계별 코드 수",
+   "kind": "bar",
+   "unit": "개",
+   "rows": [
+    {
+     "label": "대분류",
+     "value": 21
+    },
+    {
+     "label": "중분류",
+     "value": 77
+    },
+    {
+     "label": "소분류",
+     "value": 234
+    },
+    {
+     "label": "세분류",
+     "value": 501
+    },
+    {
+     "label": "세세분류",
+     "value": 1205
+    }
+   ]
+  }
+ ]
+}

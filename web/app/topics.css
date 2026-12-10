@@ -1,0 +1,7 @@
+/* Home 분야 tiles: eight categories since 2026-12-10, so four per row above the phone layout
+   (globals.css keeps six per row and three on phones). */
+@media (min-width: 641px) {
+  .topic-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

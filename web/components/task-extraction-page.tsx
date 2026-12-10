@@ -30,6 +30,8 @@ export type TaskExtractionSpec = {
   uses: readonly UseCase[];
   limits: readonly ReactNode[];
   files?: readonly DownloadFile[];
+  /** 한눈에 보기 page (precomputed counts). */
+  overview?: string;
   hold?: ReactNode;
 };
 
@@ -49,9 +51,12 @@ export function TaskExtractionPage({ spec }: { spec: TaskExtractionSpec }) {
         </>
       }
       stats={spec.stats}
-      actions={
-        spec.files ? [{ label: "데이터 받기", href: "#download" }] : undefined
-      }
+      actions={[
+        ...(spec.files ? [{ label: "데이터 받기", href: "#download" }] : []),
+        ...(spec.overview
+          ? [{ label: "한눈에 보기", href: spec.overview, secondary: true }]
+          : []),
+      ]}
     >
       <DataIndex
         lead={spec.lead}

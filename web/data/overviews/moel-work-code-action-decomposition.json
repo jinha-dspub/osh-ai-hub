@@ -1,0 +1,164 @@
+{
+ "slug": "moel-work-code-action-decomposition",
+ "version": "2026-12-10.1",
+ "headline": [
+  {
+   "label": "코드",
+   "value": 268
+  },
+  {
+   "label": "사람 확인 ‘맞음’",
+   "value": 178
+  },
+  {
+   "label": "안 봄",
+   "value": 90
+  }
+ ],
+ "charts": [
+  {
+   "id": "top",
+   "title": "맨 위 분류별 코드 수",
+   "kind": "bar",
+   "unit": "개",
+   "rows": [
+    {
+     "label": "# 해당없음",
+     "value": 1
+    },
+    {
+     "label": "0 물체의 가공, 취급작업",
+     "value": 61
+    },
+    {
+     "label": "1 물체의 연결·조립, 설치·해체작업",
+     "value": 35
+    },
+    {
+     "label": "2 운반, 상·하역 및 운반기계, 차량 등의 운전작업",
+     "value": 32
+    },
+    {
+     "label": "3 기계기구, 설비의 설치·해체 및 보전작업",
+     "value": 43
+    },
+    {
+     "label": "4 그 밖의 건설관련 작업",
+     "value": 35
+    },
+    {
+     "label": "5 채광, 벌목 등의 작업",
+     "value": 22
+    },
+    {
+     "label": "6 행정, 의료 등 서비스작업",
+     "value": 20
+    },
+    {
+     "label": "7 청소 및 부가적 작업",
+     "value": 15
+    },
+    {
+     "label": "9 기타 작업",
+     "value": 3
+    },
+    {
+     "label": "Z 분류불능",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "relation",
+   "title": "코드 이름과 행위의 관계",
+   "kind": "bar",
+   "unit": "개",
+   "rows": [
+    {
+     "label": "행위 여럿을 묶음",
+     "value": 133
+    },
+    {
+     "label": "행위에 대상·조건이 붙음",
+     "value": 97
+    },
+    {
+     "label": "행위 하나",
+     "value": 33
+    },
+    {
+     "label": "행위 없음",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "actions",
+   "title": "가장 많이 나온 행위",
+   "kind": "bar",
+   "unit": "코드",
+   "rows": [
+    {
+     "label": "설치",
+     "value": 30
+    },
+    {
+     "label": "해체",
+     "value": 29
+    },
+    {
+     "label": "운전",
+     "value": 20
+    },
+    {
+     "label": "운반",
+     "value": 12
+    },
+    {
+     "label": "상하역",
+     "value": 10
+    },
+    {
+     "label": "채굴",
+     "value": 10
+    },
+    {
+     "label": "조립",
+     "value": 9
+    },
+    {
+     "label": "보전",
+     "value": 8
+    },
+    {
+     "label": "청소",
+     "value": 8
+    },
+    {
+     "label": "용접",
+     "value": 8
+    },
+    {
+     "label": "연결",
+     "value": 7
+    },
+    {
+     "label": "벌목",
+     "value": 7
+    },
+    {
+     "label": "의료",
+     "value": 7
+    },
+    {
+     "label": "절단",
+     "value": 6
+    },
+    {
+     "label": "절삭",
+     "value": 6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "slug": "oiics-field-terms",
+ "version": "1.0",
+ "headline": [
+  {
+   "label": "용어 묶음",
+   "value": 22222
+  },
+  {
+   "label": "후보 행",
+   "value": 111110
+  },
+  {
+   "label": "1순위에 나온 OIICS 코드",
+   "value": 1026
+  }
+ ],
+ "charts": [
+  {
+   "id": "division",
+   "title": "1순위 후보가 속한 OIICS 대분류",
+   "kind": "bar",
+   "unit": "묶음",
+   "rows": [
+    {
+     "label": "구조물 및 표면",
+     "value": 4259
+    },
+    {
+     "label": "부품 및 자재",
+     "value": 4044
+    },
+    {
+     "label": "기계",
+     "value": 3280
+    },
+    {
+     "label": "공구, 기구 및 장비",
+     "value": 2189
+    },
+    {
+     "label": "용기, 가구, 비품",
+     "value": 1841
+    },
+    {
+     "label": "동물, 식물, 사람 등",
+     "value": 1803
+    },
+    {
+     "label": "차량",
+     "value": 1638
+    },
+    {
+     "label": "화학물질 및 유해물질",
+     "value": 1614
+    },
+    {
+     "label": "안전 및 환경 요인·조건",
+     "value": 1554
+    }
+   ]
+  },
+  {
+   "id": "spread",
+   "title": "후보 5개가 몇 개 대분류에 흩어져 있나",
+   "kind": "bar",
+   "unit": "묶음",
+   "rows": [
+    {
+     "label": "1개",
+     "value": 2037
+    },
+    {
+     "label": "2개",
+     "value": 6118
+    },
+    {
+     "label": "3개",
+     "value": 8399
+    },
+    {
+     "label": "4개",
+     "value": 4757
+    },
+    {
+     "label": "5개",
+     "value": 911
+    }
+   ],
+   "note": "1이면 다섯 후보가 한 대분류에 모였고, 5면 모두 다른 대분류입니다. 모였다고 맞는다는 뜻은 아닙니다."
+  },
+  {
+   "id": "top",
+   "title": "1순위로 가장 자주 나온 OIICS 코드",
+   "kind": "bar",
+   "unit": "묶음",
+   "rows": [
+    {
+     "label": "62 건물",
+     "value": 595
+    },
+    {
+     "label": "8 차량",
+     "value": 430
+    },
+    {
+     "label": "9345 타인과 근접한 근로자 작업 공간",
+     "value": 298
+    },
+    {
+     "label": "621 산업용 건물",
+     "value": 275
+    },
+    {
+     "label": "661 계단, 다층 표면",
+     "value": 261
+    },
+    {
+     "label": "5732 환자",
+     "value": 245
+    },
+    {
+     "label": "2224 테이블, 책상, 작업대",
+     "value": 238
+    },
+    {
+     "label": "6385 우편함",
+     "value": 237
+    },
+    {
+     "label": "42 건축 자재",
+     "value": 207
+    },
+    {
+     "label": "2222 의자, 1인용 좌석",
+     "value": 206
+    },
+    {
+     "label": "3 기계",
+     "value": 202
+    },
+    {
+     "label": "3431 엘리베이터",
+     "value": 198
+    },
+    {
+     "label": "4244 실내 바닥재",
+     "value": 161
+    },
+    {
+     "label": "662 시공된 표면",
+     "value": 157
+    },
+    {
+     "label": "642 배관 시스템",
+     "value": 154
+    }
+   ]
+  },
+  {
+   "id": "priority",
+   "title": "검수 우선순위",
+   "kind": "bar",
+   "unit": "묶음",
+   "rows": [
+    {
+     "label": "HIGH",
+     "value": 18566
+    },
+    {
+     "label": "MEDIUM",
+     "value": 3240
+    },
+    {
+     "label": "LOW",
+     "value": 416
+    }
+   ]
+  }
+ ]
+}

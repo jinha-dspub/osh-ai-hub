@@ -6,8 +6,9 @@ import {
   HeartPulse,
   Factory,
   FlaskConical,
-  PersonStanding,
-  Clock3,
+  Scale,
+  Building2,
+  Camera,
   Database,
   Braces,
   Layers3,
@@ -17,13 +18,16 @@ import {
 import { visibleDatasets } from "@/lib/catalog";
 import { isAdmin } from "@/lib/admin";
 import { SearchForm, SectionHeading, DatasetCard } from "@/components/ui";
+import "./topics.css";
 const topics = [
-  { name: "산업재해", icon: HardHat },
-  { name: "산업보건", icon: HeartPulse },
-  { name: "작업환경", icon: Factory },
-  { name: "근로환경", icon: Clock3 },
+  { name: "분류·코드·용어", icon: Layers3 },
+  { name: "작업·직무", icon: HardHat },
+  { name: "산재·직업병", icon: HeartPulse },
+  { name: "법령·판례·지침", icon: Scale },
+  { name: "기업·기관·정책", icon: Building2 },
   { name: "화학물질", icon: FlaskConical },
-  { name: "인간공학", icon: PersonStanding },
+  { name: "작업환경·건강", icon: Factory },
+  { name: "이미지·AI 학습", icon: Camera },
 ];
 export default async function Home() {
   const admin = await isAdmin();

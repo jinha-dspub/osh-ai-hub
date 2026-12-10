@@ -26,7 +26,7 @@ test("catalog filters preserve URL and empty results can be reset", async ({
   page,
 }) => {
   await page.goto("/datasets");
-  await page.getByRole("radio", { name: "산업보건" }).check();
+  await page.getByRole("radio", { name: "산재·직업병" }).check();
   await page.getByRole("button", { name: "필터 적용" }).click();
   await expect(page).toHaveURL(/category=/);
   await expect(page.locator(".dataset-card")).toHaveCount(2);

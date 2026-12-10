@@ -14,6 +14,7 @@ export default async function MoelWorkCodePage() {
       spec={{
         title: "고용노동부 작업코드 행위 분해표",
         version: "2026-12-10.1",
+        overview: "/datasets/moel-work-code-action-decomposition/overview",
         badge: "실제 자료 + LLM 가공 · 초안",
         intro: (
           <p className="osh-copy">

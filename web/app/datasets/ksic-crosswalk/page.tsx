@@ -131,7 +131,14 @@ export default async function KsicPage() {
         </>
       }
       stats="코드 8,549개(KSIC 6,016 · 국세청 2,533) · 연계 9,460행 · 개정연혁 12행"
-      actions={[{ label: "데이터 받기", href: "#download" }]}
+      actions={[
+        { label: "데이터 받기", href: "#download" },
+        {
+          label: "한눈에 보기",
+          href: "/datasets/ksic-crosswalk/overview",
+          secondary: true,
+        },
+      ]}
     >
       <DataIndex
         lead="통계청 해설서·항목표와 국세청 연계표를 대조해 만든 엑셀 하나를 표 세 개로 나눴습니다. 코드는 분류체계명 + 버전 + 분류코드로 구분합니다."

@@ -77,13 +77,20 @@ export default async function OiicsTermsPage() {
           <p className="osh-help">
             제작 임이로 · 버전 1.0(시트 embeding1.0) · 검수 전 후보 목록입니다.
             KOSHA 기인물 분류로 옮기려면{" "}
-            <Link href="/datasets/oiics-kosha-source">OIICS–KOSHA 매핑표</Link>와 OIICS
-            코드로 이어 붙이세요.
+            <Link href="/datasets/oiics-kosha-source">OIICS–KOSHA 매핑표</Link>
+            와 OIICS 코드로 이어 붙이세요.
           </p>
         </>
       }
       stats="111,110행 · 용어 묶음 22,222개 · 묶음마다 후보 5개 · 검수 우선순위 HIGH 18,566 · MEDIUM 3,240 · LOW 416묶음"
-      actions={[{ label: "데이터 받기", href: "#download" }]}
+      actions={[
+        { label: "데이터 받기", href: "#download" },
+        {
+          label: "한눈에 보기",
+          href: "/datasets/oiics-field-terms/overview",
+          secondary: true,
+        },
+      ]}
     >
       <DataIndex
         lead="엑셀 시트(embeding1.0) 하나를 CSV로 옮겼습니다. 한 용어 묶음이 후보 순위 1–5의 다섯 행으로 나옵니다."
@@ -125,10 +132,10 @@ export default async function OiicsTermsPage() {
         }
       >
         <p className="osh-copy">
-          모든 후보가 임베딩 유사도로 만든 기계 후보이고 검수되지 않았습니다. 1순위
-          후보도 틀린 경우가 많습니다(예: ‘솥단지’ 1순위가 ‘체인’). 어떤
-          임베딩 모델을 썼는지, ‘검수 우선순위’를 어떻게 정했는지는 아직 확인하지
-          못했습니다. Hub는 후보의 정확도를 재지 않았습니다.
+          모든 후보가 임베딩 유사도로 만든 기계 후보이고 검수되지 않았습니다.
+          1순위 후보도 틀린 경우가 많습니다(예: ‘솥단지’ 1순위가 ‘체인’). 어떤
+          임베딩 모델을 썼는지, ‘검수 우선순위’를 어떻게 정했는지는 아직
+          확인하지 못했습니다. Hub는 후보의 정확도를 재지 않았습니다.
         </p>
         <p className="osh-copy">
           작업본에서 바꾼 것: 숫자로 저장된 group_id·OIICS 코드·후보 순위를

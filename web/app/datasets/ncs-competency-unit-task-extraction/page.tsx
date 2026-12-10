@@ -14,6 +14,7 @@ export default async function NcsTasksPage() {
       spec={{
         title: "NCS 능력단위 작업 추출",
         version: "2026-12-10.1",
+        overview: "/datasets/ncs-competency-unit-task-extraction/overview",
         badge: "실제 자료 + LLM 가공 · 초안",
         intro: (
           <p className="osh-copy">

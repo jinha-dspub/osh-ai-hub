@@ -1,0 +1,163 @@
+/* 한눈에 보기 charts (components/dataset-overview.tsx). Tokens from design/osh-family. */
+.osh-app .ov-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 24px 0 32px;
+  padding: 0;
+  list-style: none;
+}
+.osh-app .ov-tiles li {
+  padding: 16px 20px;
+  background: var(--osh-surface);
+  border: 1px solid var(--osh-line);
+  border-radius: var(--osh-radius-card);
+}
+.osh-app .ov-tiles strong {
+  display: block;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--osh-ink);
+}
+.osh-app .ov-tiles span {
+  font-size: 14px;
+  color: var(--osh-muted);
+}
+
+.osh-app .ov-bars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.osh-app .ov-bars li {
+  display: grid;
+  grid-template-columns: minmax(120px, 34%) 1fr 96px;
+  align-items: center;
+  gap: 12px;
+  min-height: 28px;
+  border-radius: 4px;
+}
+.osh-app .ov-bars li:hover {
+  background: var(--osh-primary-soft);
+}
+.osh-app .ov-label {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.osh-app .ov-track {
+  display: block;
+  height: 14px;
+}
+.osh-app .ov-bar {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: var(--osh-primary);
+  border-radius: 0 4px 4px 0;
+}
+.osh-app .ov-value {
+  font-size: 14px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--osh-ink);
+}
+
+.osh-app .ov-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--osh-line);
+  border-radius: var(--osh-radius-card);
+  background: var(--osh-surface);
+}
+.osh-app .ov-heat {
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.osh-app .ov-heat th {
+  font-weight: 500;
+  color: var(--osh-ink);
+  background: var(--osh-surface);
+}
+.osh-app .ov-heat thead th {
+  vertical-align: bottom;
+  height: 120px;
+  padding: 4px;
+}
+.osh-app .ov-heat thead th span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  max-height: 116px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.osh-app .ov-heat tbody th {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  padding: 4px 8px;
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.osh-app .ov-heat td {
+  min-width: 44px;
+  height: 32px;
+  text-align: center;
+  background: var(--osh-paper);
+  border-radius: 3px;
+}
+.osh-app .ov-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--osh-muted);
+  margin-top: 8px;
+}
+.osh-app .ov-legend i {
+  width: 20px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.osh-app .ov-table {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.osh-app .ov-table summary {
+  cursor: pointer;
+  color: var(--osh-primary);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.osh-app .ov-table table {
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+.osh-app .ov-table th,
+.osh-app .ov-table td {
+  border-bottom: 1px solid var(--osh-line);
+  padding: 6px 12px;
+  text-align: left;
+}
+.osh-app .ov-table td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .osh-app .ov-bars li {
+    grid-template-columns: 1fr 80px;
+    gap: 4px 8px;
+  }
+  .osh-app .ov-label {
+    grid-column: 1 / -1;
+  }
+}

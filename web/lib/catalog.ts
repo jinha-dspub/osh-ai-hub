@@ -1,11 +1,13 @@
 export const categories = [
   "전체",
-  "산업재해",
-  "산업보건",
-  "작업환경",
-  "근로환경",
+  "분류·코드·용어",
+  "작업·직무",
+  "산재·직업병",
+  "법령·판례·지침",
+  "기업·기관·정책",
   "화학물질",
-  "인간공학",
+  "작업환경·건강",
+  "이미지·AI 학습",
   "디자인 리소스",
   "데이터 제작 가이드",
 ] as const;
@@ -46,7 +48,7 @@ export const datasets: Dataset[] = [
     title: "업종별 산업재해 발생 현황",
     description:
       "연도와 업종에 따라 산업재해 데이터를 탐색하는 통계형 데이터 예제입니다.",
-    category: "산업재해",
+    category: "산재·직업병",
     format: "CSV",
     kind: "statistics",
     tags: ["산업재해", "업종별", "시계열"],
@@ -63,7 +65,7 @@ export const datasets: Dataset[] = [
     title: "업종별 직업성 암 분석 데이터",
     description:
       "업종별 암발생 분석과 연구 활용 흐름을 살펴보는 가상 집계 자료입니다.",
-    category: "산업보건",
+    category: "산재·직업병",
     format: "CSV",
     kind: "statistics",
     tags: ["직업성 암", "SIR", "코호트"],
@@ -89,7 +91,7 @@ export const datasets: Dataset[] = [
     title: "건설현장 안전보호구 이미지",
     description:
       "안전모와 안전조끼 탐지에 필요한 이미지 데이터 구조와 라벨 정보를 소개합니다.",
-    category: "산업재해",
+    category: "이미지·AI 학습",
     format: "IMAGE",
     kind: "image",
     tags: ["안전모", "PPE", "객체 탐지"],
@@ -117,7 +119,7 @@ export const datasets: Dataset[] = [
     title: "작업환경 유해인자 측정 자료",
     description:
       "작업환경의 소음과 유해인자 측정 결과를 표현하는 샘플 메타데이터입니다.",
-    category: "작업환경",
+    category: "작업환경·건강",
     format: "CSV",
     kind: "statistics",
     tags: ["작업환경측정", "소음", "노출"],
@@ -140,7 +142,7 @@ export const datasets: Dataset[] = [
     slug: "working-conditions",
     title: "근로환경조사 연구용 샘플",
     description: "근로시간과 작업 조건을 탐색하는 합성 설문 데이터입니다.",
-    category: "근로환경",
+    category: "작업환경·건강",
     format: "CSV",
     kind: "statistics",
     tags: ["근로시간", "설문", "합성 데이터"],
@@ -164,7 +166,7 @@ export const datasets: Dataset[] = [
     title: "재해 사례 텍스트 데이터",
     description:
       "재해 발생 상황을 분류하고 분석하는 AI 학습용 합성 텍스트입니다.",
-    category: "산업재해",
+    category: "산재·직업병",
     format: "JSON",
     kind: "text",
     tags: ["사례 분석", "텍스트", "추락"],
@@ -216,7 +218,7 @@ export const datasets: Dataset[] = [
     title: "작업 자세 분류 데이터",
     description:
       "작업 자세의 라벨과 분류 체계를 탐색하는 AI 데이터 구성 예제입니다.",
-    category: "인간공학",
+    category: "작업환경·건강",
     format: "JSON",
     kind: "text",
     tags: ["작업 자세", "근골격계", "분류"],
@@ -240,7 +242,7 @@ export const datasets: Dataset[] = [
     title: "화재·연기 탐지 이미지",
     description:
       "화재와 연기 탐지 모델의 학습 데이터 구성을 설명하는 메타데이터입니다.",
-    category: "산업재해",
+    category: "이미지·AI 학습",
     format: "IMAGE",
     kind: "image",
     tags: ["화재", "연기", "객체 탐지"],
@@ -264,7 +266,7 @@ export const datasets: Dataset[] = [
     title: "특수건강진단 집계 샘플",
     description:
       "개인 정보 없이 집계 자료의 제공 방식을 살펴보는 합성 통계 예제입니다.",
-    category: "산업보건",
+    category: "작업환경·건강",
     format: "CSV",
     kind: "statistics",
     tags: ["건강진단", "집계", "합성 데이터"],
@@ -287,7 +289,7 @@ export const datasets: Dataset[] = [
     title: "지게차 작업환경 이미지",
     description:
       "사람과 지게차가 함께 있는 작업 장면의 라벨 구조를 소개합니다.",
-    category: "산업재해",
+    category: "이미지·AI 학습",
     format: "IMAGE",
     kind: "image",
     tags: ["지게차", "충돌", "객체 탐지"],
@@ -311,7 +313,7 @@ export const datasets: Dataset[] = [
     title: "작업장 소음 시계열 샘플",
     description:
       "시간대에 따른 소음 측정 흐름을 살펴보는 합성 센서 자료입니다.",
-    category: "작업환경",
+    category: "작업환경·건강",
     format: "CSV",
     kind: "statistics",
     tags: ["소음", "센서", "시계열"],
@@ -390,7 +392,7 @@ export const copdDataset: Dataset = {
   title: "COPD 산재 판정 사례",
   description:
     "COPD 2,049개 사례의 원문·가공 라벨·측정치·근무시간을 함께 확인합니다.",
-  category: "산업보건",
+  category: "산재·직업병",
   format: "CSV",
   kind: "text",
   tags: ["COPD", "만성폐쇄성폐질환", "산재 판정"],
@@ -408,7 +410,7 @@ export const sanjeDataset: Dataset = {
   title: "산재 판정사례",
   description:
     "COPD·뇌심혈관·암·감염성질환·난청·근골격계·기타 7개 질환군의 61,566개 사례를 살펴봅니다. 연구자 윤진하 · 연세대학교 산업보건연구소.",
-  category: "산업보건",
+  category: "산재·직업병",
   format: "CSV",
   kind: "text",
   tags: [
@@ -436,7 +438,7 @@ export const oshmasterDataset: Dataset = {
   title: "산업안전보건 표준분류 마스터",
   description:
     "19개 표준 식별자의 원 코드 98,638개와 동의어·판본별 계층을 탐색합니다. 질병·직업·산업·유해인자 분류를 연구자료에 연결하세요.",
-  category: "산업보건",
+  category: "분류·코드·용어",
   format: "CSV",
   kind: "text",
   tags: [
@@ -463,7 +465,7 @@ export const lanyardDataset: Dataset = {
   title: "안전대 체결 라벨링 데이터셋",
   description:
     "공사현장 사진에서 안전대 죔줄이 구조물에 걸려 있는지 판정합니다. AIHub 공사현장 안전장비 사진으로 학습한 검출기·형태 규칙과 Claude 확인을 결합했습니다.",
-  category: "산업재해",
+  category: "이미지·AI 학습",
   format: "IMAGE",
   kind: "image",
   tags: ["안전대", "죔줄", "추락", "PPE", "보호구", "이미지 판정"],
@@ -483,7 +485,7 @@ export const supportProgramsDataset: Dataset = {
   title: "안전보건 지원사업 요건",
   description:
     "산업안전보건 지원사업 114건의 규모·업종·지역·유해인자 요건과 지원비율·한도를 한 표로 모았습니다. 우리 사업장이 받을 수 있는 지원을 찾아보세요.",
-  category: "산업재해",
+  category: "기업·기관·정책",
   format: "CSV",
   kind: "text",
   tags: [
@@ -513,7 +515,7 @@ export const corporateOhsDataset: Dataset = {
   title: "기업·기관 안전보건 공개정보",
   description:
     "기업·공공기관 47곳의 안전보건 공개지표 845행을 DART 사고 공시·고용노동부 산재공표와 원문 근거로 연결했습니다. 기업·업종·지표별로 무엇이 공개됐는지 살펴보세요.",
-  category: "산업재해",
+  category: "기업·기관·정책",
   format: "CSV",
   kind: "text",
   tags: [
@@ -542,7 +544,7 @@ export const publicOhsDataset: Dataset = {
   title: "공공기관 안전보건 분석",
   description:
     "공공기관 355곳의 ALIO 안전 공시와, 공공기관 입찰·계약에서 업체에 요구되는 안전보건 판정기준(점수기준·법정 의무·근거 인용)을 모았습니다. 우리 업체의 입찰 준비 상태를 점검해 보세요.",
-  category: "산업재해",
+  category: "기업·기관·정책",
   format: "CSV",
   kind: "text",
   tags: [
@@ -570,7 +572,7 @@ export const koshaGraphragDataset: Dataset = {
   title: "KOSHA GUIDE 그래프 검색 자료",
   description:
     "한국산업안전보건공단 기술지침 658건의 본문 18,659구간을 현장 용어로 검색하고, 지침이 인용한 법령 조문과 지침에서 뽑은 개념 관계를 함께 봅니다. 선택한 근거만으로 AI가 짧게 답합니다.",
-  category: "산업재해",
+  category: "법령·판례·지침",
   format: "JSON",
   kind: "text",
   tags: ["KOSHA GUIDE", "기술지침", "GraphRAG", "법령 조문", "통제어휘", "BM25"],
@@ -591,7 +593,7 @@ export const precedentsDataset: Dataset = {
   title: "산업안전 판례 데이터",
   description:
     "산업안전보건법 위반·업무상과실치사상·산재 손해배상 등 공개 판결문 169건과, 판결문에서 뽑은 사건 요약·조문별 판단·선고형, 조문 인용 관계를 검색합니다. 첫 공개분이며 판례를 계속 추가해 전수 공개가 목표입니다. 검색 기능은 임시 수정 중이며 데이터 내려받기는 가능합니다.",
-  category: "산업재해",
+  category: "법령·판례·지침",
   format: "CSV",
   kind: "text",
   tags: ["판례", "판결문", "산업안전보건법", "중대재해처벌법", "업무상과실치사", "조문"],
@@ -612,7 +614,7 @@ export const synonymVocabDataset: Dataset = {
   title: "산업안전 유사어휘 데이터",
   description:
     "개념 22,365개에 한글 표기 26,119개와 영문·한자 표기 24,228개를 이은 어휘 자료입니다. ‘아시바’, ‘공구리’ 같은 현장 말을 표준 용어로 찾고 검색어를 넓힙니다.",
-  category: "산업재해",
+  category: "분류·코드·용어",
   format: "CSV",
   kind: "text",
   tags: ["용어", "동의어", "현장 용어", "통제어휘", "KOSHA", "검색어 확장"],
@@ -654,7 +656,7 @@ export const ksicDataset: Dataset = {
   title: "업종 분류(KSIC) 표준분류표·분류연계표",
   description:
     "KSIC 9·10·11차 코드 6,016개와 국세청 업종코드 2,533개, 차수·체계 사이 연계 9,460행을 한 표로 모았습니다. 업종 코드의 차수를 확인하고 분석할 차수로 옮겨 보세요.",
-  category: "산업보건",
+  category: "분류·코드·용어",
   format: "CSV",
   kind: "text",
   tags: ["KSIC", "표준산업분류", "업종코드", "국세청", "분류연계표", "코드북"],
@@ -675,7 +677,7 @@ export const oiicsDataset: Dataset = {
   title: "기인물 분류 OIICS–KOSHA 매핑표",
   description:
     "미국 OIICS 기인물 코드 1,651개를 KOSHA 기인물 대·중·소분류와 5자리 세분류에 연결한 매핑표입니다(2026-12-09판 1,889행, 이전판 v1.0 포함). 해외와 국내 재해 자료의 기인물을 같은 기준으로 묶어 보세요.",
-  category: "산업재해",
+  category: "분류·코드·용어",
   format: "CSV",
   kind: "text",
   tags: ["OIICS", "기인물", "KOSHA", "재해분류", "매핑표", "코드북"],
@@ -696,7 +698,7 @@ export const oiicsTermsDataset: Dataset = {
   title: "기인물 현장용어–OIICS 후보 매핑",
   description:
     "현장용어 묶음 22,222개마다 OIICS 기인물 코드 후보 5개를 임베딩 유사도 순으로 붙인 111,110행 표입니다. 검수 전 후보이니 기인물 분류 검수의 초안으로 쓰세요.",
-  category: "산업재해",
+  category: "분류·코드·용어",
   format: "CSV",
   kind: "text",
   tags: ["OIICS", "기인물", "현장 용어", "임베딩", "후보 매핑", "재해분류"],
@@ -717,7 +719,7 @@ export const moelWorkCodeDataset: Dataset = {
   title: "고용노동부 작업코드 행위 분해표",
   description:
     "고용노동부 산업재해 작업내용 코드 268개의 이름을 행위·대상·수단·함께 하던 작업·조건으로 나눈 표입니다. 라벨은 LLM이 만들고 178개를 사람이 확인했습니다.",
-  category: "산업재해",
+  category: "작업·직무",
   format: "CSV",
   kind: "text",
   tags: ["작업코드", "고용노동부", "행위", "작업 추출", "LLM 라벨"],
@@ -738,7 +740,7 @@ export const kcomwelTasksDataset: Dataset = {
   title: "업무상질병 판정서 작업 추출",
   description:
     "근로복지공단 업무상질병 판정서 61,566건에서 작업 309,976개를 가려내 행위·대상·수단·공간을 원문 낱말로 적은 자료입니다. 라벨은 LLM 생성입니다.",
-  category: "산업보건",
+  category: "작업·직무",
   format: "CSV",
   kind: "text",
   tags: ["업무상질병", "판정서", "근로복지공단", "작업 추출", "LLM 라벨"],
@@ -759,7 +761,7 @@ export const ncsTasksDataset: Dataset = {
   title: "NCS 능력단위 작업 추출",
   description:
     "NCS 능력단위 문장 30,741개에서 작업 34,270개를 가려내 행위·대상·수단·공간을 원문 낱말로 적은 자료입니다. 라벨은 LLM 생성입니다.",
-  category: "근로환경",
+  category: "작업·직무",
   format: "CSV",
   kind: "text",
   tags: ["NCS", "직무", "능력단위", "작업 추출", "LLM 라벨"],
@@ -780,7 +782,7 @@ export const ksco8TasksDataset: Dataset = {
   title: "한국표준직업분류 해설서 작업 추출",
   description:
     "한국표준직업분류 8차 해설서 문장 3,466개에서 작업 5,994개를 가려내 행위·대상·수단·공간을 원문 낱말로 적은 자료입니다. 라벨은 LLM 생성입니다.",
-  category: "근로환경",
+  category: "작업·직무",
   format: "CSV",
   kind: "text",
   tags: ["직업분류", "KSCO", "통계청", "작업 추출", "LLM 라벨"],
@@ -840,7 +842,7 @@ export const lifeYearsDataset: Dataset = {
   title: "고용보험–건보 집계표·손실연수 계산 DEMO",
   description:
     "고용보험–국민건강보험 연계자료의 집계표 작성 기준과 합성자료 기반 생명표·손실연수·YPLL 계산 도구입니다. 합성 예제 9종과 입력 양식·계산 코드를 제공하며, 실제 반출 집계자료는 포함하지 않습니다.",
-  category: "산업보건",
+  category: "산재·직업병",
   format: "CSV",
   kind: "guide",
   tags: ["DEMO 합성자료", "손실연수", "생명표", "YPLL", "고용보험", "건강보험"],
