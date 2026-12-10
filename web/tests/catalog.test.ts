@@ -127,3 +127,12 @@ describe("precedents and synonym vocabulary visibility", () => {
     }
   });
 });
+
+describe("KSIC crosswalk visibility", () => {
+  it("lists the KSIC dataset for every visitor once published", async () => {
+    const { visibleDatasets, ksicPublic } = await import("../lib/catalog");
+    const slugs = (admin: boolean) => visibleDatasets(admin).map((d) => d.slug);
+    expect(slugs(true)).toContain("ksic-crosswalk");
+    expect(slugs(false).includes("ksic-crosswalk")).toBe(ksicPublic);
+  });
+});

@@ -3,6 +3,7 @@
     python scripts/upload_safetybread_storage.py osh-precedents
     python scripts/upload_safetybread_storage.py osh-synonym-vocab
     python scripts/upload_safetybread_storage.py kosha-guide-graphrag
+    python scripts/upload_safetybread_storage.py ksic-crosswalk
 
 For each dataset: the author's release zip and the index files named in dataset.json
 `downloads` are uploaded byte-for-byte from the serving release (NAS serving/current; for KOSHA
@@ -33,6 +34,8 @@ SOURCES = {
     "osh-precedents": sb.root("osh-precedents"),
     "osh-synonym-vocab": sb.root("osh-synonym-vocab"),
     "kosha-guide-graphrag": sb.NAS / "safetybread/processed/kosha-guide-graphrag-current",
+    # Local package built by scripts/prepare_ksic.py (gitignored under opendata/).
+    "ksic-crosswalk": sb.REPO / "opendata/ksic-crosswalk",
 }
 
 

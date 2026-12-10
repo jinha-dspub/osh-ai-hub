@@ -175,3 +175,45 @@ def test_download_needs_a_verified_manifest(tmp_path, monkeypatch):
     with pytest.raises(HTTPException) as error:
         sb.dataset_download(SLUG, "release-zip")
     assert error.value.status_code == 503
+
+
+def test_ksic_downloads_use_their_own_bucket_and_prefix(tmp_path, monkeypatch):
+    """KSIC has no packaged app; its files come only from its own private bucket and prefix."""
+    slug = "ksic-crosswalk"
+    version = sb.PACKAGES[slug]["version"]
+    good = f"{slug}/{version}/abcd/ksic_codes.csv"
+    manifest = {
+        "version": version,
+        "verified": True,
+        "bucket": "ksic-crosswalk-research",
+        "project": "https://demo.supabase.co",
+        "files": [
+            {"id": "idx-ksic-codes", "name": "ksic_codes.csv", "object": good},
+            # DEMO: an entry pointing at another dataset's objects must never be signed.
+            {"id": "idx-other", "name": "x.zip", "object": "osh-precedents/1.0.0/abcd/x.zip"},
+        ],
+    }
+    for f in manifest["files"]:
+        f.update(bytes=3, sha256="0" * 64)
+    (tmp_path / f"{slug}-storage-manifest.json").write_text(json.dumps(manifest))
+    monkeypatch.setattr(sb, "manifest_path", lambda s: tmp_path / f"{s}-storage-manifest.json")
+    monkeypatch.setattr(
+        sb.storage,
+        "config",
+        lambda: {"url": "https://demo.supabase.co", "secret_key": "sb_secret_DEMO"},
+    )
+    monkeypatch.setattr(sb.storage, "private_bucket", lambda cfg: None)
+    signed = []
+    monkeypatch.setattr(
+        sb.storage,
+        "storage_request",
+        lambda cfg, route, payload: signed.append(route) or {"signedURL": f"/{route}?token=DEMO"},
+    )
+    c = client()
+    prefix = sb.prefix(slug)
+    assert c.get(prefix + "/", headers=HEADERS).status_code == 404  # no app mounted
+    got = c.get(prefix + "/download/idx-ksic-codes", headers=HEADERS, follow_redirects=False)
+    assert got.status_code == 302
+    assert "/object/sign/ksic-crosswalk-research/" + good in got.headers["location"]
+    assert c.get(prefix + "/download/idx-other", headers=HEADERS).status_code == 503
+    assert signed == ["object/sign/ksic-crosswalk-research/" + good]

@@ -1,5 +1,5 @@
 """Research handoff apps served as packaged under the /demo gateway, plus private object-storage
-downloads for the three 2026-10-06 safetybread datasets.
+downloads for the three 2026-10-06 safetybread datasets and the KSIC crosswalk workbook.
 
 판례 (osh-precedents) and 유사어휘 (osh-synonym-vocab) ship a read-only FastAPI + Jinja2 search
 app whose links are built from the ASGI root_path, so each is mounted at /demo/<slug> from NAS
@@ -61,6 +61,16 @@ PACKAGES = {
         "version": "1.0.0",
         "bucket": "kosha-graphrag-research",
         "digest": None,  # pinned by app.kosha_graphrag.DIGEST
+    },
+    # 신의섭's KSIC workbook (2026-12-10 intake, docs/KSIC-INTAKE-REVIEW.md): downloads only, no
+    # app. Files come from opendata/ksic-crosswalk built by scripts/prepare_ksic.py; version is
+    # the workbook's 확인 기준일.
+    "ksic-crosswalk": {
+        "title": "업종 분류(KSIC) 표준분류표·분류연계표",
+        "module": None,
+        "version": "2026-09-14",
+        "bucket": "ksic-crosswalk-research",
+        "digest": None,
     },
 }
 # The packaged templates set margins with inline style attributes; scripts stay 'self' only.

@@ -648,6 +648,27 @@ export const chemregDataset: Dataset = {
 // Public since 2026-10-22 at the owner's decision (SDS redistribution allowed per the owner);
 // open without login like the other demos (docs/CHEMREG-INTAKE-REVIEW.md).
 export const chemregPublic = true;
+export const ksicDataset: Dataset = {
+  isReal: true,
+  slug: "ksic-crosswalk",
+  title: "업종 분류(KSIC) 표준분류표·분류연계표",
+  description:
+    "KSIC 9·10·11차 코드 6,016개와 국세청 업종코드 2,533개, 차수·체계 사이 연계 9,460행을 한 표로 모았습니다. 업종 코드의 차수를 확인하고 분석할 차수로 옮겨 보세요.",
+  category: "산업보건",
+  format: "CSV",
+  kind: "text",
+  tags: ["KSIC", "표준산업분류", "업종코드", "국세청", "분류연계표", "코드북"],
+  updated: "2026-12-10",
+  year: 2026,
+  api: false,
+  ai: false,
+  accent: "blue",
+  sample: [],
+  variables: [],
+};
+// Public at the owner's decision (2026-12-10); source reuse terms (통계청·국세청·KSIC R package)
+// unconfirmed (docs/KSIC-INTAKE-REVIEW.md).
+export const ksicPublic = true;
 export const familyDesignDataset: Dataset = {
   isReal: true,
   slug: "family-design",
@@ -715,6 +736,7 @@ export function visibleDatasets(admin = false): Dataset[] {
     [precedentsDataset, precedentsPublic],
     [synonymVocabDataset, synonymVocabPublic],
     [chemregDataset, chemregPublic],
+    [ksicDataset, ksicPublic],
   ] as const;
   const published = [
     lifeYearsDataset,
