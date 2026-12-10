@@ -35,5 +35,8 @@ tsc·eslint·vitest·next build, 1280px·390px 화면에서 가로 넘침 없음
 
 ## 남은 것
 
-- 카드 그림이 kind별 공통 그림이라 KSIC 카드에도 ‘COPD · 판정 사례’ 글자가 보인다. 이번 범위 밖.
 - 자료가 다시 빌드되면 `build_overviews.py`를 다시 돌려야 한다.
+
+## 카드 그림 (추가)
+
+실제 자료 카드의 그림은 `web/components/dataset-art-spec.ts`에서 정한다. 맨 위 영문 꼬리표는 분야(CODEBOOK, TASK EXTRACTION, CASE RECORDS, LAW & GUIDANCE, ORGANIZATIONS, CHEMICALS, VISION DATASET), 아이콘과 두 줄은 자료마다 담긴 것을 말로만 적는다(숫자 없음). 표에 없는 새 자료는 분야 아이콘과 제목·태그로 그린다. 143px 칸에 두 줄이 들어가도록 아이콘 40px, 위 여백 34px.

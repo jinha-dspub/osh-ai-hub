@@ -11,6 +11,7 @@ import {
   ChartNoAxesCombined,
 } from "lucide-react";
 import type { Dataset } from "@/lib/catalog";
+import { artEyebrow, artSpec } from "@/components/dataset-art-spec";
 export function SearchForm({
   value = "",
   large = false,
@@ -68,6 +69,17 @@ export function SectionHeading({
     </div>
   );
 }
+function RealArt({ dataset }: { dataset: Dataset }) {
+  const { icon: Icon, title, detail } = artSpec(dataset);
+  return (
+    // Raised and a smaller icon so both lines fit the 143px catalog art box.
+    <div className="art-code" style={{ top: 34 }}>
+      <Icon size={40} strokeWidth={1.6} />
+      <span>{title}</span>
+      <span>{detail}</span>
+    </div>
+  );
+}
 export function DatasetArt({
   dataset,
   large = false,
@@ -84,6 +96,8 @@ export function DatasetArt({
       <span className="art-type">
         {dataset.kind === "guide" ? "OPENDATA STARTER KIT" : dataset.kind === "design"
           ? "OSH FAMILY DESIGN"
+          : dataset.isReal
+          ? artEyebrow(dataset)
           : dataset.kind === "statistics"
           ? "DATA INSIGHT"
           : dataset.kind === "image"
@@ -95,7 +109,7 @@ export function DatasetArt({
       ) : dataset.kind === "design" ? (
         <div className="art-code"><Palette size={48} /><span>같은 색상 · 폰트 · 컴포넌트</span><div className="family-art-swatches" aria-hidden="true"><i /><i /><i /><i /></div></div>
       ) : dataset.isReal ? (
-        <div className="art-code"><FileText size={56} /><span>{dataset.slug === "oshmaster" ? "OSHMASTER · 표준분류" : dataset.slug === "sanje" ? "SANJE · 7개 질환군" : dataset.slug === "lanyard" ? "LANYARD · 안전대 체결" : "COPD · 판정 사례"}</span><span>{dataset.slug === "oshmaster" ? "코드 · 동의어 · 계층" : dataset.slug === "lanyard" ? "사진 · 죔줄 · AI 판정" : "원문 · 직종 · 유해인자"}</span></div>
+        <RealArt dataset={dataset} />
       ) : dataset.kind === "statistics" ? (
         <>
           <div className="art-bars">
