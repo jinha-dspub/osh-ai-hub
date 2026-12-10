@@ -19,9 +19,15 @@ export function SanjeIntroduction({ study }: { study: SanjeStudy }) {
             이 페이지에서는 자료의 구성과 활용 방법을 안내합니다. 검색 DEMO에서
             조건을 선택하고 원문과 근거를 확인하세요.
           </p>
-          <a href={demo} className="button">
-            {study.name} 검색 DEMO 열기 →
-          </a>
+          {/* The 데이터 받기 button opens the same gated files tab the 파일·활용법 tab links to. */}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            <a href={demo} className="button">
+              {study.name} 검색 DEMO 열기 →
+            </a>
+            <a href={`${demo}?tab=files`} className="button secondary">
+              데이터 받기
+            </a>
+          </div>
           <p className="copd-caption">
             검색·원문·다운로드는 기존 인증 관문 뒤에서 제공합니다.
           </p>
