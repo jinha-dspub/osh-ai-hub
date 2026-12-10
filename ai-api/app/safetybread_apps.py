@@ -124,8 +124,8 @@ PACKAGES = {
         "digest": None,
     },
     # 신의섭's 유해인자 표준분류체계 2.3.0 (2026-12-10, docs/HAZARD-CLASSIFICATION-INTAKE-REVIEW.md):
-    # downloads only. opendata/osh-hazard-classification is the delivered kit package without the
-    # case-based tables, raw/ snapshots and release workbook (its ACCESS.md keeps those back).
+    # downloads only. opendata/osh-hazard-classification is the delivered kit package without raw/
+    # snapshots and the release workbook; its case-based tables opened at the owner's decision.
     "osh-hazard-classification": {
         "title": "유해인자 표준분류체계·표준코드(안)",
         "module": None,

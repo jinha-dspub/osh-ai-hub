@@ -236,18 +236,11 @@ def test_oiics_is_download_only_with_its_own_bucket():
     assert len(buckets) == len(set(buckets))
 
 
-def test_hazard_public_subset_leaves_case_tables_out():
-    """ACCESS.md of the 2.3.0 package keeps case-based tables, raw/ and the workbook back."""
+def test_hazard_public_subset_leaves_raw_and_workbook_out():
+    """Case tables opened at the owner's decision; raw/ snapshots and the workbook stay back."""
     source = sb.REPO / "opendata/osh-hazard-classification"
     if not source.is_dir():
         pytest.skip("local package not present")
     files = {p.relative_to(source).as_posix() for p in source.rglob("*") if p.is_file()}
-    assert "data/hazard_items.csv" in files
-    for held in (
-        "data/case_evidence.csv",
-        "data/case_term_mapping.csv",
-        "data/excluded_personal_factors.csv",
-        "data/case_agency_mentions.csv",
-    ):
-        assert held not in files
+    assert {"data/hazard_items.csv", "data/case_evidence.csv"} <= files
     assert not any(f.startswith(("raw/", "release/")) for f in files)

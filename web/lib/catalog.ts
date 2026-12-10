@@ -731,8 +731,8 @@ export const hazardDataset: Dataset = {
   sample: [],
   variables: [],
 };
-// Public at the owner's standing decision for this intake (2026-12-10), without the package's
-// case-based tables, raw/ snapshots and workbook (docs/HAZARD-CLASSIFICATION-INTAKE-REVIEW.md).
+// Public at the owner's decision (2026-12-10), case-based tables included; raw/ snapshots and the
+// workbook left out (docs/HAZARD-CLASSIFICATION-INTAKE-REVIEW.md).
 export const hazardPublic = true;
 export const moelWorkCodeDataset: Dataset = {
   isReal: true,
