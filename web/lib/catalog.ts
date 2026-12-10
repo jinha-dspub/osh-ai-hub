@@ -713,6 +713,27 @@ export const oiicsTermsDataset: Dataset = {
 // Public at the owner's decision (2026-12-10) as unreviewed embedding candidates; the embedding
 // model, the priority rule and the term sources are unconfirmed (docs/OIICS-KOSHA-INTAKE-REVIEW.md).
 export const oiicsTermsPublic = true;
+export const hazardDataset: Dataset = {
+  isReal: true,
+  slug: "osh-hazard-classification",
+  title: "유해인자 표준분류체계·표준코드(안)",
+  description:
+    "산업안전보건법령의 유해인자 목록과 국내외 분류를 대분류 10·중분류 48·소분류 218의 계층 코드로 묶은 유해인자 1,115개 표입니다(v2.3.0). 작업환경측정·특수건강진단 대상 여부와 외부 사전 대응, KOSHA 발생형태·기인물 연결을 함께 봅니다. AI가 작성했고 사람 검수 전입니다.",
+  category: "분류·코드·용어",
+  format: "CSV",
+  kind: "text",
+  tags: ["유해인자", "표준코드", "별표21", "별표22", "KOSHA", "분류체계"],
+  updated: "2026-12-10",
+  year: 2026,
+  api: false,
+  ai: false,
+  accent: "blue",
+  sample: [],
+  variables: [],
+};
+// Public at the owner's standing decision for this intake (2026-12-10), without the package's
+// case-based tables, raw/ snapshots and workbook (docs/HAZARD-CLASSIFICATION-INTAKE-REVIEW.md).
+export const hazardPublic = true;
 export const moelWorkCodeDataset: Dataset = {
   isReal: true,
   slug: "moel-work-code-action-decomposition",
@@ -867,6 +888,7 @@ export function visibleDatasets(admin = false): Dataset[] {
     [ksicDataset, ksicPublic],
     [oiicsDataset, oiicsPublic],
     [oiicsTermsDataset, oiicsTermsPublic],
+    [hazardDataset, hazardPublic],
     [moelWorkCodeDataset, moelWorkCodePublic],
     [kcomwelTasksDataset, kcomwelTasksPublic],
     [ncsTasksDataset, ncsTasksPublic],

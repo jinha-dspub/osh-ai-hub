@@ -123,6 +123,16 @@ PACKAGES = {
         "bucket": "ksco8-task-extraction-research",
         "digest": None,
     },
+    # 신의섭's 유해인자 표준분류체계 2.3.0 (2026-12-10, docs/HAZARD-CLASSIFICATION-INTAKE-REVIEW.md):
+    # downloads only. opendata/osh-hazard-classification is the delivered kit package without the
+    # case-based tables, raw/ snapshots and release workbook (its ACCESS.md keeps those back).
+    "osh-hazard-classification": {
+        "title": "유해인자 표준분류체계·표준코드(안)",
+        "module": None,
+        "version": "2.3.0",
+        "bucket": "osh-hazard-classification-research",
+        "digest": None,
+    },
 }
 # The packaged templates set margins with inline style attributes; scripts stay 'self' only.
 CSP = (

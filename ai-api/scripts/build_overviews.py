@@ -13,6 +13,7 @@ Chart kinds the page understands:
 
 import csv
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -418,6 +419,85 @@ def moel():
     }
 
 
+def hazard():
+    d = DATA / "osh-hazard-classification"
+    domains = {
+        r["domain_code"]: re.sub(r"\(.*\)", "", r["name_ko"])
+        for r in rows(d / "data/domains.csv", "utf-8-sig")
+    }
+    items = list(rows(d / "data/hazard_items.csv", "utf-8-sig"))
+    order = [k for k in domains if any(r["domain_code"] == k for r in items)]
+    by_domain = Counter(r["domain_code"] for r in items)
+    law = Counter()
+    for r in items:
+        a21, a22 = r["annex21_target"] == "true", r["annex22_target"] == "true"
+        kind = (
+            "측정·특검 모두" if a21 and a22 else "측정만" if a21 else "특검만" if a22 else "비대상"
+        )
+        law[(domains[r["domain_code"]], kind)] += 1
+    cross = list(rows(d / "data/crosswalk_external.csv", "utf-8-sig"))
+    sources = [k for k, _ in Counter(r["source"] for r in cross).most_common()]
+    decisions = [k for k, _ in Counter(r["decision"] for r in cross).most_common()]
+    pairs = Counter((r["source"], r["decision"]) for r in cross)
+    events = {
+        r["event_code"]: r["name_ko"] for r in rows(d / "data/kosha_event_types.csv", "utf-8-sig")
+    }
+    linked = Counter(r["event_code"] for r in rows(d / "data/hazard_event_map.csv", "utf-8-sig"))
+    a21 = sum(r["annex21_target"] == "true" for r in items)
+    a22 = sum(r["annex22_target"] == "true" for r in items)
+    return {
+        "headline": [
+            {"label": "유해인자 항목", "value": len(items)},
+            {
+                "label": "소분류",
+                "value": sum(1 for _ in rows(d / "data/subgroups.csv", "utf-8-sig")),
+            },
+            {"label": "작업환경측정 대상", "value": a21},
+            {"label": "특수건강진단 대상", "value": a22},
+        ],
+        "charts": [
+            chart(
+                "domains",
+                "대분류별 유해인자 항목 수",
+                "bar",
+                "개",
+                rows=[{"label": f"{k} {domains[k]}", "value": by_domain[k]} for k in order],
+            ),
+            chart(
+                "law",
+                "대분류 × 법령 대상 여부",
+                "heatmap",
+                "개",
+                note="측정은 시행규칙 별표21(작업환경측정), 특검은 별표22(특수건강진단) 대상 표시입니다. AI가 표시했고 항목별 원문 재대조는 하지 않았습니다.",
+                **heatmap(
+                    law,
+                    ["측정·특검 모두", "측정만", "특검만", "비대상"],
+                    [domains[k] for k in order],
+                ),
+            ),
+            chart(
+                "crosswalk",
+                "외부 사전 항목을 어떻게 처리했나",
+                "heatmap",
+                "건",
+                note="외부 사전 항목 하나가 한 행입니다. 신규 등재는 이 체계에 새 코드로 넣은 것, 제외는 개인 요인·질병명 등이라 코드를 주지 않은 것입니다.",
+                **heatmap(pairs, decisions, sources),
+            ),
+            chart(
+                "events",
+                "위험요인이 대표로 이어진 KOSHA 발생형태",
+                "bar",
+                "개 위험요인",
+                note="안전 위험요인(A) 등 35개 코드가 각각 대표 발생형태 하나에 이어져 있습니다.",
+                rows=[
+                    {"label": f"{k} {events.get(k, k)}", "value": v}
+                    for k, v in linked.most_common()
+                ],
+            ),
+        ],
+    }
+
+
 BUILDERS = {
     "ksic-crosswalk": ksic,
     "oiics-kosha-source": oiics_kosha,
@@ -426,6 +506,7 @@ BUILDERS = {
     "kcomwel-occupational-disease-decision-task-extraction": kcomwel,
     "ncs-competency-unit-task-extraction": ncs,
     "ksco8-explanatory-task-extraction": ksco8,
+    "osh-hazard-classification": hazard,
 }
 
 

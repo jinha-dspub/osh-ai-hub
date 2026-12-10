@@ -1,5 +1,6 @@
 import {
   ArrowRightLeft,
+  Biohazard,
   BookA,
   BriefcaseBusiness,
   Building2,
@@ -65,6 +66,11 @@ const BY_SLUG: Record<string, ArtSpec> = {
     icon: Tags,
     title: "현장용어 → OIICS",
     detail: "후보 5개 · 임베딩 · 검수 전",
+  },
+  "osh-hazard-classification": {
+    icon: Biohazard,
+    title: "유해인자 표준코드",
+    detail: "분류 계층 · 별표21·22",
   },
   "osh-synonym-vocab": {
     icon: BookA,
