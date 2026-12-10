@@ -63,8 +63,11 @@ export function TaskExtractionPage({ spec }: { spec: TaskExtractionSpec }) {
       {spec.files ? (
         <Downloads groups={[{ files: spec.files }]}>
           <p className="osh-help">
-            CSV는 UTF-8(BOM 없음)입니다. 행위·대상 등 여러 값은 JSON 배열
-            문자열이고, 코드는 앞자리 0이 있는 문자열이니 텍스트로 읽으세요.
+            CSV는 Excel에서 한글이 바로 보이도록 BOM이 붙은 UTF-8입니다.
+            Python에서는 encoding=&quot;utf-8-sig&quot;로 읽으세요. 전체 패키지
+            zip 안의 CSV는 받은 그대로(BOM 없음)라 Excel에서는 데이터
+            가져오기에서 UTF-8을 고르세요. 행위·대상 등 여러 값은 JSON 배열
+            문자열이고, 코드는 앞자리 0이 있는 문자열입니다.
           </p>
         </Downloads>
       ) : (

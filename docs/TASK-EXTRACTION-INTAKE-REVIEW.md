@@ -64,3 +64,7 @@
 
 - kcomwel: 재식별 검토 없음. 업체 표시가 든 원문 대목 2,863개. 원문 자체는 공공데이터포털에 공개된 판정서다. ‘- ’ 글머리로 시작하는 26칸(+ ai_note 1칸)은 수식이 아니며 그대로 두었다.
 - ksco8: 패키지가 권고한 ‘공개 보류’(공공누리 제3유형, 변경금지)와 다르게 공개했다는 것을 페이지 한계에 적었다.
+
+## Excel 한글 깨짐 수정 (같은 날)
+
+받은 CSV는 BOM 없는 UTF-8이라 Excel이 한글을 깨뜨렸다. 낱개 CSV 다운로드는 `opendata/<slug>/excel/`의 BOM 붙인 사본(원본 앞에 `EF BB BF` 3바이트만 더함)으로 바꾸고, 전체 zip은 받은 그대로 둔다(`upload_safetybread_storage.py`의 `SKIP_DIRS`에 `excel`). 그래서 낱개 CSV의 SHA-256은 패키지 files.csv와 다르고, 3바이트를 뗀 내용은 같다.

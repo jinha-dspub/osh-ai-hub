@@ -33,7 +33,9 @@ from app import safetybread_apps as sb
 from app import storage
 
 FILE_SIZE_LIMIT = 1024 * 1024 * 1024
-SKIP_DIRS = {"__pycache__", "var", ".venv"}
+# excel/ holds BOM-prefixed copies of a package's CSVs for the single-file downloads (Excel reads
+# BOM-less UTF-8 as the local code page); the full zip keeps the package as delivered.
+SKIP_DIRS = {"__pycache__", "var", ".venv", "excel"}
 # Where the bytes come from: the serving release (판례 v2 has the owner's name removal), or
 # the handoff package for KOSHA (the serving folder is the screen's subset).
 SOURCES = {
