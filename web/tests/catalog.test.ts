@@ -145,3 +145,12 @@ describe("OIICS–KOSHA mapping visibility", () => {
     expect(slugs(false).includes("oiics-kosha-source")).toBe(oiicsPublic);
   });
 });
+
+describe("OIICS field-term candidates visibility", () => {
+  it("lists the field-term candidates for every visitor once published", async () => {
+    const { visibleDatasets, oiicsTermsPublic } = await import("../lib/catalog");
+    const slugs = (admin: boolean) => visibleDatasets(admin).map((d) => d.slug);
+    expect(slugs(true)).toContain("oiics-field-terms");
+    expect(slugs(false).includes("oiics-field-terms")).toBe(oiicsTermsPublic);
+  });
+});

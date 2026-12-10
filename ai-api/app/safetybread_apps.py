@@ -73,12 +73,22 @@ PACKAGES = {
         "digest": None,
     },
     # 임이로's OIICS → KOSHA 기인물 mapping (2026-12-10 intake, docs/OIICS-KOSHA-INTAKE-REVIEW.md):
-    # downloads only, built by scripts/prepare_oiics.py from the workbook's 20261129 sheet.
+    # downloads only, built by scripts/prepare_oiics.py from 기인물 표준체계_20261209 (current) and
+    # the v1.0 workbook's 20261129 sheet (previous).
     "oiics-kosha-source": {
         "title": "기인물 분류 OIICS–KOSHA 매핑표",
         "module": None,
-        "version": "1.0",
+        "version": "20261209",
         "bucket": "oiics-kosha-source-research",
+        "digest": None,
+    },
+    # 임이로's 현장용어 → OIICS embedding candidates (2026-12-10): downloads only, built by
+    # scripts/prepare_oiics_terms.py.
+    "oiics-field-terms": {
+        "title": "기인물 현장용어–OIICS 후보 매핑",
+        "module": None,
+        "version": "1.0",
+        "bucket": "oiics-field-terms-research",
         "digest": None,
     },
 }

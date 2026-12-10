@@ -674,7 +674,7 @@ export const oiicsDataset: Dataset = {
   slug: "oiics-kosha-source",
   title: "기인물 분류 OIICS–KOSHA 매핑표",
   description:
-    "미국 OIICS 기인물 코드 1,651개를 KOSHA 기인물 대·중·소분류와 5자리 세분류에 연결한 1,875행 매핑표입니다. 해외와 국내 재해 자료의 기인물을 같은 기준으로 묶어 보세요.",
+    "미국 OIICS 기인물 코드 1,651개를 KOSHA 기인물 대·중·소분류와 5자리 세분류에 연결한 매핑표입니다(2026-12-09판 1,889행, 이전판 v1.0 포함). 해외와 국내 재해 자료의 기인물을 같은 기준으로 묶어 보세요.",
   category: "산업재해",
   format: "CSV",
   kind: "text",
@@ -690,6 +690,27 @@ export const oiicsDataset: Dataset = {
 // Public at the owner's decision (2026-12-10) as a work in progress (보류 142 rows); reuse terms
 // of OIICS and the KOSHA classification unconfirmed (docs/OIICS-KOSHA-INTAKE-REVIEW.md).
 export const oiicsPublic = true;
+export const oiicsTermsDataset: Dataset = {
+  isReal: true,
+  slug: "oiics-field-terms",
+  title: "기인물 현장용어–OIICS 후보 매핑",
+  description:
+    "현장용어 묶음 22,222개마다 OIICS 기인물 코드 후보 5개를 임베딩 유사도 순으로 붙인 111,110행 표입니다. 검수 전 후보이니 기인물 분류 검수의 초안으로 쓰세요.",
+  category: "산업재해",
+  format: "CSV",
+  kind: "text",
+  tags: ["OIICS", "기인물", "현장 용어", "임베딩", "후보 매핑", "재해분류"],
+  updated: "2026-12-10",
+  year: 2026,
+  api: false,
+  ai: false,
+  accent: "blue",
+  sample: [],
+  variables: [],
+};
+// Public at the owner's decision (2026-12-10) as unreviewed embedding candidates; the embedding
+// model, the priority rule and the term sources are unconfirmed (docs/OIICS-KOSHA-INTAKE-REVIEW.md).
+export const oiicsTermsPublic = true;
 export const familyDesignDataset: Dataset = {
   isReal: true,
   slug: "family-design",
@@ -759,6 +780,7 @@ export function visibleDatasets(admin = false): Dataset[] {
     [chemregDataset, chemregPublic],
     [ksicDataset, ksicPublic],
     [oiicsDataset, oiicsPublic],
+    [oiicsTermsDataset, oiicsTermsPublic],
   ] as const;
   const published = [
     lifeYearsDataset,

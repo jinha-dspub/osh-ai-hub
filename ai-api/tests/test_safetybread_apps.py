@@ -222,5 +222,7 @@ def test_ksic_downloads_use_their_own_bucket_and_prefix(tmp_path, monkeypatch):
 def test_oiics_is_download_only_with_its_own_bucket():
     spec = sb.PACKAGES["oiics-kosha-source"]
     assert spec["module"] is None and spec["bucket"] == "oiics-kosha-source-research"
+    terms = sb.PACKAGES["oiics-field-terms"]
+    assert terms["module"] is None and terms["bucket"] == "oiics-field-terms-research"
     buckets = [p["bucket"] for p in sb.PACKAGES.values()]
     assert len(buckets) == len(set(buckets))
