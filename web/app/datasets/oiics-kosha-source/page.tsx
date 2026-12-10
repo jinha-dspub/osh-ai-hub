@@ -6,6 +6,8 @@ import {
   type IndexSource,
   type IndexTable,
 } from "@/components/data-index";
+import { DataPreview } from "@/components/dataset-preview";
+import preview from "@/data/previews/oiics-kosha-source.json";
 import {
   DatasetPage,
   Downloads,
@@ -99,6 +101,11 @@ export default async function OiicsPage() {
           href: "/datasets/oiics-kosha-source/overview",
           secondary: true,
         },
+        {
+          label: "DEMO 보기",
+          href: "/datasets/oiics-kosha-source/demo",
+          secondary: true,
+        },
       ]}
     >
       <DataIndex
@@ -107,6 +114,7 @@ export default async function OiicsPage() {
         sources={indexSources}
         note="v1.0에서 바뀐 점: OIICS 코드 1,651개 중 1,314개는 같고, 236개는 KOSHA 연결을 더 위 단계(예: 5자리 → 소분류)까지만 남겼으며, 101개는 다른 코드로 바뀌었습니다. 2026-12-09판에는 매핑상태 열이 없습니다. v1.0 매핑상태: 세분류 범위·검토 521 · 세분류 대응 335 · 대분류 매핑 293 · 세분류 복수 후보 163 · 보류 142 · 복수 후보 127 · 소분류 매핑 124 · 중분류 매핑 77 · 대응 38 · 범위 차이·검토 38 · 세분류 검토 필요 1 · 비어 있음 16."
       />
+      <DataPreview data={preview} />
 
       <UseCases
         items={[

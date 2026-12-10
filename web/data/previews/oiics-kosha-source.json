@@ -1,0 +1,60 @@
+{
+ "tables": [
+  {
+   "name": "매핑표",
+   "file": "oiics_kosha_mapping.csv",
+   "total": 1889,
+   "pick": "KOSHA 소분류까지 연결된 행 가운데 OIICS 대분류마다 첫 행",
+   "columns": [
+    "OIICS 코드",
+    "한글 명칭",
+    "영문 명칭",
+    "KOSHA 대분류",
+    "KOSHA 중분류",
+    "KOSHA 소분류"
+   ],
+   "rows": [
+    [
+     "11",
+     "폭발물",
+     "Explosives",
+     "화학물질 및 화학제품",
+     "화학제품",
+     "일반 화학제품"
+    ],
+    [
+     "210",
+     "용기— 상세불명",
+     "Containers— unspecified",
+     "용기, 용품, 가구 및 기구",
+     "용기, 꾸러미 및 기구",
+     "상세정보 부족한 용기, 꾸러미 및 기구"
+    ],
+    [
+     "31",
+     "농업 및 원예 기계",
+     "Agricultural and garden machinery",
+     "설비·기계",
+     "농림어업용 설비·기계",
+     "농업, 원예용 설비, 기계"
+    ],
+    [
+     "410",
+     "원자재·반제품 및 부산물— 상세불명",
+     "Raw and semi-finished materials and byproducts— unspecified",
+     "부품, 부속물 및 재료",
+     "재료",
+     "상세정보 부족한 재료"
+    ],
+    [
+     "50",
+     "동물, 식물, 사람— 상세불명",
+     "Animals, plants, persons— unspecified",
+     "사람, 동·식물",
+     "사람, 동·식물",
+     "상세정보 부족한 사람, 동·식물"
+    ]
+   ]
+  }
+ ]
+}

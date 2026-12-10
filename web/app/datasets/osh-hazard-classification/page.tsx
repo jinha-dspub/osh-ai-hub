@@ -6,6 +6,8 @@ import {
   type IndexSource,
   type IndexTable,
 } from "@/components/data-index";
+import { DataPreview } from "@/components/dataset-preview";
+import preview from "@/data/previews/osh-hazard-classification.json";
 import {
   DatasetPage,
   Downloads,
@@ -136,6 +138,11 @@ export default async function HazardPage() {
           href: "/datasets/osh-hazard-classification/overview",
           secondary: true,
         },
+        {
+          label: "DEMO 보기",
+          href: "/datasets/osh-hazard-classification/demo",
+          secondary: true,
+        },
       ]}
     >
       <DataIndex
@@ -144,6 +151,7 @@ export default async function HazardPage() {
         sources={indexSources}
         note="재해 한 건을 세 축으로 적습니다: 위험요인(이 체계, 예: A0204 끼임점·회전체) · 발생형태(KOSHA, 예: 05 협착·감김) · 기인물(KOSHA, 예: 011 프레스 및 전단기). 기계·설비·차량은 유해인자가 아니라 기인물로 적습니다."
       />
+      <DataPreview data={preview} />
 
       <UseCases
         items={[

@@ -734,6 +734,27 @@ export const hazardDataset: Dataset = {
 // Public at the owner's decision (2026-12-10), case-based tables included; raw/ snapshots and the
 // workbook left out (docs/HAZARD-CLASSIFICATION-INTAKE-REVIEW.md).
 export const hazardPublic = true;
+export const workDutiesDataset: Dataset = {
+  isReal: true,
+  slug: "osh-work-duties",
+  title: "작업별 안전보건 법적의무",
+  description:
+    "산업안전보건 법령에서 작업을 조건으로 생기는 사업주 의무 141건(특별교육·자격 등 취업제한·관리감독자 직무·작업시작 전 점검·사전조사·작업계획서·보호구·신호·작업지휘자 지정)을 세부 요구 517항목과 근거 조문까지 이어 정리한 표입니다(0.3). 값은 법령 원문 그대로이고, 공정 묶음은 AI 임시 판단입니다.",
+  category: "법령·판례·지침",
+  format: "CSV",
+  kind: "text",
+  tags: ["법적의무", "특별교육", "취업제한", "작업계획서", "관리감독자", "작업시작 전 점검"],
+  updated: "2026-12-10",
+  year: 2026,
+  api: false,
+  ai: false,
+  accent: "blue",
+  sample: [],
+  variables: [],
+};
+// Public with downloads at the Hub operator's decision (2026-12-10); the package's ACCESS.md lists no
+// approval and the researcher, licence and contact are unconfirmed (docs/WORK-DUTIES-INTAKE-REVIEW.md).
+export const workDutiesPublic = true;
 export const moelWorkCodeDataset: Dataset = {
   isReal: true,
   slug: "moel-work-code-action-decomposition",
@@ -889,6 +910,7 @@ export function visibleDatasets(admin = false): Dataset[] {
     [oiicsDataset, oiicsPublic],
     [oiicsTermsDataset, oiicsTermsPublic],
     [hazardDataset, hazardPublic],
+    [workDutiesDataset, workDutiesPublic],
     [moelWorkCodeDataset, moelWorkCodePublic],
     [kcomwelTasksDataset, kcomwelTasksPublic],
     [ncsTasksDataset, ncsTasksPublic],

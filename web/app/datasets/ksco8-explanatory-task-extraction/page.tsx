@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { isAdmin } from "@/lib/admin";
 import { ksco8TasksPublic } from "@/lib/catalog";
 import { TaskExtractionPage } from "@/components/task-extraction-page";
+import preview from "@/data/previews/ksco8-explanatory-task-extraction.json";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "한국표준직업분류 해설서 작업 추출" };
 
@@ -16,6 +17,8 @@ export default async function Ksco8TasksPage() {
         title: "한국표준직업분류 해설서 작업 추출",
         version: "2026-12-10.1",
         overview: "/datasets/ksco8-explanatory-task-extraction/overview",
+        demo: "/datasets/ksco8-explanatory-task-extraction/demo",
+        preview,
         badge: "실제 자료 + LLM 가공 · 초안",
         intro: (
           <p className="osh-copy">

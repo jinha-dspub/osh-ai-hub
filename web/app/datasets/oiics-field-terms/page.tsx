@@ -7,6 +7,8 @@ import {
   type IndexSource,
   type IndexTable,
 } from "@/components/data-index";
+import { DataPreview } from "@/components/dataset-preview";
+import preview from "@/data/previews/oiics-field-terms.json";
 import {
   DatasetPage,
   Downloads,
@@ -90,6 +92,11 @@ export default async function OiicsTermsPage() {
           href: "/datasets/oiics-field-terms/overview",
           secondary: true,
         },
+        {
+          label: "DEMO 보기",
+          href: "/datasets/oiics-field-terms/demo",
+          secondary: true,
+        },
       ]}
     >
       <DataIndex
@@ -98,6 +105,7 @@ export default async function OiicsTermsPage() {
         sources={indexSources}
         note="동의어 목록은 ‘ | ’로 구분합니다. 뜻이 비어 있는 묶음이 5,898개, 같은 대표어가 두 묶음에 나오는 경우가 15개 있습니다. 유사도 점수는 들어 있지 않습니다."
       />
+      <DataPreview data={preview} />
 
       <UseCases
         items={[

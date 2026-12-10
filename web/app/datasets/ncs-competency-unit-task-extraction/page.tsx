@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { isAdmin } from "@/lib/admin";
 import { ncsTasksPublic } from "@/lib/catalog";
 import { TaskExtractionPage } from "@/components/task-extraction-page";
+import preview from "@/data/previews/ncs-competency-unit-task-extraction.json";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "NCS 능력단위 작업 추출" };
 
@@ -15,6 +16,8 @@ export default async function NcsTasksPage() {
         title: "NCS 능력단위 작업 추출",
         version: "2026-12-10.1",
         overview: "/datasets/ncs-competency-unit-task-extraction/overview",
+        demo: "/datasets/ncs-competency-unit-task-extraction/demo",
+        preview,
         badge: "실제 자료 + LLM 가공 · 초안",
         intro: (
           <p className="osh-copy">

@@ -230,6 +230,7 @@ def test_oiics_is_download_only_with_its_own_bucket():
         "kcomwel-occupational-disease-decision-task-extraction",
         "ksco8-explanatory-task-extraction",
         "osh-hazard-classification",
+        "osh-work-duties",
     ):
         assert sb.PACKAGES[slug]["module"] is None
     buckets = [p["bucket"] for p in sb.PACKAGES.values()]

@@ -52,6 +52,7 @@ SOURCES = {
     / "opendata/kcomwel-occupational-disease-decision-task-extraction",
     "ksco8-explanatory-task-extraction": sb.REPO / "opendata/ksco8-explanatory-task-extraction",
     "osh-hazard-classification": sb.REPO / "opendata/osh-hazard-classification",
+    "osh-work-duties": sb.REPO / "opendata/osh-work-duties",
 }
 
 

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { DataPreview, type PreviewTable } from "@/components/dataset-preview";
 import {
   DataIndex,
   type IndexSource,
@@ -32,6 +33,10 @@ export type TaskExtractionSpec = {
   files?: readonly DownloadFile[];
   /** 한눈에 보기 page (precomputed counts). */
   overview?: string;
+  /** 미리보기 rows (web/data/previews/<slug>.json). */
+  preview?: { tables: readonly PreviewTable[] };
+  /** DEMO screen (a placeholder until its content is decided). */
+  demo?: string;
   hold?: ReactNode;
 };
 
@@ -56,6 +61,9 @@ export function TaskExtractionPage({ spec }: { spec: TaskExtractionSpec }) {
         ...(spec.overview
           ? [{ label: "한눈에 보기", href: spec.overview, secondary: true }]
           : []),
+        ...(spec.demo
+          ? [{ label: "DEMO 보기", href: spec.demo, secondary: true }]
+          : []),
       ]}
     >
       <DataIndex
@@ -64,6 +72,7 @@ export function TaskExtractionPage({ spec }: { spec: TaskExtractionSpec }) {
         sources={spec.sources}
         note={spec.note}
       />
+      {spec.preview && <DataPreview data={spec.preview} />}
       <UseCases items={spec.uses} />
       {spec.files ? (
         <Downloads groups={[{ files: spec.files }]}>

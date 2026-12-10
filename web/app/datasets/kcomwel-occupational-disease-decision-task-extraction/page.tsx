@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { isAdmin } from "@/lib/admin";
 import { kcomwelTasksPublic } from "@/lib/catalog";
 import { TaskExtractionPage } from "@/components/task-extraction-page";
+import preview from "@/data/previews/kcomwel-occupational-disease-decision-task-extraction.json";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "업무상질병 판정서 작업 추출" };
 
@@ -16,6 +17,8 @@ export default async function KcomwelTasksPage() {
         version: "2026-12-10.1",
         overview:
           "/datasets/kcomwel-occupational-disease-decision-task-extraction/overview",
+        demo: "/datasets/kcomwel-occupational-disease-decision-task-extraction/demo",
+        preview,
         badge: "실제 자료 + LLM 가공 · 초안",
         intro: (
           <p className="osh-copy">

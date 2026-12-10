@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { isAdmin } from "@/lib/admin";
 import { moelWorkCodePublic } from "@/lib/catalog";
 import { TaskExtractionPage } from "@/components/task-extraction-page";
+import preview from "@/data/previews/moel-work-code-action-decomposition.json";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "고용노동부 작업코드 행위 분해표" };
 
@@ -15,6 +16,8 @@ export default async function MoelWorkCodePage() {
         title: "고용노동부 작업코드 행위 분해표",
         version: "2026-12-10.1",
         overview: "/datasets/moel-work-code-action-decomposition/overview",
+        demo: "/datasets/moel-work-code-action-decomposition/demo",
+        preview,
         badge: "실제 자료 + LLM 가공 · 초안",
         intro: (
           <p className="osh-copy">

@@ -133,6 +133,15 @@ PACKAGES = {
         "bucket": "osh-hazard-classification-research",
         "digest": None,
     },
+    # Downloads only: the delivered 0.3 package as is (law text and its tables, no personal data),
+    # opened at the Hub operator's decision on 2026-12-10 although its ACCESS.md lists no approval.
+    "osh-work-duties": {
+        "title": "작업별 안전보건 법적의무",
+        "module": None,
+        "version": "0.3",
+        "bucket": "osh-work-duties-research",
+        "digest": None,
+    },
 }
 # The packaged templates set margins with inline style attributes; scripts stay 'self' only.
 CSP = (

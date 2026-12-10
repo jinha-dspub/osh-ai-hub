@@ -6,6 +6,8 @@ import {
   type IndexSource,
   type IndexTable,
 } from "@/components/data-index";
+import { DataPreview } from "@/components/dataset-preview";
+import preview from "@/data/previews/ksic-crosswalk.json";
 import {
   DatasetPage,
   Downloads,
@@ -138,6 +140,11 @@ export default async function KsicPage() {
           href: "/datasets/ksic-crosswalk/overview",
           secondary: true,
         },
+        {
+          label: "DEMO 보기",
+          href: "/datasets/ksic-crosswalk/demo",
+          secondary: true,
+        },
       ]}
     >
       <DataIndex
@@ -146,6 +153,7 @@ export default async function KsicPage() {
         sources={indexSources}
         note="숫자가 같아도 차수가 다르면 다른 코드입니다. 예: 10차 20121은 산업용 가스 제조업, 11차 20121은 수소 제조업. 1~8차 코드와 연계는 들어 있지 않습니다."
       />
+      <DataPreview data={preview} />
 
       <UseCases
         items={[

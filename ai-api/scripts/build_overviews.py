@@ -498,6 +498,57 @@ def hazard():
     }
 
 
+def work_duties():
+    d = DATA / "osh-work-duties/data"
+    duties = list(rows(d / "duties.csv", "utf-8-sig"))
+    kind = {r["record_id"]: r["calc_의무유형"] for r in duties}
+    kinds = [k for k, _ in Counter(kind.values()).most_common()]
+    reqs = list(rows(d / "requirements.csv", "utf-8-sig"))
+    req_kinds = [k for k, _ in Counter(r["calc_요구종류"] for r in reqs).most_common()]
+    pairs = Counter((kind[r["record_id"]], r["calc_요구종류"]) for r in reqs)
+    laws = Counter(r["src_법령명"] for r in rows(d / "documents.csv", "utf-8-sig"))
+    labels = list(rows(d / "process_labels_ai.csv", "utf-8-sig"))
+    group_duties = defaultdict(set)
+    for r in labels:
+        group_duties[r["ai_공정군"]].add(r["record_id"])
+    groups = Counter({g: len(ids) for g, ids in group_duties.items()})
+    return {
+        "headline": [
+            {"label": "의무", "value": len(duties)},
+            {"label": "세부 요구", "value": len(reqs)},
+            {"label": "근거 법령", "value": len(laws)},
+            {"label": "AI 임시 공정", "value": len({r["ai_공정"] for r in labels})},
+        ],
+        "charts": [
+            chart("kinds", "의무유형별 의무 수", "bar", "건", rows=bar(Counter(kind.values()))),
+            chart(
+                "requirements",
+                "의무유형 × 세부 요구 종류",
+                "heatmap",
+                "항목",
+                note="의무 한 건에 붙은 교육내용·자격·점검사항 등 세부 요구 항목 수입니다. 작업지휘자 지정·신호는 조문에 세부 항목이 없어 0입니다.",
+                **heatmap(pairs, req_kinds, kinds),
+            ),
+            chart(
+                "groups",
+                "임시 공정군별 의무 수",
+                "bar",
+                "건",
+                note="공정군은 AI(Claude)가 붙인 임시 판단이고 사람이 검토하지 않았습니다. 의무 한 건이 여러 공정군에 들어갈 수 있습니다.",
+                rows=bar(groups),
+            ),
+            chart(
+                "laws",
+                "원문 연결이 가리키는 법령",
+                "bar",
+                "건",
+                note="의무와 원문(항목 원문·교육시간·근거 조문)의 연결 398건을 법령별로 셌습니다.",
+                rows=bar(laws),
+            ),
+        ],
+    }
+
+
 BUILDERS = {
     "ksic-crosswalk": ksic,
     "oiics-kosha-source": oiics_kosha,
@@ -507,6 +558,7 @@ BUILDERS = {
     "ncs-competency-unit-task-extraction": ncs,
     "ksco8-explanatory-task-extraction": ksco8,
     "osh-hazard-classification": hazard,
+    "osh-work-duties": work_duties,
 }
 
 

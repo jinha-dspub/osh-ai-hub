@@ -14,6 +14,7 @@ import {
   Landmark,
   Layers3,
   ListChecks,
+  Scale,
   Network,
   Stethoscope,
   Tags,
@@ -71,6 +72,11 @@ const BY_SLUG: Record<string, ArtSpec> = {
     icon: Biohazard,
     title: "유해인자 표준코드",
     detail: "분류 계층 · 별표21·22",
+  },
+  "osh-work-duties": {
+    icon: Scale,
+    title: "작업별 법적의무",
+    detail: "의무 141 · 근거 조문",
   },
   "osh-synonym-vocab": {
     icon: BookA,
