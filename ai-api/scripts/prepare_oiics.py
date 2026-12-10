@@ -4,7 +4,7 @@
 
 Two editions, both by 임이로, read with the standard library only:
   - 20261209 (current): 기인물 표준체계_20261209_임이로.xlsx, its one sheet. Same 1,651 OIICS codes
-    as 1.0; KOSHA codes revised for 339 of them; no 검수/매핑상태/비고 columns.
+    as 1.0; KOSHA codes revised for 337 of them; no 검수/매핑상태/비고 columns.
   - 1.0 (previous): 기인물 OIICS와 KOSHA 마이그레이션_v1.0.xlsx, sheet 20261129 only, without the
     `임이로 의견` column (internal working notes, mostly "?").
 They are written to opendata/oiics-kosha-source/data/oiics_kosha_mapping.csv and
