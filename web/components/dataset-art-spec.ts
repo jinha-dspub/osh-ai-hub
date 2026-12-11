@@ -14,6 +14,7 @@ import {
   Landmark,
   Layers3,
   ListChecks,
+  Route,
   Scale,
   Network,
   Stethoscope,
@@ -97,6 +98,11 @@ const BY_SLUG: Record<string, ArtSpec> = {
     icon: BriefcaseBusiness,
     title: "NCS 능력단위 → 작업",
     detail: "직무 · 행위 · 대상 · 수단",
+  },
+  "task-word-code-trace": {
+    icon: Route,
+    title: "작업 낱말 → v2 코드",
+    detail: "판정서 · 판례 · 직업지식서",
   },
   "ksco8-explanatory-task-extraction": {
     icon: IdCard,

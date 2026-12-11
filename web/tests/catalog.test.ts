@@ -177,3 +177,15 @@ describe("task-extraction drafts", () => {
     }
   });
 });
+
+describe("task word → v2 code trace samples", () => {
+  it("stays an admin draft until the owner opens it", async () => {
+    const { visibleDatasets, taskWordTracePublic } = await import(
+      "../lib/catalog"
+    );
+    const slugs = (admin: boolean) => visibleDatasets(admin).map((d) => d.slug);
+    expect(taskWordTracePublic).toBe(false);
+    expect(slugs(true)).toContain("task-word-code-trace");
+    expect(slugs(false)).not.toContain("task-word-code-trace");
+  });
+});

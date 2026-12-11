@@ -207,6 +207,41 @@ SPECS = {
             distinct=lambda r: r["calc_의무유형"],
         )
     ],
+    "task-word-code-trace": lambda d: [
+        table(
+            d,
+            "task-word-code-trace",
+            name,
+            file,
+            [
+                ("원천", "원천"),
+                ("작업이름", "작업"),
+                ("구실", "구실"),
+                ("원래꼴", "원문 낱말"),
+                ("대표어", "대표어"),
+                ("v2코드", "v2 코드"),
+                ("v2이름", "v2 이름"),
+                ("대응", "대응"),
+            ],
+            pick,
+            keep=keep,
+            distinct=lambda r: r["원천"],
+        )
+        for name, file, pick, keep in [
+            (
+                "문서 샘플",
+                "data/samples.csv",
+                "원천마다 v2 코드가 붙은 첫 행",
+                lambda r: bool(r["v2코드"]),
+            ),
+            (
+                "대응별 예시",
+                "data/match_examples.csv",
+                "원천마다 v2 코드가 붙지 않은 첫 행",
+                lambda r: not r["v2코드"],
+            ),
+        ]
+    ],
     "kcomwel-occupational-disease-decision-task-extraction": lambda d: task(
         d, "kcomwel-occupational-disease-decision-task-extraction", "작업"
     ),

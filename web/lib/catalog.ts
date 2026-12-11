@@ -839,6 +839,36 @@ export const ksco8TasksDataset: Dataset = {
 // Public with downloads at the owner's explicit decision (2026-12-10) although the package advised
 // 공개 보류 (해설서 is KOGL type 3, no derivatives, and the records quote it).
 export const ksco8TasksPublic = true;
+// Admin-only draft (owner's choice, 2026-12-11): creator, method and source terms unknown, and no
+// download route because the gateway's download links do not check the admin role
+// (docs/TASK-WORD-TRACE-INTAKE-REVIEW.md).
+export const taskWordTracePublic = false;
+export const taskWordTraceDataset: Dataset = {
+  isReal: true,
+  slug: "task-word-code-trace",
+  title: "작업 낱말–v2 코드 대응 샘플",
+  description:
+    "KG직업지식서·업무상질병 판정서·산업안전 판례에서 뽑은 작업 낱말(행위·대상·수단·공간)이 묶음과 v2 코드(ACT-·ENT-)에 어떻게 붙었는지 한 줄씩 따라가는 샘플 1,233줄입니다. 원본 전체의 대응 결과 집계를 함께 담았습니다.",
+  category: "작업·직무",
+  format: "CSV",
+  kind: "text",
+  tags: [
+    "작업 낱말",
+    "v2 코드",
+    "대응",
+    "판정서",
+    "판례",
+    "KG직업지식서",
+    "샘플",
+  ],
+  updated: "2026-12-11",
+  year: 2026,
+  api: false,
+  ai: false,
+  accent: "blue",
+  sample: [],
+  variables: [],
+};
 export const familyDesignDataset: Dataset = {
   isReal: true,
   slug: "family-design",
@@ -915,6 +945,7 @@ export function visibleDatasets(admin = false): Dataset[] {
     [kcomwelTasksDataset, kcomwelTasksPublic],
     [ncsTasksDataset, ncsTasksPublic],
     [ksco8TasksDataset, ksco8TasksPublic],
+    [taskWordTraceDataset, taskWordTracePublic],
   ] as const;
   const published = [
     lifeYearsDataset,
