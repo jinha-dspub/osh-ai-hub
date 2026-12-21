@@ -869,10 +869,10 @@ export const taskWordTraceDataset: Dataset = {
   sample: [],
   variables: [],
 };
-// Admin-only draft: the package's ACCESS.md gives the introduction to admins and says external release
-// is not approved. Its DEMO runs as packaged at /demo/sems-air/, real aggregates only with a one-time
-// access code (docs/SEMS-AIR-INTAKE-REVIEW.md).
-export const semsAirPublic = false;
+// Intro public at the owner's decision (2026-12-21) although the package's ACCESS.md says external
+// release is not approved. The DEMO still runs as packaged at /demo/sems-air/: real aggregates only
+// with a one-time access code (docs/SEMS-AIR-INTAKE-REVIEW.md).
+export const semsAirPublic = true;
 export const semsAirDataset: Dataset = {
   isReal: true,
   slug: "sems-air",

@@ -32,7 +32,7 @@
   - 앱은 화면을 `/demo/sems-air/`에서 내지만 API·로그인·이미지는 `/api`·`/auth`·`/media`에 있다.
   - 게이트웨이 `ai-api/app/sems_air.py`가 `/demo/sems-air/{api,auth,media}/…`를 앱의 원래 경로로 넘긴다.
   - `ai-api/scripts/patch_sems_air.py`가 화면 번들의 API 호출 7곳과 카탈로그 `media_base`에 접두어를 붙인다. 앱 묶음 파일 2개만 바뀌고 `data/`는 그대로다.
-- 소개 `/datasets/sems-air`(관리자 초안, `semsAirPublic = false`): 다른 자료와 같은 틀이다. 미리보기는 패키지의 합성 3행이며 ‘DEMO · 합성 예시’로 표시한다. ‘DEMO 보기’는 실제 탐색 화면으로 간다.
+- 소개 `/datasets/sems-air`(2026-12-21 운영자 결정으로 공개, `semsAirPublic = true`): 다른 자료와 같은 틀이다. 미리보기는 패키지의 합성 3행이며 ‘DEMO · 합성 예시’로 표시한다. ‘DEMO 보기’는 실제 탐색 화면으로 간다.
 - 파일 받기(Storage)는 만들지 않았다. 내려받기는 DEMO 안의 CSV 내보내기(세션 필요, 보호 집계만)뿐이다.
 
 ## 실행 확인 (2026-12-21, 루프백 게이트웨이 8199 → 서비스 8767)
@@ -71,6 +71,5 @@ set -a; . ../../deploy.env; set +a
 ## 남은 것
 
 - 원자료 제공 기관·이용 조건·재배포 범위, 연구책임자·공개 문의처(패키지 HANDOFF 1번).
-- 외부 공개 결정(소개를 공개로 돌리려면 `semsAirPublic`).
 - 2024년 ‘환산농도’의 의미.
 - Docker·nginx 설정은 쓰지 않았다(Hub 게이트웨이와 사용자 unit으로 대신함).

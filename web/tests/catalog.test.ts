@@ -191,11 +191,11 @@ describe("task word → v2 code trace samples", () => {
 });
 
 describe("SEMS air emissions", () => {
-  it("stays an admin draft until the owner opens it", async () => {
+  it("lists the intro for every visitor since the owner opened it", async () => {
     const { visibleDatasets, semsAirPublic } = await import("../lib/catalog");
     const slugs = (admin: boolean) => visibleDatasets(admin).map((d) => d.slug);
-    expect(semsAirPublic).toBe(false);
+    expect(semsAirPublic).toBe(true);
     expect(slugs(true)).toContain("sems-air");
-    expect(slugs(false)).not.toContain("sems-air");
+    expect(slugs(false)).toContain("sems-air");
   });
 });

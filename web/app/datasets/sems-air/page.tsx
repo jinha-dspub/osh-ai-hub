@@ -62,7 +62,7 @@ export default async function SemsAirPage() {
   if (!semsAirPublic && !(await isAdmin())) notFound();
   return (
     <DatasetPage
-      badge="실제 자료 · 보호 집계 · 2026-12-15.1 · 관리자 초안"
+      badge="실제 자료 · 보호 집계 · 2026-12-15.1"
       title="SEMS 1~5종 대기배출 데이터셋"
       intro={
         <>
@@ -140,8 +140,8 @@ export default async function SemsAirPage() {
         </p>
         <p className="osh-copy">
           원자료·가공물 이용 조건과 연구책임자는 확인되지 않았고, 패키지는 외부
-          공개 승인이 없다고 적고 있습니다. 그래서 이 소개는 관리자 초안이며,
-          DEMO의 실제 집계는 접속 코드를 받은 사람만 봅니다.
+          공개 승인이 없다고 적고 있습니다. 이 소개는 2026-12-21 Hub 운영자
+          결정으로 공개하며, DEMO의 실제 집계는 접속 코드를 받은 사람만 봅니다.
         </p>
       </Limits>
     </DatasetPage>
