@@ -16,14 +16,17 @@ export type PreviewTable = {
 
 export function DataPreview({
   data,
+  note,
 }: {
   data: { tables: readonly PreviewTable[] };
+  /** Replaces the default "실제 자료 일부" line, e.g. for a synthetic example. */
+  note?: string;
 }) {
   return (
     <DatasetSection title="미리보기" id="preview">
       <p className="osh-copy">
-        DEMO 미리보기 · 실제 자료 일부. 정해 둔 규칙으로 고른 몇 행이며 대표성을
-        주장하지 않습니다. 긴 칸은 잘랐고, 여러 값은 ‘·’로 이었습니다.
+        {note ??
+          "DEMO 미리보기 · 실제 자료 일부. 정해 둔 규칙으로 고른 몇 행이며 대표성을 주장하지 않습니다. 긴 칸은 잘랐고, 여러 값은 ‘·’로 이었습니다."}
       </p>
       {data.tables.map((t) => (
         <div key={t.name} className="osh-stack" style={{ marginBottom: 32 }}>

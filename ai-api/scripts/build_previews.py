@@ -207,6 +207,26 @@ SPECS = {
             distinct=lambda r: r["calc_의무유형"],
         )
     ],
+    # The package ships no real rows for a preview, only its synthetic preview.csv (3 rows).
+    "sems-air": lambda d: [
+        table(
+            d,
+            "sems-air",
+            "DEMO · 합성 예시",
+            "data/preview.csv",
+            [
+                ("자료구분", "자료구분"),
+                ("연도", "연도"),
+                ("종군", "종군"),
+                ("도료 유형", "도료 유형"),
+                ("도료 사용 사업장(곳)", "도료 사용 사업장(곳)"),
+                ("총탄화수소 기록 보유(곳)", "총탄화수소 기록 보유(곳)"),
+                ("총탄화수소 기록 연결률(%)", "연결률(%)"),
+                ("보호 상태", "보호 상태"),
+            ],
+            "패키지의 합성 예시 3행 전부 (실제 값 아님)",
+        )
+    ],
     "task-word-code-trace": lambda d: [
         table(
             d,

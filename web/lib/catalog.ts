@@ -869,6 +869,28 @@ export const taskWordTraceDataset: Dataset = {
   sample: [],
   variables: [],
 };
+// Admin-only draft: the package's ACCESS.md gives the introduction to admins and says external release
+// is not approved. Its DEMO runs as packaged at /demo/sems-air/, real aggregates only with a one-time
+// access code (docs/SEMS-AIR-INTAKE-REVIEW.md).
+export const semsAirPublic = false;
+export const semsAirDataset: Dataset = {
+  isReal: true,
+  slug: "sems-air",
+  title: "SEMS 1~5종 대기배출 데이터셋",
+  description:
+    "대기배출원관리시스템(SEMS) 1~3종·4·5종 사업장의 2020~2024년 확정자료를 사업장 식별정보 없이 집계한 자료입니다. 배출 패널, 공정별 물질, 방지시설, 자가측정, 원료·연료, 지역별 배출, 배출구 유형 등 서비스 표 14개와 접속 코드로 여는 탐색 DEMO가 있습니다.",
+  category: "작업환경·건강",
+  format: "CSV",
+  kind: "statistics",
+  tags: ["SEMS", "대기배출", "배출량", "방지시설", "자가측정", "보호 집계"],
+  updated: "2026-12-21",
+  year: 2026,
+  api: false,
+  ai: false,
+  accent: "blue",
+  sample: [],
+  variables: [],
+};
 export const familyDesignDataset: Dataset = {
   isReal: true,
   slug: "family-design",
@@ -946,6 +968,7 @@ export function visibleDatasets(admin = false): Dataset[] {
     [ncsTasksDataset, ncsTasksPublic],
     [ksco8TasksDataset, ksco8TasksPublic],
     [taskWordTraceDataset, taskWordTracePublic],
+    [semsAirDataset, semsAirPublic],
   ] as const;
   const published = [
     lifeYearsDataset,

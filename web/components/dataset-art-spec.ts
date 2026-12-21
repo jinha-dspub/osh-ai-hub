@@ -4,6 +4,7 @@ import {
   BookA,
   BriefcaseBusiness,
   Building2,
+  Factory,
   Camera,
   FileText,
   FlaskConical,
@@ -98,6 +99,11 @@ const BY_SLUG: Record<string, ArtSpec> = {
     icon: BriefcaseBusiness,
     title: "NCS 능력단위 → 작업",
     detail: "직무 · 행위 · 대상 · 수단",
+  },
+  "sems-air": {
+    icon: Factory,
+    title: "SEMS 대기배출",
+    detail: "배출 · 공정 · 방지시설 · 지역",
   },
   "task-word-code-trace": {
     icon: Route,
