@@ -869,16 +869,16 @@ export const taskWordTraceDataset: Dataset = {
   sample: [],
   variables: [],
 };
-// Intro public at the owner's decision (2026-12-21) although the package's ACCESS.md says external
-// release is not approved. The DEMO still runs as packaged at /demo/sems-air/: real aggregates only
-// with a one-time access code (docs/SEMS-AIR-INTAKE-REVIEW.md).
+// Intro, downloads and DEMO public at the owner's decision (2026-12-21) although the package's
+// ACCESS.md says external release is not approved; the package's one-time access codes are switched
+// off with SEMS_AIR_PUBLIC=1 (docs/SEMS-AIR-INTAKE-REVIEW.md).
 export const semsAirPublic = true;
 export const semsAirDataset: Dataset = {
   isReal: true,
   slug: "sems-air",
   title: "SEMS 1~5종 대기배출 데이터셋",
   description:
-    "대기배출원관리시스템(SEMS) 1~3종·4·5종 사업장의 2020~2024년 확정자료를 사업장 식별정보 없이 집계한 자료입니다. 배출 패널, 공정별 물질, 방지시설, 자가측정, 원료·연료, 지역별 배출, 배출구 유형 등 서비스 표 14개와 접속 코드로 여는 탐색 DEMO가 있습니다.",
+    "대기배출원관리시스템(SEMS) 1~3종·4·5종 사업장의 2020~2024년 확정자료를 사업장 식별정보 없이 집계한 자료입니다. 배출 패널, 공정별 물질, 방지시설, 자가측정, 원료·연료, 지역별 배출, 배출구 유형 등 서비스 표 14개와 탐색 DEMO가 있습니다.",
   category: "작업환경·건강",
   format: "CSV",
   kind: "statistics",

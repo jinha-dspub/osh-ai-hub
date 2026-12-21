@@ -4,7 +4,10 @@ The sems-air app (2026-12-15.1) serves its screen at /demo/sems-air/ already, bu
 code calls /api/... and the stack-type images come from /media/... at the host root. On
 osh.ai.kr only /demo/* reaches this server, so this script rewrites those two kinds of URL to
 carry the prefix, and drops the local-only "PowerShell에서 scripts\\start.ps1 …" hint from the
-session-required notice (on the server, codes come from the admin). Route decorators stay unchanged: the gateway (ai-api/app/sems_air.py) maps
+session-required notice (on the server, codes come from the admin), and lets
+SEMS_AIR_PUBLIC=1 open the real-data API and images without a session (the owner opened the DEMO
+to everyone on 2026-12-21; leave the variable unset to bring the one-time codes back). Route
+decorators stay unchanged: the gateway (ai-api/app/sems_air.py) maps
 /demo/sems-air/{api,auth,media}/... back to the app's own paths.
 
 Only the app bundle is touched. The data bundle (data/) is never changed, because the app
@@ -34,6 +37,14 @@ HINT_OLD = (
     "`scripts\\\\start.ps1 -Mode LocalReviewed`}),`를 실행하면 출력되는 1회용 접속 주소로 "
     "여세요. 다른 사람과 주소를 공유하지 마세요.`]})"
 )
+AUTH_OLD = """    if MODE == "Synthetic":
+        return True
+    return _session_ok(request.cookies.get(SESSION_COOKIE))"""
+AUTH_NEW = """    if MODE == "Synthetic":
+        return True
+    if os.environ.get("SEMS_AIR_PUBLIC") == "1":  # PATCHED-FOR-OSH-HUB: DEMO open to everyone
+        return True
+    return _session_ok(request.cookies.get(SESSION_COOKIE))"""
 HINT_NEW = "(0,x.jsx)(`p`,{children:`접속 주소는 다른 사람과 공유하지 마세요.`})"
 HELPER = """def _hub_stack_types(s):  # PATCHED-FOR-OSH-HUB: images are served under /demo/sems-air/media/
     if isinstance(s, dict) and str(s.get("media_base", "")).startswith("/media/"):
@@ -79,11 +90,20 @@ def main(root: Path):
         text = text.replace(CATALOG_OLD, CATALOG_NEW).replace(HELPER_ANCHOR, HELPER + HELPER_ANCHOR)
         app.write_text(text, encoding="utf-8")
         print(f"{'demo/api/app.py':<28}   1 media_base prefix")
+    text = app.read_text(encoding="utf-8")
+    if AUTH_NEW in text:
+        print(f"{'public switch':<28} already")
+    elif text.count(AUTH_OLD) == 1:
+        app.write_text(text.replace(AUTH_OLD, AUTH_NEW), encoding="utf-8")
+        print(f"{'public switch':<28}   1 SEMS_AIR_PUBLIC check")
+    else:
+        raise SystemExit("demo/api/app.py: authorized() not as expected")
     (root / NOTE).write_text(
         "# Patched for osh.ai.kr\n\n"
         "ai-api/scripts/patch_sems_air.py rewrote the browser bundle's /api/ calls and the\n"
         "catalog's stack-type media_base to carry /demo/sems-air, and removed the local PowerShell\n"
-        "hint from the session-required notice. SHA256SUMS still lists the\n"
+        "hint from the session-required notice, and added the SEMS_AIR_PUBLIC switch to authorized().\n"
+        "SHA256SUMS still lists the\n"
         "files as delivered, so `sha256sum -c` reports those two files as changed. data/ is\n"
         "untouched.\n",
         encoding="utf-8",

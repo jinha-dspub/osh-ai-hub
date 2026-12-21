@@ -52,7 +52,11 @@
 | 세션으로 catalog·options·query·export | 모두 동작 (보기 14개, 탭 7개, CSV) |
 | 이미지 | 세션 없이 401, 세션 있으면 200 |
 
-## 접속 코드 발급
+## DEMO 공개 (2026-12-21)
+
+운영자 결정으로 DEMO를 누구나 연다. `patch_sems_air.py`가 앱의 `authorized()`에 `SEMS_AIR_PUBLIC=1`일 때 세션 없이 통과하는 분기를 넣었고, `local_asset/sems-air/deploy.env`에 `SEMS_AIR_PUBLIC=1`을 두었다. 코드 없이 catalog·query·export·이미지가 동작하는 것과 깨끗한 브라우저에서 화면이 결과를 내는 것을 확인했다. 코드 방식으로 되돌리려면 그 줄을 지우고 `systemctl --user restart osh-sems-air`를 실행한다.
+
+## 접속 코드 발급 (SEMS_AIR_PUBLIC을 끈 경우)
 
 ```sh
 cd /home/shield/osh-ai-hub/local_asset/sems-air/current

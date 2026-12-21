@@ -21,7 +21,8 @@ export const metadata = { title: "SEMS 1~5종 대기배출 데이터셋" };
 
 // Facts from the delivered sems-air 2026-12-15.1 package (README, QUALITY.md, data/validation.json).
 // The DEMO is the package's own explorer at /demo/sems-air/ (osh-sems-air.service behind the
-// gateway, ai-api/app/sems_air.py), opened only with a one-time access code issued on the server.
+// gateway, ai-api/app/sems_air.py), open to everyone since 2026-12-21 (SEMS_AIR_PUBLIC=1 turns off
+// the package's one-time access codes).
 // See docs/SEMS-AIR-INTAKE-REVIEW.md.
 const DEMO = "/demo/sems-air/";
 // 60-second signed links from the private sems-air-research bucket (opened to everyone at the owner's
@@ -135,7 +136,7 @@ export default async function SemsAirPage() {
       stats="서비스 표 14개 · 집계 371,805칸 · 2024년 사업장 1~3종 4,003곳 · 4·5종 58,414곳 · 사업장 5곳 미만 칸은 숨김"
       actions={[
         { label: "데이터 받기", href: "#download" },
-        { label: "DEMO 보기 (접속 코드 필요)", href: DEMO, secondary: true },
+        { label: "DEMO 보기", href: DEMO, secondary: true },
       ]}
     >
       <DataIndex
@@ -168,11 +169,10 @@ export default async function SemsAirPage() {
 
       <DatasetSection title="DEMO 이용" id="demo">
         <p className="osh-copy">
-          DEMO는 패키지가 정한 방식 그대로 동작합니다. 실제 집계는 관리자가
-          서버에서 발급한 1회용 접속 주소(15분 안에 한 번)로 연 사람만 볼 수
-          있고, 세션은 8시간 뒤 끝납니다. 주소 없이 열면 ‘검토 세션이
-          필요합니다’ 안내만 보입니다. 같은 보호 집계 전체는 위 ‘데이터
-          받기’에서 로그인 없이 받을 수 있습니다.
+          DEMO는 로그인 없이 누구나 엽니다. 업종·공정·물질·지역·연도를 고르고
+          ‘결과 조회’를 누르면 보호 집계를 표·차트로 보고, 보는 조건 그대로
+          CSV(한 번에 최대 20,000행)로 받습니다. 같은 보호 집계 전체는 아래
+          ‘데이터 받기’에서 표 단위로 받을 수 있습니다.
         </p>
       </DatasetSection>
 
@@ -212,9 +212,9 @@ export default async function SemsAirPage() {
         </p>
         <p className="osh-copy">
           원자료·가공물 이용 조건과 연구책임자는 확인되지 않았고, 패키지는 외부
-          공개 승인이 없다고 적고 있습니다. 소개와 보호 집계 파일은 2026-12-21
-          Hub 운영자 결정으로 공개합니다. DEMO 화면은 패키지가 정한 대로 접속
-          코드로만 엽니다.
+          공개 승인이 없다고 적고 있습니다. 소개·보호 집계 파일·DEMO는
+          2026-12-21 Hub 운영자 결정으로 공개합니다. 패키지가 정한 1회용 접속
+          코드는 이 결정으로 껐습니다.
         </p>
       </Limits>
     </DatasetPage>
