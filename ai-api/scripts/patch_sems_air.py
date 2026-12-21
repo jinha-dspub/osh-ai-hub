@@ -3,7 +3,8 @@
 The sems-air app (2026-12-15.1) serves its screen at /demo/sems-air/ already, but its browser
 code calls /api/... and the stack-type images come from /media/... at the host root. On
 osh.ai.kr only /demo/* reaches this server, so this script rewrites those two kinds of URL to
-carry the prefix. Route decorators stay unchanged: the gateway (ai-api/app/sems_air.py) maps
+carry the prefix, and drops the local-only "PowerShell에서 scripts\\start.ps1 …" hint from the
+session-required notice (on the server, codes come from the admin). Route decorators stay unchanged: the gateway (ai-api/app/sems_air.py) maps
 /demo/sems-air/{api,auth,media}/... back to the app's own paths.
 
 Only the app bundle is touched. The data bundle (data/) is never changed, because the app
@@ -26,6 +27,14 @@ EXPECTED_API_CALLS = 7
 CATALOG_OLD = '"stack_types": c.get("stack_types")}'
 CATALOG_NEW = '"stack_types": _hub_stack_types(c.get("stack_types"))}'
 HELPER_ANCHOR = '@app.get("/api/catalog")'
+# The session-required notice tells local users to run start.ps1; on the server only the
+# no-sharing warning stays (the message above it already says to ask the admin for an address).
+HINT_OLD = (
+    "(0,x.jsxs)(`p`,{children:[`PowerShell에서 `,(0,x.jsx)(`code`,{children:"
+    "`scripts\\\\start.ps1 -Mode LocalReviewed`}),`를 실행하면 출력되는 1회용 접속 주소로 "
+    "여세요. 다른 사람과 주소를 공유하지 마세요.`]})"
+)
+HINT_NEW = "(0,x.jsx)(`p`,{children:`접속 주소는 다른 사람과 공유하지 마세요.`})"
 HELPER = """def _hub_stack_types(s):  # PATCHED-FOR-OSH-HUB: images are served under /demo/sems-air/media/
     if isinstance(s, dict) and str(s.get("media_base", "")).startswith("/media/"):
         return {**s, "media_base": "/demo/sems-air" + s["media_base"]}
@@ -53,6 +62,14 @@ def main(root: Path):
             raise SystemExit(f"{bundles[0].name}: {count} API calls, expected {EXPECTED_API_CALLS}")
         bundles[0].write_text(new, encoding="utf-8")
         print(f"{bundles[0].name:<28} {count:>3} API call(s)")
+    js = bundles[0].read_text(encoding="utf-8")
+    if HINT_NEW in js:
+        print(f"{'session notice':<28} already")
+    elif js.count(HINT_OLD) == 1:
+        bundles[0].write_text(js.replace(HINT_OLD, HINT_NEW), encoding="utf-8")
+        print(f"{'session notice':<28}   1 PowerShell hint removed")
+    else:
+        raise SystemExit(f"{bundles[0].name}: session-required notice not as expected")
     text = app.read_text(encoding="utf-8")
     if CATALOG_NEW in text:
         print(f"{'demo/api/app.py':<28} already")
@@ -65,7 +82,8 @@ def main(root: Path):
     (root / NOTE).write_text(
         "# Patched for osh.ai.kr\n\n"
         "ai-api/scripts/patch_sems_air.py rewrote the browser bundle's /api/ calls and the\n"
-        "catalog's stack-type media_base to carry /demo/sems-air. SHA256SUMS still lists the\n"
+        "catalog's stack-type media_base to carry /demo/sems-air, and removed the local PowerShell\n"
+        "hint from the session-required notice. SHA256SUMS still lists the\n"
         "files as delivered, so `sha256sum -c` reports those two files as changed. data/ is\n"
         "untouched.\n",
         encoding="utf-8",
