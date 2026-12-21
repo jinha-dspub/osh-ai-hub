@@ -142,6 +142,17 @@ PACKAGES = {
         "bucket": "osh-work-duties-research",
         "digest": None,
     },
+    # SEMS 대기배출 protected aggregates (2026-12-21, docs/SEMS-AIR-INTAKE-REVIEW.md): downloads only;
+    # the explorer is the package's own app behind app.sems_air. Opened to everyone at the owner's
+    # decision although the app itself shows them only to one-time-code sessions. Files come from
+    # opendata/sems-air built by scripts/prepare_sems_air.py.
+    "sems-air": {
+        "title": "SEMS 1~5종 대기배출 데이터셋",
+        "module": None,
+        "version": "2026-12-15.1",
+        "bucket": "sems-air-research",
+        "digest": None,
+    },
 }
 # The packaged templates set margins with inline style attributes; scripts stay 'self' only.
 CSP = (

@@ -11,8 +11,10 @@ import preview from "@/data/previews/sems-air.json";
 import {
   DatasetPage,
   DatasetSection,
+  Downloads,
   Limits,
   UseCases,
+  type DownloadFile,
 } from "@/components/dataset-page";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "SEMS 1~5종 대기배출 데이터셋" };
@@ -22,6 +24,58 @@ export const metadata = { title: "SEMS 1~5종 대기배출 데이터셋" };
 // gateway, ai-api/app/sems_air.py), opened only with a one-time access code issued on the server.
 // See docs/SEMS-AIR-INTAKE-REVIEW.md.
 const DEMO = "/demo/sems-air/";
+// 60-second signed links from the private sems-air-research bucket (opened to everyone at the owner's
+// decision, 2026-12-21). Rows are from opendata/sems-air/reports/STATS.json.
+const DOWNLOAD = "/demo/sems-air/download/";
+const table = (id: string, label: string, note: string): DownloadFile => ({
+  label,
+  href: `${DOWNLOAD}idx-${id.replaceAll("_", "-")}`,
+  file: `${id}.csv`,
+  note,
+});
+const tableFiles: readonly DownloadFile[] = [
+  table("01_emission_panel", "01 연간 배출 패널", "30,772행 · 18열"),
+  table("02_process_pollutants", "02 공정별 물질 목록", "154,615행 · 25열"),
+  table("03_control_facilities", "03 방지시설 특성", "10,582행 · 19열"),
+  table("04_self_measurement", "04 자가측정 이력", "4,093행 · 23열"),
+  table("05_material_fuel", "05 원료·연료 사용", "2,417행 · 17열"),
+  table("05_material_fuel__paint_thc", "05 도료–총탄화수소", "537행 · 24열"),
+  table("06_production_energy", "06 생산·에너지 효율", "580행 · 25열"),
+  table("07_regional_emissions", "07 지역별 배출 분포", "94,394행 · 15열"),
+  table(
+    "07_regional_emissions__sites",
+    "07 지역별 사업장 현황",
+    "6,895행 · 12열",
+  ),
+  table(
+    "07_regional_emissions__agency",
+    "07 관할기관별 배출",
+    "40,682행 · 12열",
+  ),
+  table(
+    "07_regional_emissions__population",
+    "07 인구 대비 배출",
+    "3,781행 · 12열",
+  ),
+  table(
+    "07_regional_emissions__industry_mix",
+    "07 지역별 업종 구성",
+    "3,872행 · 8열",
+  ),
+  table("08_change_flags", "08 배출 변화·점검 지표", "17,664행 · 25열"),
+  table("09_stack_types", "09 배출구 유형", "921행 · 17열"),
+];
+const dictFiles: readonly DownloadFile[] = [
+  table("dict_industry", "업종 사전", "77행 · 5열"),
+  table("dict_pollutant", "물질 사전", "66행 · 1열"),
+  table("dict_process", "공정 사전", "471행 · 2열"),
+  {
+    label: "전체 묶음",
+    href: `${DOWNLOAD}full-zip`,
+    file: "sems-air-2026-12-15.1-full.zip",
+    note: "전달받은 Parquet 17개와 catalog.json·validation.json, 패키지 문서",
+  },
+];
 
 const indexTables: readonly IndexTable[] = [
   {
@@ -79,7 +133,10 @@ export default async function SemsAirPage() {
         </>
       }
       stats="서비스 표 14개 · 집계 371,805칸 · 2024년 사업장 1~3종 4,003곳 · 4·5종 58,414곳 · 사업장 5곳 미만 칸은 숨김"
-      actions={[{ label: "DEMO 보기 (접속 코드 필요)", href: DEMO }]}
+      actions={[
+        { label: "데이터 받기", href: "#download" },
+        { label: "DEMO 보기 (접속 코드 필요)", href: DEMO, secondary: true },
+      ]}
     >
       <DataIndex
         lead="모든 표는 집계 칸이 한 행입니다. 차원 값 ‘전체’는 그 차원을 합친 행이라 개별 값과 더하면 중복됩니다. 값이 빈 칸은 status_*·cell_status 열이 이유(보호 처리·자료 없음·산출 불가)를 알려 주고, 실측 0은 0으로 남습니다."
@@ -114,10 +171,25 @@ export default async function SemsAirPage() {
           DEMO는 패키지가 정한 방식 그대로 동작합니다. 실제 집계는 관리자가
           서버에서 발급한 1회용 접속 주소(15분 안에 한 번)로 연 사람만 볼 수
           있고, 세션은 8시간 뒤 끝납니다. 주소 없이 열면 ‘검토 세션이
-          필요합니다’ 안내만 보입니다. CSV 내려받기는 화면과 같은 보호 집계만,
-          한 번에 최대 20,000행입니다.
+          필요합니다’ 안내만 보입니다. 같은 보호 집계 전체는 위 ‘데이터
+          받기’에서 로그인 없이 받을 수 있습니다.
         </p>
       </DatasetSection>
+
+      <Downloads
+        groups={[
+          { title: "서비스 표 14개", files: tableFiles },
+          { title: "코드 사전과 전체 묶음", files: dictFiles },
+        ]}
+      >
+        <p className="osh-help">
+          CSV는 Excel에서 한글이 바로 보이는 BOM 붙은 UTF-8이고, 열 이름은
+          Parquet 그대로입니다. 숨긴 칸은 비어 있고 그 이유는 status_*·
+          cell_status 열에 있습니다. ‘-’처럼 수식으로 읽힐 수 있는 글자 칸은
+          앞에 ’를 붙였습니다(DEMO의 CSV 내보내기와 같은 규칙). 원래 바이트는
+          전체 묶음의 Parquet에 있습니다.
+        </p>
+      </Downloads>
 
       <Limits
         credit={
@@ -140,8 +212,9 @@ export default async function SemsAirPage() {
         </p>
         <p className="osh-copy">
           원자료·가공물 이용 조건과 연구책임자는 확인되지 않았고, 패키지는 외부
-          공개 승인이 없다고 적고 있습니다. 이 소개는 2026-12-21 Hub 운영자
-          결정으로 공개하며, DEMO의 실제 집계는 접속 코드를 받은 사람만 봅니다.
+          공개 승인이 없다고 적고 있습니다. 소개와 보호 집계 파일은 2026-12-21
+          Hub 운영자 결정으로 공개합니다. DEMO 화면은 패키지가 정한 대로 접속
+          코드로만 엽니다.
         </p>
       </Limits>
     </DatasetPage>

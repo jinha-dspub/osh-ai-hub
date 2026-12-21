@@ -10,6 +10,7 @@
     python scripts/upload_safetybread_storage.py ncs-competency-unit-task-extraction
     python scripts/upload_safetybread_storage.py kcomwel-occupational-disease-decision-task-extraction
     python scripts/upload_safetybread_storage.py ksco8-explanatory-task-extraction
+    python scripts/upload_safetybread_storage.py sems-air
 
 For each dataset: the author's release zip and the index files named in dataset.json
 `downloads` are uploaded byte-for-byte from the serving release (NAS serving/current; for KOSHA
@@ -53,6 +54,7 @@ SOURCES = {
     "ksco8-explanatory-task-extraction": sb.REPO / "opendata/ksco8-explanatory-task-extraction",
     "osh-hazard-classification": sb.REPO / "opendata/osh-hazard-classification",
     "osh-work-duties": sb.REPO / "opendata/osh-work-duties",
+    "sems-air": sb.REPO / "opendata/sems-air",
 }
 
 

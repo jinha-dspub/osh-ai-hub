@@ -124,3 +124,13 @@ def test_direct_access_is_refused_by_the_gateway(upstream):
     with TestClient(app, client=("192.168.0.55", 1234)) as c:
         assert c.get(PREFIX + "/", headers=HEADERS).status_code == 403
     assert upstream.requests == []
+
+
+def test_download_routes_are_the_gateways_not_the_apps(upstream, monkeypatch, tmp_path):
+    from app import safetybread_apps as sb
+
+    monkeypatch.setattr(sb, "manifest_path", lambda slug: tmp_path / "missing.json")
+    with TestClient(app, client=("192.168.0.3", 1234)) as c:
+        assert c.get(PREFIX + "/download/idx-01-emission-panel", headers=HEADERS).status_code == 503
+        assert c.get(PREFIX + "/api/downloads", headers=HEADERS).status_code == 503
+    assert upstream.requests == []

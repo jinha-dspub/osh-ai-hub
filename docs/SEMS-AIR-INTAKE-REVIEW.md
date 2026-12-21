@@ -33,7 +33,12 @@
   - 게이트웨이 `ai-api/app/sems_air.py`가 `/demo/sems-air/{api,auth,media}/…`를 앱의 원래 경로로 넘긴다.
   - `ai-api/scripts/patch_sems_air.py`가 화면 번들의 API 호출 7곳과 카탈로그 `media_base`에 접두어를 붙인다. 앱 묶음 파일 2개만 바뀌고 `data/`는 그대로다.
 - 소개 `/datasets/sems-air`(2026-12-21 운영자 결정으로 공개, `semsAirPublic = true`): 다른 자료와 같은 틀이다. 미리보기는 패키지의 합성 3행이며 ‘DEMO · 합성 예시’로 표시한다. ‘DEMO 보기’는 실제 탐색 화면으로 간다.
-- 파일 받기(Storage)는 만들지 않았다. 내려받기는 DEMO 안의 CSV 내보내기(세션 필요, 보호 집계만)뿐이다.
+- 파일 받기(2026-12-21 운영자 결정으로 누구나): `ai-api/scripts/prepare_sems_air.py`(릴리스 venv로 실행)가 `opendata/sems-air/`를 만든다. 내용은 자료 묶음 그대로의 `data/`, 패키지 `docs/`, 표 17개의 BOM CSV(`excel/`)다.
+  - CSV 규칙은 앱의 CSV 내보내기와 같다(수식처럼 시작하는 글자 칸 앞에 ’).
+  - 서비스 표 14개의 행 합계는 371,805로 `validation.json`과 같다.
+  - 비공개 버킷 `sems-air-research`에 18개 파일(CSV 17 + 전체 zip)을 올리고 재다운로드해 해시를 확인했다.
+  - `/demo/sems-air/download/<id>`가 60초 서명 링크를 준다. 이 경로는 게이트웨이가 앱 프록시보다 먼저 받는다(테스트로 고정).
+  - 이 파일들은 접속 코드 없이 받으므로, 패키지가 정한 ‘실자료는 코드 세션으로만’을 파일에 한해 운영자가 푼 것이다. DEMO 화면은 그대로 코드로만 연다.
 
 ## 실행 확인 (2026-12-21, 루프백 게이트웨이 8199 → 서비스 8767)
 
@@ -70,6 +75,7 @@ set -a; . ../../deploy.env; set +a
 
 ## 남은 것
 
+- 로그인 전 안내문의 로컬용 PowerShell 문구는 지웠다(`patch_sems_air.py`).
 - 원자료 제공 기관·이용 조건·재배포 범위, 연구책임자·공개 문의처(패키지 HANDOFF 1번).
 - 2024년 ‘환산농도’의 의미.
 - Docker·nginx 설정은 쓰지 않았다(Hub 게이트웨이와 사용자 unit으로 대신함).
