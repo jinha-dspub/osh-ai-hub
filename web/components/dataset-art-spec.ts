@@ -103,7 +103,7 @@ const BY_SLUG: Record<string, ArtSpec> = {
   "sems-air": {
     icon: Factory,
     title: "SEMS 대기배출",
-    detail: "배출 · 공정 · 방지시설 · 지역",
+    detail: "배출 · 업종 · 지역 · 대기질",
   },
   "task-word-code-trace": {
     icon: Route,

@@ -1,86 +1,78 @@
-"""Build the sems-air download package from the installed release, never changing the release.
+"""Build the SEMS 1.1.0 download package from the installed release, never changing the release.
 
-    local_asset/sems-air/current/.venv/bin/python ai-api/scripts/prepare_sems_air.py
+    python ai-api/scripts/prepare_sems_air.py
 
-Run with the release's own venv (duckdb). Reads local_asset/sems-air/current and writes
-opendata/sems-air/ (gitignored):
+Reads local_asset/sems-air/current (sems-server 1.1.0, checked against its assets.json first) and
+rewrites opendata/sems-air/ (gitignored) with:
 
-  data/            the data bundle as delivered (Parquet, catalog.json, validation.json, preview.csv)
-  docs/            the package's documents (README, ACCESS, QUALITY, …)
-  excel/<t>.csv    one UTF-8 BOM CSV per Parquet table for the single-file downloads
-  dataset.json     the package's dataset.json plus a `downloads` list for the upload script
-  reports/STATS.json  rows and columns per table
+  data/              the 14 CSVs as delivered (UTF-8 BOM, Korean file names)
+  download/          the package's user zip, data_dictionary.csv and STATS.json as delivered
+  README.md, ACCESS.md  the package's documents
+  dataset.json       file list with ASCII download ids for upload_safetybread_storage.py
 
-The data bundle is checked against validation.json first, so only the validated aggregates are
-offered. CSV cells follow the app's own export rule (demo/api/app.py safe_cell): numbers stay
-numbers, negatives included, and a text cell that starts like a formula gets a leading '.
-The full zip built by upload_safetybread_storage.py skips excel/, so it holds the bundle as delivered.
+Standard library only. Files are copied byte for byte: the CSVs' only formula-like cells are a lone
+"-" (Excel keeps it as text) and three "- 대응 없음" in data_dictionary.csv, left as delivered.
 """
 
-import csv
 import hashlib
 import json
-import re
 import shutil
 from pathlib import Path
-
-import duckdb
 
 ROOT = Path(__file__).resolve().parents[2]
 RELEASE = (ROOT / "local_asset/sems-air/current").resolve()
 OUT = ROOT / "opendata/sems-air"
-FORMULA = re.compile(r"^[=+\-@\t\r]")
+VERSION = "1.1.0"
+USER_ZIP = f"SEMS-data-{VERSION}.zip"
 
 
-def safe_cell(v):
-    if v is None:
-        return ""
-    if isinstance(v, bool):
-        return "예" if v else "아니오"
-    if isinstance(v, float) and v.is_integer() and abs(v) < 1e15:
-        return str(int(v))
-    if isinstance(v, (int, float)):
-        return repr(v) if isinstance(v, float) else str(v)
-    s = str(v)
-    return "'" + s if FORMULA.match(s) else s
+def sha256(path: Path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def main():
-    data = RELEASE / "data"
-    val = json.loads((data / "validation.json").read_text(encoding="utf-8"))
-    if val.get("status") != "passed" or val.get("data_kind") != "real":
-        raise SystemExit("data bundle is not a passed real-aggregate validation")
-    for rel, digest in val["file_sha256"].items():
-        if hashlib.sha256((data / rel).read_bytes()).hexdigest() != digest:
-            raise SystemExit(f"{rel} differs from validation.json")
+    manifest = json.loads((RELEASE / "assets.json").read_text(encoding="utf-8"))
+    checked = 0
+    for entry in manifest:
+        if entry["path"].startswith(("data/", "download/")):
+            path = RELEASE / "content" / entry["path"]
+            if path.stat().st_size != entry["size"] or sha256(path) != entry["sha256"]:
+                raise SystemExit(f"{entry['path']} differs from assets.json")
+            checked += 1
     if OUT.is_symlink():
         OUT.unlink()
-    for d in ("data", "docs", "excel"):
-        shutil.rmtree(OUT / d, ignore_errors=True)
-    (OUT / "reports").mkdir(parents=True, exist_ok=True)
-    shutil.copytree(data, OUT / "data")
-    shutil.copytree(RELEASE / "docs", OUT / "docs")
-    (OUT / "excel").mkdir()
-    con = duckdb.connect()
-    stats, downloads = {}, []
-    for p in sorted(data.glob("*.parquet")):
-        cur = con.execute("SELECT * FROM read_parquet(?)", [p.as_posix()])
-        cols = [c[0] for c in cur.description]
-        rel = f"excel/{p.stem}.csv"
-        n = 0
-        with open(OUT / rel, "w", encoding="utf-8-sig", newline="") as f:
-            w = csv.writer(f, lineterminator="\r\n")
-            w.writerow(cols)
-            while batch := cur.fetchmany(10000):
-                w.writerows([safe_cell(v) for v in r] for r in batch)
-                n += len(batch)
-        stats[p.stem] = {"rows": n, "columns": len(cols)}
-        downloads.append(rel)
-    meta = json.loads((RELEASE / "dataset.json").read_text(encoding="utf-8"))
-    meta["downloads"] = downloads
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+    shutil.copytree(RELEASE / "content/data", OUT / "data")
+    shutil.copytree(RELEASE / "content/download", OUT / "download")
+    for name in ("README.md", "ACCESS.md"):
+        shutil.copyfile(RELEASE / name, OUT / name)
+    downloads = []
+    for path in sorted((OUT / "data").glob("*.csv")):
+        number = path.stem.split("_", 1)[0]
+        downloads.append({"path": f"data/{path.name}", "id": f"table-{number}"})
+    downloads += [
+        {"path": f"download/{USER_ZIP}", "id": "user-zip"},
+        {"path": "download/data_dictionary.csv", "id": "data-dictionary"},
+        {"path": "download/STATS.json", "id": "stats"},
+    ]
+    meta = {
+        "id": "sems-air",
+        "version": VERSION,
+        "source": "sems-server-1.1.0.zip (2026-12-21)",
+        "downloads": downloads,
+        "files": [
+            {
+                "path": d["path"],
+                "bytes": (OUT / d["path"]).stat().st_size,
+                "sha256": sha256(OUT / d["path"]),
+            }
+            for d in downloads
+        ],
+    }
     (OUT / "dataset.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n")
-    (OUT / "reports/STATS.json").write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n")
-    print(json.dumps(stats, ensure_ascii=False))
+    print(f"{checked} files checked, {len(downloads)} downloads")
 
 
 if __name__ == "__main__":

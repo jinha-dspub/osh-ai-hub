@@ -10,7 +10,7 @@
     python scripts/upload_safetybread_storage.py ncs-competency-unit-task-extraction
     python scripts/upload_safetybread_storage.py kcomwel-occupational-disease-decision-task-extraction
     python scripts/upload_safetybread_storage.py ksco8-explanatory-task-extraction
-    python scripts/upload_safetybread_storage.py sems-air
+    python scripts/upload_safetybread_storage.py sems-air-files
 
 For each dataset: the author's release zip and the index files named in dataset.json
 `downloads` are uploaded byte-for-byte from the serving release (NAS serving/current; for KOSHA
@@ -54,7 +54,9 @@ SOURCES = {
     "ksco8-explanatory-task-extraction": sb.REPO / "opendata/ksco8-explanatory-task-extraction",
     "osh-hazard-classification": sb.REPO / "opendata/osh-hazard-classification",
     "osh-work-duties": sb.REPO / "opendata/osh-work-duties",
-    "sems-air": sb.REPO / "opendata/sems-air",
+    # SEMS 1.1.0, built by scripts/prepare_sems_air.py; served under its own route because the
+    # app itself owns /demo/sems-air/download/.
+    "sems-air-files": sb.REPO / "opendata/sems-air",
 }
 
 
@@ -94,11 +96,17 @@ def selected(slug, source, output):
     """(id, path, published name) in the order shown on the intro page."""
     meta = json.loads((source / "dataset.json").read_text(encoding="utf-8"))
     files = [("full-zip", full_zip(slug, source, output), None)]
-    for rel in meta.get("downloads", []):
+    for item in meta.get("downloads", []):
+        # A plain path, or {"path", "id"} when the file name is not a valid ASCII id (Korean names).
+        rel, given = (item["path"], item["id"]) if isinstance(item, dict) else (item, None)
         path = source / rel
         if not path.is_file():
             raise FileNotFoundError(rel)
-        kind = "release-zip" if rel.startswith("release/") else "idx-" + path.stem.replace("_", "-")
+        if given is not None and not sb.FILE_ID.match(given):
+            raise ValueError(f"bad download id {given!r}")
+        kind = given or (
+            "release-zip" if rel.startswith("release/") else "idx-" + path.stem.replace("_", "-")
+        )
         files.append((kind, path, None))
     return [(i, p, n or p.name) for i, p, n in files]
 
@@ -127,7 +135,9 @@ def main(slug):
     files = []
     for identifier, path, name in selected(slug, source, output):
         checksum = digest(path)
-        key = f"{cfg['prefix']}/{checksum[:16]}/{name}"
+        # Storage keys must be ASCII; a Korean file name keeps its name only as the download name.
+        stored = name if name.isascii() else identifier + path.suffix
+        key = f"{cfg['prefix']}/{checksum[:16]}/{stored}"
         upload(cfg, path, key, output)
         files.append(
             {

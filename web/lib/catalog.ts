@@ -869,20 +869,20 @@ export const taskWordTraceDataset: Dataset = {
   sample: [],
   variables: [],
 };
-// Intro, downloads and DEMO public at the owner's decision (2026-12-21) although the package's
-// ACCESS.md says external release is not approved; the package's one-time access codes are switched
-// off with SEMS_AIR_PUBLIC=1 (docs/SEMS-AIR-INTAKE-REVIEW.md).
+// sems-server 1.1.0. Intro, downloads and DEMO public at the owner's decision (2026-12-21) although
+// the package's ACCESS.md says it is for internal review only; the package's logins are switched off
+// with SEMS_PUBLIC=1 (docs/SEMS-AIR-INTAKE-REVIEW.md).
 export const semsAirPublic = true;
 export const semsAirDataset: Dataset = {
   isReal: true,
   slug: "sems-air",
   title: "SEMS 1~5종 대기배출 데이터셋",
   description:
-    "대기배출원관리시스템(SEMS) 1~3종·4·5종 사업장의 2020~2024년 확정자료를 사업장 식별정보 없이 집계한 자료입니다. 배출 패널, 공정별 물질, 방지시설, 자가측정, 원료·연료, 지역별 배출, 배출구 유형 등 서비스 표 14개와 탐색 DEMO가 있습니다.",
+    "대기배출원관리시스템(SEMS) 1~5종 사업장의 2020~2024년 연간 배출량을 가명 사업장 단위로 정리하고 업종·지역 집계, 대기 측정값, 행정경계, NIOSH 노출 경로와 연결한 CSV 14개입니다. 배출 통계·사업장 비교·유해성 지도·조사 대상 선정 DEMO가 있습니다.",
   category: "작업환경·건강",
   format: "CSV",
   kind: "statistics",
-  tags: ["SEMS", "대기배출", "배출량", "방지시설", "자가측정", "보호 집계"],
+  tags: ["SEMS", "대기배출", "배출량", "방지시설", "대기질", "NIOSH"],
   updated: "2026-12-21",
   year: 2026,
   api: false,

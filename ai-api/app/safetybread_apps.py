@@ -142,14 +142,14 @@ PACKAGES = {
         "bucket": "osh-work-duties-research",
         "digest": None,
     },
-    # SEMS 대기배출 protected aggregates (2026-12-21, docs/SEMS-AIR-INTAKE-REVIEW.md): downloads only;
-    # the explorer is the package's own app behind app.sems_air. Opened to everyone at the owner's
-    # decision although the app itself shows them only to one-time-code sessions. Files come from
-    # opendata/sems-air built by scripts/prepare_sems_air.py.
-    "sems-air": {
+    # SEMS 대기배출 분석 서버 1.1.0 files (2026-12-21, docs/SEMS-AIR-INTAKE-REVIEW.md): downloads
+    # only, under their own slug because the app behind app.sems_air owns /demo/sems-air/download/.
+    # Site-level pseudonymised tables, opened to everyone at the owner's decision against the
+    # package's own advice. Files come from opendata/sems-air built by scripts/prepare_sems_air.py.
+    "sems-air-files": {
         "title": "SEMS 1~5종 대기배출 데이터셋",
         "module": None,
-        "version": "2026-12-15.1",
+        "version": "1.1.0",
         "bucket": "sems-air-research",
         "digest": None,
     },

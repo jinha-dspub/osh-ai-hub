@@ -66,6 +66,15 @@ def table(data, slug, name, file, columns, pick, keep=lambda r: True, distinct=N
     }
 
 
+def rounded(spec, columns, digits=1):
+    """Round the delivered float columns (e.g. 1042.6029999999998) for display only."""
+    for row in spec["rows"]:
+        for i in columns:
+            if row[i] not in ("", None):
+                row[i] = f"{float(row[i]):,.{digits}f}"
+    return spec
+
+
 def task(data, slug, name, location=True):
     cols = [
         ("ai_task_name", "작업"),
@@ -207,24 +216,29 @@ SPECS = {
             distinct=lambda r: r["calc_의무유형"],
         )
     ],
-    # The package ships no real rows for a preview, only its synthetic preview.csv (3 rows).
+    # SEMS 1.1.0: the industry comparison table (aggregates, no case IDs), one row per substance.
     "sems-air": lambda d: [
-        table(
-            d,
-            "sems-air",
-            "DEMO · 합성 예시",
-            "data/preview.csv",
-            [
-                ("자료구분", "자료구분"),
-                ("연도", "연도"),
-                ("종군", "종군"),
-                ("도료 유형", "도료 유형"),
-                ("도료 사용 사업장(곳)", "도료 사용 사업장(곳)"),
-                ("총탄화수소 기록 보유(곳)", "총탄화수소 기록 보유(곳)"),
-                ("총탄화수소 기록 연결률(%)", "연결률(%)"),
-                ("보호 상태", "보호 상태"),
-            ],
-            "패키지의 합성 예시 3행 전부 (실제 값 아님)",
+        rounded(
+            table(
+                d,
+                "sems-air",
+                "02 업종비교",
+                "data/02_업종비교.csv",
+                [
+                    ("연도", "연도"),
+                    ("종", "종"),
+                    ("업종명", "업종"),
+                    ("물질", "물질"),
+                    ("사업장수", "사업장 수"),
+                    ("합계kg", "합계(kg)"),
+                    ("중앙값kg", "중앙값(kg)"),
+                    ("P90kg", "90백분위(kg)"),
+                ],
+                "2024년 사업장 20곳 이상 행에서 물질마다 첫 행 (앞쪽 5종, kg은 소수 첫째 자리)",
+                keep=lambda r: r["연도"] == "2024" and int(r["사업장수"]) >= 20,
+                distinct=lambda r: r["물질"],
+            ),
+            range(5, 8),
         )
     ],
     "task-word-code-trace": lambda d: [
