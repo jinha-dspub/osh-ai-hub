@@ -5,6 +5,7 @@ import {
   visibleDatasets,
   categories,
   filterDatasets,
+  tagCounts,
   type CatalogFilters,
 } from "@/lib/catalog";
 import {
@@ -13,6 +14,8 @@ import {
   DatasetCard,
   EmptyState,
 } from "@/components/ui";
+import { DatasetMap } from "@/components/dataset-map";
+import { TagFilter } from "@/components/tag-filter";
 export const metadata = { title: "데이터 찾기" };
 export default async function DatasetsPage({
   searchParams,
@@ -20,16 +23,36 @@ export default async function DatasetsPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-  const f: CatalogFilters = {};
+  const tags = [...new Set([params.tag ?? []].flat())].filter(Boolean);
+  const f: Omit<CatalogFilters, "tags"> = {};
   for (const key of ["q", "category", "format", "ai", "api", "sort"] as const) {
     const value = params[key];
     if (typeof value === "string") f[key] = value;
   }
   const admin = await isAdmin();
   const datasets = visibleDatasets(admin);
-  const results = filterDatasets(f, datasets);
+  const results = filterDatasets({ ...f, tags }, datasets);
   const active = Object.entries(f).filter(
     ([key, value]) => value && key !== "sort" && value !== "전체",
+  );
+  const filtered = active.length > 0 || tags.length > 0;
+  const listView = params.view === "list";
+  const showMap = !filtered && !listView && !f.sort;
+  // Every link and form on the page keeps the other conditions through this.
+  const query = (nextTags: string[], skip?: string) => {
+    const next = new URLSearchParams(
+      Object.entries(f).filter(([k, v]) => k !== skip && v),
+    );
+    for (const tag of nextTags) next.append("tag", tag);
+    if (listView) next.set("view", "list");
+    return `/datasets?${next}`;
+  };
+  const keep = (
+    <>
+      {tags.map((tag) => (
+        <input key={tag} type="hidden" name="tag" value={tag} />
+      ))}
+    </>
   );
   return (
     <>
@@ -38,7 +61,7 @@ export default async function DatasetsPage({
         title="데이터에서 답을 찾아보세요"
         description="연구와 현장에 필요한 데이터를 찾고 출처와 활용 방법을 살펴보세요."
       >
-        <SearchForm value={f.q} />
+        <SearchForm value={f.q}>{keep}</SearchForm>
       </PageIntro>
       <div className="container catalog-layout">
         <form action="/datasets" className="filter-sidebar">
@@ -51,6 +74,8 @@ export default async function DatasetsPage({
             </Link>
           </div>
           {f.q && <input type="hidden" name="q" value={f.q} />}
+          {keep}
+          {listView && <input type="hidden" name="view" value="list" />}
           <fieldset className="filter-group">
             <legend>분야</legend>
             {categories
@@ -130,7 +155,12 @@ export default async function DatasetsPage({
           </button>
         </form>
         <div className="catalog-results">
-          {(!f.category ||
+          <TagFilter
+            counts={tagCounts(datasets)}
+            selected={tags}
+            href={(next) => query(next)}
+          />
+          {!showMap && !tags.length && (!f.category ||
             f.category === "전체" ||
             f.category === "산재·직업병") && (
             <div className="info-note teal-note">
@@ -149,12 +179,32 @@ export default async function DatasetsPage({
                 데이터{admin ? " · 관리자 예제 포함" : ""}
               </span>
             </span>
+            <div className="catalog-controls">
+              {!filtered && (
+                <nav className="view-switch" aria-label="보기 방식">
+                  <Link
+                    href="/datasets"
+                    aria-current={showMap ? "page" : undefined}
+                  >
+                    한눈에 보기
+                  </Link>
+                  <Link
+                    href="/datasets?view=list"
+                    aria-current={showMap ? undefined : "page"}
+                  >
+                    목록 보기
+                  </Link>
+                </nav>
+              )}
+              {!showMap && (
             <form action="/datasets">
               {Object.entries(f)
                 .filter(([k]) => k !== "sort")
                 .map(([k, v]) => (
                   <input key={k} type="hidden" name={k} value={v} />
                 ))}
+              {keep}
+              <input type="hidden" name="view" value="list" />
               <select
                 name="sort"
                 aria-label="정렬 방식"
@@ -167,17 +217,16 @@ export default async function DatasetsPage({
                 정렬
               </button>
             </form>
+              )}
+            </div>
           </div>
-          {active.length > 0 && (
+          {filtered && (
             <div className="active-filters">
               {active.map(([key, value]) => {
-                const next = new URLSearchParams(
-                  Object.entries(f).filter(([k, v]) => k !== key && v),
-                );
                 return (
                   <Link
                     key={key}
-                    href={`/datasets?${next}`}
+                    href={query(tags, key)}
                     aria-label={`${key === "ai" ? "AI 학습" : key === "api" ? "API" : value} 필터 해제`}
                   >
                     {key === "ai" ? "AI 학습" : key === "api" ? "API" : value}
@@ -185,9 +234,21 @@ export default async function DatasetsPage({
                   </Link>
                 );
               })}
+              {tags.map((tag) => (
+                <Link
+                  key={`tag-${tag}`}
+                  href={query(tags.filter((t) => t !== tag))}
+                  aria-label={`${tag} 태그 해제`}
+                >
+                  #{tag}
+                  <X size={11} />
+                </Link>
+              ))}
             </div>
           )}
-          {results.length ? (
+          {showMap ? (
+            <DatasetMap datasets={results} />
+          ) : results.length ? (
             <div className="dataset-grid">
               {results.map((d) => (
                 <DatasetCard dataset={d} key={d.slug} />

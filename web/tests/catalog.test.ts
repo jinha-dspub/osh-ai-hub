@@ -199,3 +199,23 @@ describe("SEMS air emissions", () => {
     expect(slugs(false)).toContain("sems-air");
   });
 });
+
+describe("overview table and tags", () => {
+  it("places every published dataset and gives it several unique tags", async () => {
+    const { visibleDatasets } = await import("../lib/catalog");
+    for (const d of visibleDatasets()) {
+      expect(d.map, d.slug).toBeDefined();
+      expect(d.tags.length, d.slug).toBeGreaterThan(1);
+      expect(new Set(d.tags).size, d.slug).toBe(d.tags.length);
+    }
+  });
+  it("requires every selected tag to match exactly", async () => {
+    const { visibleDatasets, tagCounts } = await import("../lib/catalog");
+    const all = visibleDatasets();
+    const slugs = (tags: string[]) =>
+      filterDatasets({ tags }, all).map((d) => d.slug);
+    expect(slugs(["기인물", "현장 용어"])).toEqual(["oiics-field-terms"]);
+    expect(slugs(["기인"])).toEqual([]);
+    for (const [tag, n] of tagCounts(all)) expect(slugs([tag])).toHaveLength(n);
+  });
+});

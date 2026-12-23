@@ -15,9 +15,11 @@ import { artEyebrow, artSpec } from "@/components/dataset-art-spec";
 export function SearchForm({
   value = "",
   large = false,
+  children,
 }: {
   value?: string;
   large?: boolean;
+  children?: React.ReactNode;
 }) {
   return (
     <form
@@ -25,6 +27,7 @@ export function SearchForm({
       className={`search-form ${large ? "large" : ""}`}
       role="search"
     >
+      {children}
       <Search size={large ? 23 : 19} />
       <input
         aria-label="데이터 검색어"
@@ -186,8 +189,10 @@ export function DatasetCard({ dataset: d }: { dataset: Dataset }) {
         </h3>
         <p>{d.description}</p>
         <div className="tags">
-          {d.tags.slice(0, 2).map((t) => (
-            <span key={t}>#{t}</span>
+          {d.tags.map((t) => (
+            <Link key={t} href={`/datasets?tag=${encodeURIComponent(t)}`}>
+              #{t}
+            </Link>
           ))}
         </div>
         <div className="card-bottom">

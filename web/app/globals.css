@@ -764,6 +764,19 @@ select:focus-visible,
   gap: 6px;
   flex-wrap: wrap;
 }
+.tags a {
+  position: relative;
+  z-index: 2;
+  font-size: 12px;
+  background: #edf3fb;
+  padding: 3px 7px;
+  color: #435a78;
+  border-radius: 3px;
+}
+.tags a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
 .tags span {
   font-size: 10px;
   background: #edf3fb;

@@ -12,7 +12,26 @@ export const categories = [
   "데이터 제작 가이드",
 ] as const;
 export type Category = (typeof categories)[number];
+// Axes of the overview table on /datasets: columns are what kind of material it is, rows what it is about.
+export const mapNatures = [
+  { name: "분류·용어", hint: "기준을 맞출 때" },
+  { name: "법령·지침·제도", hint: "요건을 확인할 때" },
+  { name: "사례·현황", hint: "실제를 분석할 때" },
+] as const;
+export const mapSubjects = [
+  "기업·업종",
+  "작업·직무",
+  "유해·위험요인",
+  "재해·질병",
+  "공통",
+] as const;
+export type MapCell = {
+  subject: (typeof mapSubjects)[number];
+  nature: (typeof mapNatures)[number]["name"];
+};
 export type Dataset = {
+  // One main cell per dataset; without it the dataset is listed below the table.
+  map?: MapCell;
   isReal?: boolean;
   slug: string;
   title: string;
@@ -340,6 +359,8 @@ export type CatalogFilters = {
   ai?: string;
   api?: string;
   sort?: string;
+  // Every tag must match exactly.
+  tags?: string[];
 };
 const normalize = (value: string) =>
   value.toLocaleLowerCase().replace(/\s+/g, "");
@@ -355,6 +376,7 @@ export function filterDatasets(
           normalize([d.title, d.description, ...d.tags].join(" ")).includes(
             query,
           )) &&
+        (filters.tags ?? []).every((tag) => d.tags.includes(tag)) &&
         (!filters.category ||
           filters.category === "전체" ||
           d.category === filters.category) &&
@@ -367,6 +389,15 @@ export function filterDatasets(
         ? a.title.localeCompare(b.title, "ko")
         : b.updated.localeCompare(a.updated),
     );
+}
+export function tagCounts(source: Dataset[]): [string, number][] {
+  const counts = new Map<string, number>();
+  for (const d of source)
+    for (const tag of new Set(d.tags))
+      counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  return [...counts].sort(
+    (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"),
+  );
 }
 export function findDataset(slug: string) {
   return datasets.find((d) => d.slug === slug);
@@ -407,6 +438,7 @@ export const copdDataset: Dataset = {
 export const sanjeDataset: Dataset = {
   isReal: true,
   slug: "sanje",
+  map: { subject: "재해·질병", nature: "사례·현황" },
   title: "산재 판정사례",
   description:
     "COPD·뇌심혈관·암·감염성질환·난청·근골격계·기타 7개 질환군의 61,566개 사례를 살펴봅니다. 연구자 윤진하 · 연세대학교 산업보건연구소.",
@@ -423,6 +455,8 @@ export const sanjeDataset: Dataset = {
     "난청",
     "근골격계",
     "분진",
+    "업무상질병",
+    "질병",
   ],
   updated: "2026-09-20",
   year: 2021,
@@ -435,6 +469,7 @@ export const sanjeDataset: Dataset = {
 export const oshmasterDataset: Dataset = {
   isReal: true,
   slug: "oshmaster",
+  map: { subject: "공통", nature: "분류·용어" },
   title: "산업안전보건 표준분류 마스터",
   description:
     "19개 표준 식별자의 원 코드 98,638개와 동의어·판본별 계층을 탐색합니다. 질병·직업·산업·유해인자 분류를 연구자료에 연결하세요.",
@@ -450,6 +485,9 @@ export const oshmasterDataset: Dataset = {
     "KSIC",
     "직업",
     "유해인자",
+    "업종",
+    "질병",
+    "동의어",
   ],
   updated: "2026-09-21",
   year: 2026,
@@ -462,13 +500,23 @@ export const oshmasterDataset: Dataset = {
 export const lanyardDataset: Dataset = {
   isReal: true,
   slug: "lanyard",
+  map: { subject: "작업·직무", nature: "사례·현황" },
   title: "안전대 체결 라벨링 데이터셋",
   description:
     "공사현장 사진에서 안전대 죔줄이 구조물에 걸려 있는지 판정합니다. AIHub 공사현장 안전장비 사진으로 학습한 검출기·형태 규칙과 Claude 확인을 결합했습니다.",
   category: "이미지·AI 학습",
   format: "IMAGE",
   kind: "image",
-  tags: ["안전대", "죔줄", "추락", "PPE", "보호구", "이미지 판정"],
+  tags: [
+    "안전대",
+    "죔줄",
+    "추락",
+    "PPE",
+    "보호구",
+    "이미지 판정",
+    "건설현장",
+    "AI 학습",
+  ],
   updated: "2026-09-30",
   year: 2026,
   api: false,
@@ -482,6 +530,7 @@ export const lanyardPublic = true;
 export const supportProgramsDataset: Dataset = {
   isReal: true,
   slug: "osh-support-programs",
+  map: { subject: "기업·업종", nature: "법령·지침·제도" },
   title: "안전보건 지원사업 요건",
   description:
     "산업안전보건 지원사업 114건의 규모·업종·지역·유해인자 요건과 지원비율·한도를 한 표로 모았습니다. 우리 사업장이 받을 수 있는 지원을 찾아보세요.",
@@ -496,6 +545,8 @@ export const supportProgramsDataset: Dataset = {
     "지자체",
     "KSIC",
     "JSONL",
+    "업종",
+    "유해인자",
   ],
   updated: "2026-10-01",
   year: 2026,
@@ -512,6 +563,7 @@ export const supportProgramsPublic = true;
 export const corporateOhsDataset: Dataset = {
   isReal: true,
   slug: "corporate-ohs-disclosures",
+  map: { subject: "기업·업종", nature: "사례·현황" },
   title: "기업·기관 안전보건 공개정보",
   description:
     "기업·공공기관 47곳의 안전보건 공개지표 845행을 DART 사고 공시·고용노동부 산재공표와 원문 근거로 연결했습니다. 기업·업종·지표별로 무엇이 공개됐는지 살펴보세요.",
@@ -526,6 +578,8 @@ export const corporateOhsDataset: Dataset = {
     "산재공표",
     "중대재해",
     "지속가능경영보고서",
+    "공공기관",
+    "업종",
   ],
   updated: "2026-10-01",
   year: 2026,
@@ -541,6 +595,7 @@ export const corporateOhsPublic = true;
 export const publicOhsDataset: Dataset = {
   isReal: true,
   slug: "public-ohs-analysis",
+  map: { subject: "기업·업종", nature: "사례·현황" },
   title: "공공기관 안전보건 분석",
   description:
     "공공기관 355곳의 ALIO 안전 공시와, 공공기관 입찰·계약에서 업체에 요구되는 안전보건 판정기준(점수기준·법정 의무·근거 인용)을 모았습니다. 우리 업체의 입찰 준비 상태를 점검해 보세요.",
@@ -555,6 +610,8 @@ export const publicOhsDataset: Dataset = {
     "안전관리등급",
     "중대재해",
     "JSONL",
+    "안전보건 공시",
+    "법적의무",
   ],
   updated: "2026-10-01",
   year: 2026,
@@ -569,13 +626,24 @@ export const publicOhsPublic = true;
 export const koshaGraphragDataset: Dataset = {
   isReal: true,
   slug: "kosha-guide-graphrag",
+  map: { subject: "공통", nature: "법령·지침·제도" },
   title: "KOSHA GUIDE 그래프 검색 자료",
   description:
     "한국산업안전보건공단 기술지침 658건의 본문 18,659구간을 현장 용어로 검색하고, 지침이 인용한 법령 조문과 지침에서 뽑은 개념 관계를 함께 봅니다. 선택한 근거만으로 AI가 짧게 답합니다.",
   category: "법령·판례·지침",
   format: "JSON",
   kind: "text",
-  tags: ["KOSHA GUIDE", "기술지침", "GraphRAG", "법령 조문", "통제어휘", "BM25"],
+  tags: [
+    "KOSHA GUIDE",
+    "기술지침",
+    "GraphRAG",
+    "법령 조문",
+    "통제어휘",
+    "BM25",
+    "KOSHA",
+    "법령",
+    "현장 용어",
+  ],
   updated: "2026-10-06",
   year: 2026,
   api: false,
@@ -590,13 +658,23 @@ export const koshaGraphragPublic = true;
 export const precedentsDataset: Dataset = {
   isReal: true,
   slug: "osh-precedents",
+  map: { subject: "재해·질병", nature: "사례·현황" },
   title: "산업안전 판례 데이터",
   description:
     "산업안전보건법 위반·업무상과실치사상·산재 손해배상 등 공개 판결문 169건과, 판결문에서 뽑은 사건 요약·조문별 판단·선고형, 조문 인용 관계를 검색합니다. 첫 공개분이며 판례를 계속 추가해 전수 공개가 목표입니다. 검색 기능은 임시 수정 중이며 데이터 내려받기는 가능합니다.",
   category: "법령·판례·지침",
   format: "CSV",
   kind: "text",
-  tags: ["판례", "판결문", "산업안전보건법", "중대재해처벌법", "업무상과실치사", "조문"],
+  tags: [
+    "판례",
+    "판결문",
+    "산업안전보건법",
+    "중대재해처벌법",
+    "업무상과실치사",
+    "조문",
+    "법령",
+    "산업재해",
+  ],
   updated: "2026-10-06",
   year: 2026,
   api: false,
@@ -611,13 +689,22 @@ export const precedentsPublic = true;
 export const synonymVocabDataset: Dataset = {
   isReal: true,
   slug: "osh-synonym-vocab",
+  map: { subject: "공통", nature: "분류·용어" },
   title: "산업안전 유사어휘 데이터",
   description:
     "개념 22,365개에 한글 표기 26,119개와 영문·한자 표기 24,228개를 이은 어휘 자료입니다. ‘아시바’, ‘공구리’ 같은 현장 말을 표준 용어로 찾고 검색어를 넓힙니다.",
   category: "분류·코드·용어",
   format: "CSV",
   kind: "text",
-  tags: ["용어", "동의어", "현장 용어", "통제어휘", "KOSHA", "검색어 확장"],
+  tags: [
+    "용어",
+    "동의어",
+    "현장 용어",
+    "통제어휘",
+    "KOSHA",
+    "검색어 확장",
+    "표준 용어",
+  ],
   updated: "2026-10-06",
   year: 2026,
   api: false,
@@ -632,13 +719,26 @@ export const synonymVocabPublic = true;
 export const chemregDataset: Dataset = {
   isReal: true,
   slug: "chemreg",
+  map: { subject: "유해·위험요인", nature: "법령·지침·제도" },
   title: "ChemReg 화학제품 SDS·MSDS 도구",
   description:
     "화학제품 사진에서 제품과 SDS를 확인하고, 참고물질 69종의 MSDS 16항목, 규제·등록 현황 47,520행, 국제 식별자를 조회합니다. MSDS 작성·보관과 경고표지 출력 초안까지 한 곳에서 다룹니다.",
   category: "화학물질",
   format: "CSV",
   kind: "text",
-  tags: ["SDS", "MSDS", "GHS", "경고표지", "KOSHA", "KREACH", "OCR", "WGK"],
+  tags: [
+    "SDS",
+    "MSDS",
+    "GHS",
+    "경고표지",
+    "KOSHA",
+    "KREACH",
+    "OCR",
+    "WGK",
+    "화학물질",
+    "유해인자",
+    "규제",
+  ],
   updated: "2026-10-22",
   year: 2026,
   api: false,
@@ -653,13 +753,23 @@ export const chemregPublic = true;
 export const ksicDataset: Dataset = {
   isReal: true,
   slug: "ksic-crosswalk",
+  map: { subject: "기업·업종", nature: "분류·용어" },
   title: "업종 분류(KSIC) 표준분류표·분류연계표",
   description:
     "KSIC 9·10·11차 코드 6,016개와 국세청 업종코드 2,533개, 차수·체계 사이 연계 9,460행을 한 표로 모았습니다. 업종 코드의 차수를 확인하고 분석할 차수로 옮겨 보세요.",
   category: "분류·코드·용어",
   format: "CSV",
   kind: "text",
-  tags: ["KSIC", "표준산업분류", "업종코드", "국세청", "분류연계표", "코드북"],
+  tags: [
+    "KSIC",
+    "표준산업분류",
+    "업종코드",
+    "국세청",
+    "분류연계표",
+    "코드북",
+    "업종",
+    "표준분류",
+  ],
   updated: "2026-12-10",
   year: 2026,
   api: false,
@@ -674,13 +784,23 @@ export const ksicPublic = true;
 export const oiicsDataset: Dataset = {
   isReal: true,
   slug: "oiics-kosha-source",
+  map: { subject: "유해·위험요인", nature: "분류·용어" },
   title: "기인물 분류 OIICS–KOSHA 매핑표",
   description:
     "미국 OIICS 기인물 코드 1,651개를 KOSHA 기인물 대·중·소분류와 5자리 세분류에 연결한 매핑표입니다(2026-12-09판 1,889행, 이전판 v1.0 포함). 해외와 국내 재해 자료의 기인물을 같은 기준으로 묶어 보세요.",
   category: "분류·코드·용어",
   format: "CSV",
   kind: "text",
-  tags: ["OIICS", "기인물", "KOSHA", "재해분류", "매핑표", "코드북"],
+  tags: [
+    "OIICS",
+    "기인물",
+    "KOSHA",
+    "재해분류",
+    "매핑표",
+    "코드북",
+    "산업재해",
+    "표준분류",
+  ],
   updated: "2026-12-10",
   year: 2026,
   api: false,
@@ -695,13 +815,22 @@ export const oiicsPublic = true;
 export const oiicsTermsDataset: Dataset = {
   isReal: true,
   slug: "oiics-field-terms",
+  map: { subject: "유해·위험요인", nature: "분류·용어" },
   title: "기인물 현장용어–OIICS 후보 매핑",
   description:
     "현장용어 묶음 22,222개마다 OIICS 기인물 코드 후보 5개를 임베딩 유사도 순으로 붙인 111,110행 표입니다. 검수 전 후보이니 기인물 분류 검수의 초안으로 쓰세요.",
   category: "분류·코드·용어",
   format: "CSV",
   kind: "text",
-  tags: ["OIICS", "기인물", "현장 용어", "임베딩", "후보 매핑", "재해분류"],
+  tags: [
+    "OIICS",
+    "기인물",
+    "현장 용어",
+    "임베딩",
+    "후보 매핑",
+    "재해분류",
+    "산업재해",
+  ],
   updated: "2026-12-10",
   year: 2026,
   api: false,
@@ -716,13 +845,27 @@ export const oiicsTermsPublic = true;
 export const hazardDataset: Dataset = {
   isReal: true,
   slug: "osh-hazard-classification",
+  map: { subject: "유해·위험요인", nature: "분류·용어" },
   title: "유해인자 표준분류체계·표준코드(안)",
   description:
     "산업안전보건법령의 유해인자 목록과 국내외 분류를 대분류 10·중분류 48·소분류 218의 계층 코드로 묶은 유해인자 1,115개 표입니다(v2.3.0). 작업환경측정·특수건강진단 대상 여부와 외부 사전 대응, KOSHA 발생형태·기인물 연결을 함께 봅니다. AI가 작성했고 사람 검수 전입니다.",
   category: "분류·코드·용어",
   format: "CSV",
   kind: "text",
-  tags: ["유해인자", "표준코드", "별표21", "별표22", "KOSHA", "분류체계"],
+  tags: [
+    "유해인자",
+    "표준코드",
+    "별표21",
+    "별표22",
+    "KOSHA",
+    "분류체계",
+    "표준분류",
+    "기인물",
+    "발생형태",
+    "작업환경측정",
+    "특수건강진단",
+    "법령",
+  ],
   updated: "2026-12-10",
   year: 2026,
   api: false,
@@ -737,13 +880,23 @@ export const hazardPublic = true;
 export const workDutiesDataset: Dataset = {
   isReal: true,
   slug: "osh-work-duties",
+  map: { subject: "작업·직무", nature: "법령·지침·제도" },
   title: "작업별 안전보건 법적의무",
   description:
     "산업안전보건 법령에서 작업을 조건으로 생기는 사업주 의무 141건(특별교육·자격 등 취업제한·관리감독자 직무·작업시작 전 점검·사전조사·작업계획서·보호구·신호·작업지휘자 지정)을 세부 요구 517항목과 근거 조문까지 이어 정리한 표입니다(0.3). 값은 법령 원문 그대로이고, 공정 묶음은 AI 임시 판단입니다.",
   category: "법령·판례·지침",
   format: "CSV",
   kind: "text",
-  tags: ["법적의무", "특별교육", "취업제한", "작업계획서", "관리감독자", "작업시작 전 점검"],
+  tags: [
+    "법적의무",
+    "특별교육",
+    "취업제한",
+    "작업계획서",
+    "관리감독자",
+    "작업시작 전 점검",
+    "법령",
+    "보호구",
+  ],
   updated: "2026-12-10",
   year: 2026,
   api: false,
@@ -758,13 +911,22 @@ export const workDutiesPublic = true;
 export const moelWorkCodeDataset: Dataset = {
   isReal: true,
   slug: "moel-work-code-action-decomposition",
+  map: { subject: "작업·직무", nature: "분류·용어" },
   title: "고용노동부 작업코드 행위 분해표",
   description:
     "고용노동부 산업재해 작업내용 코드 268개의 이름을 행위·대상·수단·함께 하던 작업·조건으로 나눈 표입니다. 라벨은 LLM이 만들고 178개를 사람이 확인했습니다.",
   category: "작업·직무",
   format: "CSV",
   kind: "text",
-  tags: ["작업코드", "고용노동부", "행위", "작업 추출", "LLM 라벨"],
+  tags: [
+    "작업코드",
+    "고용노동부",
+    "행위",
+    "작업 추출",
+    "LLM 라벨",
+    "산업재해",
+    "직무",
+  ],
   updated: "2026-12-10",
   year: 2026,
   api: false,
@@ -779,13 +941,23 @@ export const moelWorkCodePublic = true;
 export const kcomwelTasksDataset: Dataset = {
   isReal: true,
   slug: "kcomwel-occupational-disease-decision-task-extraction",
+  map: { subject: "작업·직무", nature: "사례·현황" },
   title: "업무상질병 판정서 작업 추출",
   description:
     "근로복지공단 업무상질병 판정서 61,566건에서 작업 309,976개를 가려내 행위·대상·수단·공간을 원문 낱말로 적은 자료입니다. 라벨은 LLM 생성입니다.",
   category: "작업·직무",
   format: "CSV",
   kind: "text",
-  tags: ["업무상질병", "판정서", "근로복지공단", "작업 추출", "LLM 라벨"],
+  tags: [
+    "업무상질병",
+    "판정서",
+    "근로복지공단",
+    "작업 추출",
+    "LLM 라벨",
+    "산재 판정",
+    "질병",
+    "직무",
+  ],
   updated: "2026-12-10",
   year: 2026,
   api: false,
@@ -800,13 +972,20 @@ export const kcomwelTasksPublic = true;
 export const ncsTasksDataset: Dataset = {
   isReal: true,
   slug: "ncs-competency-unit-task-extraction",
+  map: { subject: "작업·직무", nature: "분류·용어" },
   title: "NCS 능력단위 작업 추출",
   description:
     "NCS 능력단위 문장 30,741개에서 작업 34,270개를 가려내 행위·대상·수단·공간을 원문 낱말로 적은 자료입니다. 라벨은 LLM 생성입니다.",
   category: "작업·직무",
   format: "CSV",
   kind: "text",
-  tags: ["NCS", "직무", "능력단위", "작업 추출", "LLM 라벨"],
+  tags: [
+    "NCS",
+    "직무",
+    "능력단위",
+    "작업 추출",
+    "LLM 라벨",
+  ],
   updated: "2026-12-10",
   year: 2026,
   api: false,
@@ -821,13 +1000,23 @@ export const ncsTasksPublic = true;
 export const ksco8TasksDataset: Dataset = {
   isReal: true,
   slug: "ksco8-explanatory-task-extraction",
+  map: { subject: "작업·직무", nature: "분류·용어" },
   title: "한국표준직업분류 해설서 작업 추출",
   description:
     "한국표준직업분류 8차 해설서 문장 3,466개에서 작업 5,994개를 가려내 행위·대상·수단·공간을 원문 낱말로 적은 자료입니다. 라벨은 LLM 생성입니다.",
   category: "작업·직무",
   format: "CSV",
   kind: "text",
-  tags: ["직업분류", "KSCO", "통계청", "작업 추출", "LLM 라벨"],
+  tags: [
+    "직업분류",
+    "KSCO",
+    "통계청",
+    "작업 추출",
+    "LLM 라벨",
+    "직업",
+    "직무",
+    "표준분류",
+  ],
   updated: "2026-12-10",
   year: 2026,
   api: false,
@@ -846,6 +1035,7 @@ export const taskWordTracePublic = false;
 export const taskWordTraceDataset: Dataset = {
   isReal: true,
   slug: "task-word-code-trace",
+  map: { subject: "작업·직무", nature: "분류·용어" },
   title: "작업 낱말–v2 코드 대응 샘플",
   description:
     "KG직업지식서·업무상질병 판정서·산업안전 판례에서 뽑은 작업 낱말(행위·대상·수단·공간)이 묶음과 v2 코드(ACT-·ENT-)에 어떻게 붙었는지 한 줄씩 따라가는 샘플 1,233줄입니다. 원본 전체의 대응 결과 집계를 함께 담았습니다.",
@@ -860,6 +1050,7 @@ export const taskWordTraceDataset: Dataset = {
     "판례",
     "KG직업지식서",
     "샘플",
+    "직무",
   ],
   updated: "2026-12-11",
   year: 2026,
@@ -876,13 +1067,22 @@ export const semsAirPublic = true;
 export const semsAirDataset: Dataset = {
   isReal: true,
   slug: "sems-air",
+  map: { subject: "유해·위험요인", nature: "사례·현황" },
   title: "SEMS 1~5종 대기배출 데이터셋",
   description:
     "대기배출원관리시스템(SEMS) 1~5종 사업장의 2020~2024년 연간 배출량을 가명 사업장 단위로 정리하고 업종·지역 집계, 대기 측정값, 행정경계, NIOSH 노출 경로와 연결한 CSV 14개입니다. 배출 통계·사업장 비교·유해성 지도·조사 대상 선정 DEMO가 있습니다.",
   category: "작업환경·건강",
   format: "CSV",
   kind: "statistics",
-  tags: ["SEMS", "대기배출", "배출량", "방지시설", "대기질", "NIOSH"],
+  tags: [
+    "SEMS",
+    "대기배출",
+    "배출량",
+    "방지시설",
+    "대기질",
+    "NIOSH",
+    "업종",
+  ],
   updated: "2026-12-21",
   year: 2026,
   api: false,
@@ -933,13 +1133,22 @@ export const collaborationTemplates = [
 ];
 export const lifeYearsDataset: Dataset = {
   slug: "ei-nhis-life-years-lost",
+  map: { subject: "재해·질병", nature: "사례·현황" },
   title: "고용보험–건보 집계표·손실연수 계산 DEMO",
   description:
     "고용보험–국민건강보험 연계자료의 집계표 작성 기준과 합성자료 기반 생명표·손실연수·YPLL 계산 도구입니다. 합성 예제 9종과 입력 양식·계산 코드를 제공하며, 실제 반출 집계자료는 포함하지 않습니다.",
   category: "산재·직업병",
   format: "CSV",
   kind: "guide",
-  tags: ["DEMO 합성자료", "손실연수", "생명표", "YPLL", "고용보험", "건강보험"],
+  tags: [
+    "DEMO 합성자료",
+    "손실연수",
+    "생명표",
+    "YPLL",
+    "고용보험",
+    "건강보험",
+    "집계표",
+  ],
   updated: "2026-11-05",
   year: 2026,
   api: false,
