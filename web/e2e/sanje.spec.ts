@@ -9,7 +9,7 @@ test("all seven public introductions show the release and researcher without raw
 }) => {
   await page.goto("/datasets/sanje");
   await expect(page.locator("h1")).toHaveText("산재 판정사례");
-  await expect(page.locator(".tool-card")).toHaveCount(7);
+  await expect(page.locator("#studies .osh-card")).toHaveCount(7);
   for (const study of sanjeCatalog.groups) {
     await page.goto(studyPage(study.id));
     await expect(page.locator("h1")).toHaveText(study.title);

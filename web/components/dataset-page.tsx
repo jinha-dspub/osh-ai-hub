@@ -121,6 +121,8 @@ export type DownloadFile = {
   href: string;
   file?: string;
   note: ReactNode;
+  /** The link opens a page with the files instead of a file. */
+  page?: boolean;
 };
 export type DownloadGroup = {
   id?: string;
@@ -172,7 +174,7 @@ export function Downloads({
                   <tr key={f.href}>
                     <td>{f.label}</td>
                     <td>
-                      <a className="osh-link" href={f.href} download>
+                      <a className="osh-link" href={f.href} download={!f.page}>
                         {f.file ?? f.href.split("/").pop()}
                       </a>
                     </td>

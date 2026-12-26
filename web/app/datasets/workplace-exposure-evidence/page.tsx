@@ -9,6 +9,7 @@ import {
 import {
   DatasetPage,
   DatasetSection,
+  Downloads,
   Limits,
   UseCases,
 } from "@/components/dataset-page";
@@ -16,8 +17,9 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "작업환경 유해인자 노출평가 자료" };
 
 // Facts from the delivered package (README, QUALITY, ACCESS, dataset.json). The DEMO is the
-// package's own static app (ai-api/app/static_packages.py). No download route: source terms are
-// unconfirmed. See docs/HIGHWAY-PPE-EXPOSURE-INTAKE-REVIEW.md.
+// package's own static app (ai-api/app/static_packages.py). Files are 60-second signed links from a
+// private bucket, dataset only (scripts/upload_safetybread_storage.py, SPLIT). See
+// docs/HIGHWAY-PPE-EXPOSURE-INTAKE-REVIEW.md.
 const indexTables: readonly IndexTable[] = [
   {
     name: "계열",
@@ -79,9 +81,11 @@ export default async function ExposureEvidencePage() {
       }
       stats="표 90개 · 4,883행 · 추정 계열 58개, 추정값 2,018개 · 근거 문헌·자료 코드 80개"
       actions={[
+        { label: "데이터 받기", href: "#download" },
         {
           label: "노출 시뮬레이션 DEMO",
           href: "/demo/workplace-exposure-web/index.html",
+          secondary: true,
         },
         {
           label: "문헌 곡선 DEMO",
@@ -120,15 +124,83 @@ export default async function ExposureEvidencePage() {
           중 46개가 나옵니다.
         </p>
         <p className="osh-copy">
-          AnyLogic 모델 파일은 재배포 권한이 확인되지 않아 받을 수 없습니다.
+          AnyLogic(시뮬레이션 프로그램) 예제는 화면에서만 보여 주며 모델 파일은
+          제공하지 않습니다.
         </p>
       </DatasetSection>
-      <DatasetSection title="데이터 받기" id="download">
-        <p className="osh-copy">
-          원표와 엑셀 받기는 아직 열지 않았습니다. 문헌별 재배포 조건을 확인한
-          뒤 정합니다.
+      <Downloads
+        groups={[
+          {
+            title: "엑셀",
+            files: [
+              {
+                label: "문헌과 연속추정",
+                href: "/demo/workplace-exposure-evidence/download/workbook",
+                file: "네직종_문헌과_연속추정_1.10.xlsx",
+                note: "표 90개를 시트로 정리하고 목차를 붙임",
+              },
+              {
+                label: "조건부 절대값 대조",
+                href: "/demo/workplace-exposure-evidence/download/conditional-workbook",
+                file: "조건부_절대값_대조.xlsx",
+                note: "골재 배출계수와 잠두 수분 대조. 위 엑셀과 겹치는 표가 있어 합산하지 않음",
+              },
+            ],
+          },
+          {
+            title: "주요 CSV",
+            files: [
+              {
+                label: "계열",
+                href: "/demo/workplace-exposure-evidence/download/series",
+                file: "계열.csv",
+                note: "58행",
+              },
+              {
+                label: "구간추정",
+                href: "/demo/workplace-exposure-evidence/download/estimates",
+                file: "구간추정.csv",
+                note: "2,018행",
+              },
+              {
+                label: "측정 요약",
+                href: "/demo/workplace-exposure-evidence/download/measurements",
+                file: "웹측정58.csv",
+                note: "58행",
+              },
+              {
+                label: "근거목록",
+                href: "/demo/workplace-exposure-evidence/download/sources",
+                file: "근거목록.csv",
+                note: "근거 코드 80개의 문헌과 표 위치",
+              },
+              {
+                label: "열 사전",
+                href: "/demo/workplace-exposure-evidence/download/data-dictionary",
+                file: "data_dictionary.csv",
+                note: "모든 표의 열 뜻과 형식",
+              },
+            ],
+          },
+          {
+            title: "전체 묶음",
+            files: [
+              {
+                label: "데이터셋 전체",
+                href: "/demo/workplace-exposure-evidence/download/dataset-zip",
+                file: "workplace-exposure-evidence-1.10.0-draft.7-dataset.zip",
+                note: "CSV 표 90개, 엑셀 2개, 재계산 코드, 설명 문서",
+              },
+            ],
+          },
+        ]}
+      >
+        <p className="osh-help">
+          버튼을 누르면 60초 동안 유효한 주소로 바로 내려받습니다. CSV는
+          Excel에서 한글이 바로 보이는 BOM 붙은 UTF-8입니다. 시뮬레이션과
+          AnyLogic 모델은 DEMO에서만 씁니다.
         </p>
-      </DatasetSection>
+      </Downloads>
       <Limits credit="인용할 때는 자료명·버전(1.10.0-draft.7)과 계열 ID, 원문 문헌을 함께 적어 주세요.">
         <p className="osh-copy">
           시뮬레이션 결과는 현장 측정이 아닙니다. 작업장 안전 판정, 질병 인과

@@ -153,6 +153,30 @@ PACKAGES = {
         "bucket": "sems-air-research",
         "digest": None,
     },
+    # 2026-12-26 handoffs (docs/HIGHWAY-PPE-EXPOSURE-INTAKE-REVIEW.md): dataset files only, opened to
+    # everyone at the owner's decision. Their DEMO apps are in app.static_packages; DEMO files and
+    # the AnyLogic models are not offered for download.
+    "highway-crash-weather-traffic": {
+        "title": "고속도로 사고·기상·교통량 결합 자료",
+        "module": None,
+        "version": "2026.12.25",
+        "bucket": "highway-crash-research",
+        "digest": None,
+    },
+    "osh-material-ppe-images": {
+        "title": "산업재해 기인물·보호구 이미지",
+        "module": None,
+        "version": "2026-12-24-draft.1",
+        "bucket": "material-ppe-images-research",
+        "digest": None,
+    },
+    "workplace-exposure-evidence": {
+        "title": "작업환경 유해인자 노출평가 자료",
+        "module": None,
+        "version": "1.10.0-draft.7",
+        "bucket": "workplace-exposure-research",
+        "digest": None,
+    },
 }
 # The packaged templates set margins with inline style attributes; scripts stay 'self' only.
 CSP = (

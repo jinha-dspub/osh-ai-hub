@@ -1,79 +1,124 @@
-import Link from "next/link";
-import { sanjeCatalog as data, studyPage, studyDemo } from "@/lib/sanje";
-import "../copd/copd.css";
+import { DataIndex } from "@/components/data-index";
+import {
+  DatasetPage,
+  DatasetSection,
+  Downloads,
+  Limits,
+  UseCases,
+} from "@/components/dataset-page";
+import { sanjeCatalog as data, studyDemo, studyPage } from "@/lib/sanje";
 export const metadata = { title: "산재 판정사례 · 7개 질환군" };
+
+const n = (v: number) => v.toLocaleString("ko-KR");
+
 export default function SanjePage() {
   return (
-    <div className="container copd-page">
-      <Link href="/datasets" className="text-link">
-        ← 데이터 목록으로
-      </Link>
-      <header className="copd-heading">
-        <span className="badge">실제 자료 · 연구용 검토</span>
-        <h1>산재 판정사례</h1>
-        <p>
-          7개 질환군의 판정 사례를 모았습니다. 질환별 소개와 검색 DEMO에서
-          자료의 구성과 근거를 확인하세요.
-        </p>
-        <div className="copd-metrics">
-          <span>
-            <strong>{data.total_cases.toLocaleString()}</strong>중복 없는 사례
-          </span>
-          <span>
-            <strong>7</strong>질환군
-          </span>
-          <span>
-            <strong>2015–2021</strong>청구 연도
-          </span>
+    <DatasetPage
+      badge="실제 자료 · 연구용 검토"
+      title="산재 판정사례"
+      intro={
+        <>
+          <p className="osh-copy">
+            7개 질환군의 판정 사례를 모았습니다. 질환별 소개와 검색 DEMO에서
+            자료의 구성과 근거를 확인하세요.
+          </p>
+          <p className="osh-help">
+            연구자: {data.researcher} · {data.affiliation} · 버전 {data.version}{" "}
+            · 최종 버전 날짜 {data.version_date} · 업데이트 계획{" "}
+            {data.update_plan}
+          </p>
+        </>
+      }
+      stats={`중복 없는 사례 ${n(data.total_cases)}건 · 7개 질환군 · 청구 연도 2015–2021`}
+      actions={[
+        { label: "데이터 받기", href: "#download" },
+        { label: "DEMO 보기", href: "#studies", secondary: true },
+      ]}
+    >
+      <DataIndex
+        lead="질환군마다 사례, 측정치, 근무시간, 표준 라벨 후보가 있습니다."
+        tables={data.groups.map((g) => ({
+          name: g.title,
+          size: `${n(g.cases)}개 사례`,
+          row: `판정 사례 한 건. 측정치 ${n(g.measurements)}행 · 근무시간 ${n(g.worktime_cases)}사례 · 표준 라벨 후보 ${n(g.labels)}개`,
+          source: "근로복지공단 판정 사례",
+        }))}
+        sources={[
+          {
+            name: "근로복지공단",
+            href: data.source_url,
+            got: "판정 사례 원문. 청구 연도 2015–2021",
+            terms: "최종 라이선스 검수 진행 중",
+          },
+        ]}
+      />
+      <DatasetSection title="질환군별 소개와 DEMO" id="studies">
+        <div className="osh-grid">
+          {data.groups.map((g) => (
+            <article className="osh-card" key={g.id}>
+              <h3 className="osh-card-title">{g.title}</h3>
+              <p>{n(g.cases)}개 사례</p>
+              <div className="osh-actions">
+                <a
+                  href={studyPage(g.id)}
+                  className="osh-button osh-button--secondary"
+                >
+                  {g.name} 자료 소개
+                </a>
+                <a href={studyDemo(g.id)} className="osh-link">
+                  {g.name} 검색 DEMO →
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
-        <p className="copd-caption">
-          원문 제공자: <a href={data.source_url}>근로복지공단</a>
-          <br />
-          연구자: {data.researcher} · {data.affiliation}
-          <br />
-          버전 {data.version} · 최종 버전 날짜 {data.version_date} · 업데이트
-          계획 {data.update_plan}
-        </p>
-      </header>
-      <div className="tool-grid">
-        {data.groups.map((group) => (
-          <article className="tool-card" key={group.id}>
-            <span className="badge">{group.cases.toLocaleString()}개 사례</span>
-            <h2>
-              <Link href={studyPage(group.id)}>{group.title}</Link>
-            </h2>
-            <p>
-              측정치 {group.measurements.toLocaleString()}행 · 근무시간{" "}
-              {group.worktime_cases.toLocaleString()}사례 · 표준 라벨 후보{" "}
-              {group.labels.toLocaleString()}개
-            </p>
-            <Link href={studyPage(group.id)} className="button secondary">
-              {group.name} 자료 소개
-            </Link>
-            <a href={studyDemo(group.id)} className="text-link">
-              {group.name} 검색 DEMO →
-            </a>
-          </article>
-        ))}
-      </div>
-      <section className="copd-prose">
-        <h2>자료의 분류와 활용</h2>
-        <p>
+      </DatasetSection>
+      <UseCases
+        items={[
+          {
+            title: "검색 조건 정하기",
+            body: "직종·연도·판정 조건을 여러 개 선택해 범위를 좁힙니다.",
+          },
+          {
+            title: "원문과 근거 비교하기",
+            body: "AI 요약·표준 라벨 후보·측정치·근무시간을 원문과 비교합니다.",
+          },
+          {
+            title: "자료 내려받기",
+            body: "파일·활용법에서 해당 질환 ZIP·CSV·JSONL을 내려받습니다.",
+          },
+        ]}
+      />
+      <Downloads
+        lead="질환군마다 DEMO의 파일·활용법 화면에서 받습니다."
+        groups={[
+          {
+            files: data.groups.map((g) => ({
+              label: g.title,
+              href: `${studyDemo(g.id)}?tab=files`,
+              file: "파일 화면 열기",
+              note: "ZIP·CSV·JSONL",
+              page: true,
+            })),
+          },
+        ]}
+      />
+      <Limits>
+        <p className="osh-copy">
           뇌심혈관·암·감염성질환·난청·근골격계 분류를 우선하고, 남은 사례 중
           COPD 조건에 해당하는 사례와 기타를 구분했습니다. 임상적 재진단이 아닌
           인수 자료의 분할 규칙입니다.
         </p>
-        <p>
+        <p className="osh-copy">
           이전 COPD 2,082건에서 암 20건·감염성질환 13건을 해당 군으로 배정해
           COPD는 2,049건입니다. 기존 자료와 비교할 때 버전과 분모를 함께
           확인하세요.
         </p>
-        <p>
-          소개와 집계는 공개하며 실제 원문·검색·다운로드는 기존 인증 관문을
-          이용합니다. 표준 라벨은 미검토 후보이고 최종 라이선스·내용 검수는 진행
-          중입니다. Hugging Face 게시 계획은 없습니다.
+        <p className="osh-copy">
+          표준 라벨은 미검토 후보이고 최종 라이선스·내용 검수는 진행 중입니다.
+          Hugging Face 게시 계획은 없습니다.
         </p>
-      </section>
-    </div>
+      </Limits>
+    </DatasetPage>
   );
 }

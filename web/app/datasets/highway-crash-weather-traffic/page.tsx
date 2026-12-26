@@ -11,6 +11,7 @@ import preview from "@/data/previews/highway-crash-weather-traffic.json";
 import {
   DatasetPage,
   DatasetSection,
+  Downloads,
   Limits,
   UseCases,
 } from "@/components/dataset-page";
@@ -18,8 +19,9 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "고속도로 사고·기상·교통량 결합 자료" };
 
 // Facts from the delivered package (README, QUALITY, ACCESS, dataset.json). The DEMO is the
-// package's own static app (ai-api/app/static_packages.py). No download route: source terms are
-// unconfirmed. See docs/HIGHWAY-PPE-EXPOSURE-INTAKE-REVIEW.md.
+// package's own static app (ai-api/app/static_packages.py). Files are 60-second signed links from a
+// private bucket, dataset only (scripts/upload_safetybread_storage.py, SPLIT). See
+// docs/HIGHWAY-PPE-EXPOSURE-INTAKE-REVIEW.md.
 const indexTables: readonly IndexTable[] = [
   {
     name: "사고",
@@ -94,9 +96,11 @@ export default async function HighwayPage() {
       }
       stats="사고 4,458건 · 지점×시간 2,479,196칸 · 교통량 측정 지점 213곳 · 2023~2025년"
       actions={[
+        { label: "데이터 받기", href: "#download" },
         {
           label: "위성지도 DEMO",
           href: "/demo/highway-crash-weather-traffic/index.html",
+          secondary: true,
         },
         {
           label: "위험 계산기 DEMO",
@@ -139,12 +143,91 @@ export default async function HighwayPage() {
           넣어야 나오며, 키가 없으면 지형 음영 위에 표시됩니다.
         </p>
       </DatasetSection>
-      <DatasetSection title="데이터 받기" id="download">
-        <p className="osh-copy">
-          파일 받기는 아직 열지 않았습니다. 원자료 이용 조건과, 사고 일시·위치로
-          특정 사고를 알아볼 가능성을 확인한 뒤 정합니다.
+      <Downloads
+        groups={[
+          {
+            title: "바로 보기",
+            files: [
+              {
+                label: "결과 요약",
+                href: "/demo/highway-crash-weather-traffic/download/summary",
+                file: "결과요약.xlsx",
+                note: "조건별 사고율·배수, 조건 조합 768개의 예측 사고율, 회귀·상관 결과",
+              },
+              {
+                label: "데이터 설명서",
+                href: "/demo/highway-crash-weather-traffic/download/guide",
+                file: "데이터설명서.pdf",
+                note: "파일과 열 설명",
+              },
+              {
+                label: "열 사전",
+                href: "/demo/highway-crash-weather-traffic/download/data-dictionary",
+                file: "data_dictionary.csv",
+                note: "모든 표의 열 뜻·단위·결측",
+              },
+            ],
+          },
+          {
+            title: "CSV 표 6개",
+            files: [
+              {
+                label: "사고",
+                href: "/demo/highway-crash-weather-traffic/download/crashes",
+                file: "crashes.csv",
+                note: "4,458행 · 51열",
+              },
+              {
+                label: "조건별 집계 패널",
+                href: "/demo/highway-crash-weather-traffic/download/panel-conditions",
+                file: "panel_conditions.csv",
+                note: "114,047행",
+              },
+              {
+                label: "지점×시간 패널 2023",
+                href: "/demo/highway-crash-weather-traffic/download/panel-hourly-2023",
+                file: "panel_hourly_2023.csv",
+                note: "1,030,398행 · 약 112MB",
+              },
+              {
+                label: "지점×시간 패널 2024",
+                href: "/demo/highway-crash-weather-traffic/download/panel-hourly-2024",
+                file: "panel_hourly_2024.csv",
+                note: "685,866행 · 약 74MB",
+              },
+              {
+                label: "지점×시간 패널 2025",
+                href: "/demo/highway-crash-weather-traffic/download/panel-hourly-2025",
+                file: "panel_hourly_2025.csv",
+                note: "762,932행 · 약 82MB",
+              },
+              {
+                label: "측정 지점",
+                href: "/demo/highway-crash-weather-traffic/download/sites",
+                file: "sites.csv",
+                note: "213행",
+              },
+            ],
+          },
+          {
+            title: "전체 묶음",
+            files: [
+              {
+                label: "데이터셋 전체",
+                href: "/demo/highway-crash-weather-traffic/download/dataset-zip",
+                file: "highway-crash-weather-traffic-2026.12.25-dataset.zip",
+                note: "위 파일과 원자료, 중간 산출물, 분석 결과, 가공 코드, 설명 문서. 약 231MB",
+              },
+            ],
+          },
+        ]}
+      >
+        <p className="osh-help">
+          버튼을 누르면 60초 동안 유효한 주소로 바로 내려받습니다. CSV는
+          Excel에서 한글이 바로 보이는 BOM 붙은 UTF-8입니다. 지점 번호(AVC)와
+          관측소 번호는 문자열로 읽으세요.
         </p>
-      </DatasetSection>
+      </Downloads>
       <Limits credit="인용할 때는 한국도로공사·기상청과 자료명·버전(2026.12.25)을 함께 적어 주세요.">
         <p className="osh-copy">
           위험 배수는 조건끼리 견주는 값이며 개인의 사고 확률이 아닙니다. 배수를

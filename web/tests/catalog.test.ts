@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import {
   datasets,
@@ -212,6 +213,28 @@ describe("highway, image and exposure datasets", () => {
     ] as const) {
       expect(slugs(true)).toContain(slug);
       expect(slugs(false).includes(slug)).toBe(isPublic);
+    }
+  });
+});
+
+describe("dataset page format", () => {
+  // docs/DATASET-PAGE-DESIGN-BRIEF.md: one layout, 데이터 받기 first, then DEMO.
+  it("uses the shared layout with a 데이터 받기 section on every public page", async () => {
+    const { visibleDatasets } = await import("../lib/catalog");
+    for (const { slug } of visibleDatasets()) {
+      const page = readFileSync(`app/datasets/${slug}/page.tsx`, "utf8");
+      if (page.includes("<TaskExtractionPage")) continue;
+      expect(page, slug).toContain("<DatasetPage");
+      expect(page, slug).toContain("<UseCases");
+      expect(page, slug).toMatch(
+        /<Downloads|title="데이터 받기" id="download"/,
+      );
+      expect(page, slug).toContain("<Limits");
+      // ChemReg is a tool without data files.
+      if (slug !== "chemreg")
+        expect(page, slug).toMatch(
+          /actions=\{\[\s*\{\s*label: "데이터 받기",\s*href: "#download"/,
+        );
     }
   });
 });

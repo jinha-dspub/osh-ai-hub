@@ -11,6 +11,7 @@ import preview from "@/data/previews/osh-material-ppe-images.json";
 import {
   DatasetPage,
   DatasetSection,
+  Downloads,
   Limits,
   UseCases,
 } from "@/components/dataset-page";
@@ -18,8 +19,9 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "산업재해 기인물·보호구 이미지" };
 
 // Facts from the delivered package (README, QUALITY, ACCESS, dataset.json). The DEMO is the
-// package's own static app (ai-api/app/static_packages.py). No download route: source terms are
-// unconfirmed. See docs/HIGHWAY-PPE-EXPOSURE-INTAKE-REVIEW.md.
+// package's own static app (ai-api/app/static_packages.py). Files are 60-second signed links from a
+// private bucket, dataset only (scripts/upload_safetybread_storage.py, SPLIT). See
+// docs/HIGHWAY-PPE-EXPOSURE-INTAKE-REVIEW.md.
 const indexTables: readonly IndexTable[] = [
   {
     name: "합성 이미지",
@@ -80,9 +82,11 @@ export default async function MaterialPpePage() {
       }
       stats="합성 이미지 4,824장 · 원본 묶음 1,608개 · 마스크 객체 162개 · 기인물 35종"
       actions={[
+        { label: "데이터 받기", href: "#download" },
         {
           label: "기인물 DEMO",
           href: "/demo/osh-material-ppe-images/index.html",
+          secondary: true,
         },
         {
           label: "보호구 DEMO",
@@ -123,16 +127,110 @@ export default async function MaterialPpePage() {
           축소본입니다.
         </p>
         <p className="osh-copy">
-          이미지 ZIP 받기와 마스크가 없는 항목의 받기 버튼은 아직 동작하지
-          않으며, 누르면 예정 경로만 안내합니다.
+          화면 안의 이미지 ZIP 받기 버튼은 동작하지 않습니다. 이미지는 아래
+          데이터 받기에서 받으세요.
         </p>
       </DatasetSection>
-      <DatasetSection title="데이터 받기" id="download">
-        <p className="osh-copy">
-          파일 받기는 아직 열지 않았습니다. 원본 사진과 합성 이미지의 권리를
-          확인한 뒤 정합니다.
+      <Downloads
+        groups={[
+          {
+            title: "이미지 묶음",
+            files: [
+              {
+                label: "기인물 합성 이미지 1",
+                href: "/demo/osh-material-ppe-images/download/material-zip-1",
+                file: "osh-material-ppe-images-2026-12-24-draft.1-material-synthetic-2143-6343.zip",
+                note: "OIICS 2143~6343. 약 797MB",
+              },
+              {
+                label: "기인물 합성 이미지 2",
+                href: "/demo/osh-material-ppe-images/download/material-zip-2",
+                file: "osh-material-ppe-images-2026-12-24-draft.1-material-synthetic-6344-8621.zip",
+                note: "OIICS 6344~8621. 약 501MB",
+              },
+              {
+                label: "보호구 합성 이미지 1",
+                href: "/demo/osh-material-ppe-images/download/ppe-zip-1",
+                file: "osh-material-ppe-images-2026-12-24-draft.1-ppe-synthetic-L1-L4.zip",
+                note: "머리·눈과 얼굴·호흡기·귀. 약 688MB",
+              },
+              {
+                label: "보호구 합성 이미지 2",
+                href: "/demo/osh-material-ppe-images/download/ppe-zip-2",
+                file: "osh-material-ppe-images-2026-12-24-draft.1-ppe-synthetic-L5-L8.zip",
+                note: "손·발·추락 방지·몸. 약 643MB",
+              },
+              {
+                label: "마스킹 샘플",
+                href: "/demo/osh-material-ppe-images/download/masks-zip",
+                file: "osh-material-ppe-images-2026-12-24-draft.1-masking-samples.zip",
+                note: "원본 사진(일부에 사람이 나옴), 마스크, 투명 배경 이미지, 경계 상자 표시. 약 296MB",
+              },
+            ],
+          },
+          {
+            title: "CSV 표와 설명",
+            files: [
+              {
+                label: "합성 이미지",
+                href: "/demo/osh-material-ppe-images/download/synthetic-images",
+                file: "synthetic_images.csv",
+                note: "4,824행",
+              },
+              {
+                label: "원본 묶음",
+                href: "/demo/osh-material-ppe-images/download/source-sets",
+                file: "source_sets.csv",
+                note: "1,608행",
+              },
+              {
+                label: "마스크 객체",
+                href: "/demo/osh-material-ppe-images/download/mask-objects",
+                file: "mask_objects.csv",
+                note: "162행",
+              },
+              {
+                label: "기인물 코드",
+                href: "/demo/osh-material-ppe-images/download/material-codes",
+                file: "material_codes.csv",
+                note: "35행",
+              },
+              {
+                label: "OIICS–KOSHA 대응",
+                href: "/demo/osh-material-ppe-images/download/kosha-mapping",
+                file: "kosha_mapping.csv",
+                note: "1,894행",
+              },
+              {
+                label: "보호구 항목",
+                href: "/demo/osh-material-ppe-images/download/ppe-items",
+                file: "ppe_items.csv",
+                note: "23행",
+              },
+              {
+                label: "열 사전",
+                href: "/demo/osh-material-ppe-images/download/data-dictionary",
+                file: "data_dictionary.csv",
+                note: "모든 표의 열 뜻과 형식",
+              },
+              {
+                label: "표·설명 묶음",
+                href: "/demo/osh-material-ppe-images/download/tables-zip",
+                file: "osh-material-ppe-images-2026-12-24-draft.1-tables.zip",
+                note: "CSV 표와 README·품질·이용 조건 문서",
+              },
+            ],
+          },
+        ]}
+      >
+        <p className="osh-help">
+          버튼을 누르면 60초 동안 유효한 주소로 바로 내려받습니다. CSV는
+          Excel에서 한글이 바로 보이는 BOM 붙은 UTF-8입니다. 이미지 묶음을 같은
+          곳에 풀면 표의 image_path와 mask_path 경로가 맞습니다.
+          thumbnail_path의 축소 이미지는 DEMO용이라 넣지 않았습니다. 생성 기록
+          JSON의 원본 경로는 파일명만 남겼습니다.
         </p>
-      </DatasetSection>
+      </Downloads>
       <Limits credit="출처가 확인되기 전에는 자료명과 버전(2026-12-24-draft.1)을 적어 주세요.">
         <p className="osh-copy">
           이미지 내용과 코드가 맞는지, 마스크 윤곽이 정확한지, 착용 상태가

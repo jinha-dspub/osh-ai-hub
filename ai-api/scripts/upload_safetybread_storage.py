@@ -11,6 +11,9 @@
     python scripts/upload_safetybread_storage.py kcomwel-occupational-disease-decision-task-extraction
     python scripts/upload_safetybread_storage.py ksco8-explanatory-task-extraction
     python scripts/upload_safetybread_storage.py sems-air-files
+    python scripts/upload_safetybread_storage.py highway-crash-weather-traffic
+    python scripts/upload_safetybread_storage.py osh-material-ppe-images
+    python scripts/upload_safetybread_storage.py workplace-exposure-evidence
 
 For each dataset: the author's release zip and the index files named in dataset.json
 `downloads` are uploaded byte-for-byte from the serving release (NAS serving/current; for KOSHA
@@ -57,7 +60,83 @@ SOURCES = {
     # SEMS 1.1.0, built by scripts/prepare_sems_air.py; served under its own route because the
     # app itself owns /demo/sems-air/download/.
     "sems-air-files": sb.REPO / "opendata/sems-air",
+    "highway-crash-weather-traffic": sb.REPO / "opendata/highway-crash-weather-traffic",
+    "osh-material-ppe-images": sb.REPO / "opendata/osh-material-ppe-images",
+    "workplace-exposure-evidence": sb.REPO / "opendata/workplace-exposure-evidence",
 }
+IMAGE = "raw/material_synthetic/"
+# Packages delivered with a DEMO: dataset files only, so no "full" zip and the delivered
+# dataset.json stays untouched. zips: id -> (name, path prefixes, excluded prefixes);
+# files: id -> path.
+SPLIT = {
+    "highway-crash-weather-traffic": {
+        "zips": {"dataset-zip": ("dataset", ("",), ("demo/",))},
+        "files": {
+            "summary": "release/결과요약.xlsx",
+            "guide": "release/데이터설명서.pdf",
+            "crashes": "data/crashes.csv",
+            "panel-conditions": "data/panel_conditions.csv",
+            "panel-hourly-2023": "data/panel_hourly_2023.csv",
+            "panel-hourly-2024": "data/panel_hourly_2024.csv",
+            "panel-hourly-2025": "data/panel_hourly_2025.csv",
+            "sites": "data/sites.csv",
+            "data-dictionary": "data_dictionary.csv",
+        },
+    },
+    # Bucket files are capped at 1 GiB, so the images are split by OIICS code.
+    "osh-material-ppe-images": {
+        "zips": {
+            "tables-zip": ("tables", ("",), ("demo/", "raw/")),
+            "masks-zip": (
+                "masking-samples",
+                ("raw/Material_sample_masking/", "raw/PPE_sample_masking/"),
+                (),
+            ),
+            "ppe-zip-1": (
+                "ppe-synthetic-L1-L4",
+                tuple(f"raw/PPE_synthetic/L{n}_" for n in range(1, 5)),
+                (),
+            ),
+            "ppe-zip-2": (
+                "ppe-synthetic-L5-L8",
+                tuple(f"raw/PPE_synthetic/L{n}_" for n in range(5, 9)),
+                (),
+            ),
+            "material-zip-1": (
+                "material-synthetic-2143-6343",
+                tuple(IMAGE + c for c in ("2", "3", "4", "634/", "6340", "6341", "6342", "6343")),
+                (),
+            ),
+            "material-zip-2": (
+                "material-synthetic-6344-8621",
+                tuple(IMAGE + c for c in ("6344", "6349", "7", "8")),
+                (),
+            ),
+        },
+        "files": {
+            "synthetic-images": "data/synthetic_images.csv",
+            "source-sets": "data/source_sets.csv",
+            "mask-objects": "data/mask_objects.csv",
+            "material-codes": "data/material_codes.csv",
+            "kosha-mapping": "data/kosha_mapping.csv",
+            "ppe-items": "data/ppe_items.csv",
+            "data-dictionary": "data_dictionary.csv",
+        },
+    },
+    "workplace-exposure-evidence": {
+        "zips": {"dataset-zip": ("dataset", ("",), ())},
+        "files": {
+            "workbook": "release/네직종_문헌과_연속추정_1.10.xlsx",
+            "conditional-workbook": "release/조건부_절대값_대조.xlsx",
+            "series": "data/계열.csv",
+            "estimates": "data/구간추정.csv",
+            "measurements": "data/웹측정58.csv",
+            "sources": "data/근거목록.csv",
+            "data-dictionary": "data_dictionary.csv",
+        },
+    },
+}
+STORED = {".jpg", ".jpeg", ".png", ".gz", ".xlsx", ".pdf"}
 
 
 def set_size_limit(cfg):
@@ -92,8 +171,50 @@ def full_zip(slug, source, output):
     return path
 
 
+def public_bytes(slug, file):
+    """The generation records name the author's server folders; keep only the file name."""
+    if slug != "osh-material-ppe-images" or not file.name.endswith("_syn_meta.json"):
+        return None
+    rows = json.loads(file.read_text(encoding="utf-8"))
+    for row in rows:
+        row["source"] = Path(row["source"]).name
+    return json.dumps(rows, ensure_ascii=False, indent=2).encode()
+
+
+def split_zip(slug, source, output, spec):
+    name, wanted, excluded = spec
+    path = output / f"{slug}-{sb.PACKAGES[slug]['version']}-{name}.zip"
+    if path.exists():
+        return path
+    tmp = path.with_suffix(".part")
+    count = 0
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for file in sorted(p for p in source.rglob("*") if p.is_file() and not p.is_symlink()):
+            rel = file.relative_to(source).as_posix()
+            if not rel.startswith(wanted) or (excluded and rel.startswith(excluded)):
+                continue
+            count += 1
+            content = public_bytes(slug, file)
+            if content is not None:
+                z.writestr(f"{slug}/{rel}", content, zipfile.ZIP_DEFLATED)
+            else:
+                stored = file.suffix.lower() in STORED
+                kind = zipfile.ZIP_STORED if stored else zipfile.ZIP_DEFLATED
+                z.write(file, f"{slug}/{rel}", kind)
+    if not count or tmp.stat().st_size > FILE_SIZE_LIMIT:
+        raise ValueError(f"{path.name}: {count} files, {tmp.stat().st_size} bytes")
+    tmp.replace(path)
+    print("Built", path.name, count, path.stat().st_size, flush=True)
+    return path
+
+
 def selected(slug, source, output):
     """(id, path, published name) in the order shown on the intro page."""
+    if slug in SPLIT:
+        spec = SPLIT[slug]
+        paths = {i: split_zip(slug, source, output, z) for i, z in spec["zips"].items()}
+        paths |= {i: source / rel for i, rel in spec["files"].items()}
+        return [(i, p, p.name) for i, p in paths.items()]
     meta = json.loads((source / "dataset.json").read_text(encoding="utf-8"))
     files = [("full-zip", full_zip(slug, source, output), None)]
     for item in meta.get("downloads", []):

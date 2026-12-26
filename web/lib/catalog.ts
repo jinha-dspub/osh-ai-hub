@@ -979,13 +979,7 @@ export const ncsTasksDataset: Dataset = {
   category: "작업·직무",
   format: "CSV",
   kind: "text",
-  tags: [
-    "NCS",
-    "직무",
-    "능력단위",
-    "작업 추출",
-    "LLM 라벨",
-  ],
+  tags: ["NCS", "직무", "능력단위", "작업 추출", "LLM 라벨"],
   updated: "2026-12-10",
   year: 2026,
   api: false,
@@ -1083,8 +1077,8 @@ export const semsAirDataset: Dataset = {
   sample: [],
   variables: [],
 };
-// 2026-12-26 handoffs (docs/HIGHWAY-PPE-EXPOSURE-INTAKE-REVIEW.md): intro and DEMO public at the owner's decision. Files stay
-// closed because source terms are unconfirmed.
+// 2026-12-26 handoffs (docs/HIGHWAY-PPE-EXPOSURE-INTAKE-REVIEW.md): intro, DEMO and dataset
+// downloads public at the owner's decision although source terms are unconfirmed. Models are DEMO only.
 export const highwayPublic = true;
 export const highwayDataset: Dataset = {
   isReal: true,
