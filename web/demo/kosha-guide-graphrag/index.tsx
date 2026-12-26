@@ -400,8 +400,8 @@ function App() {
           <section className="osh-intro">
             <h1 className="osh-title">KOSHA GUIDE 그래프 검색</h1>
             <p className="osh-copy">
-              한국산업안전보건공단 기술지침 {status ? status.documents.toLocaleString() : "658"}건의
-              본문 {status ? status.chunks.toLocaleString() : "18,659"}구간을 현장 말로 검색합니다.
+              한국산업안전보건공단 기술지침 {status ? status.documents.toLocaleString() : "940"}편의
+              본문 {status ? status.chunks.toLocaleString() : "24,308"}구간을 현장 말로 검색합니다.
               결과마다 지침이 인용한 법령 조문과, 지침에서 뽑은 개념 관계를 함께 보여 줍니다.
               원하면 선택한 발췌와 조문만 근거로 AI(Claude)가 짧게 답합니다.
             </p>
@@ -876,15 +876,16 @@ function App() {
             <h2 className="osh-heading">알아 둘 것</h2>
             <ul className="osh-copy">
               <li>
-                본문은 지침 PDF를 문자 인식(OCR)한 글이라 오자와 깨진 표가 있습니다. 원문은 KOSHA
-                GUIDE 번호로 공단 누리집에서 확인하세요.
+                본문은 지침 PDF에서 뽑은 글입니다(일부는 문자 인식). 표가 풀려 있거나 위첨자가
+                빠진 수치가 있으니, 수치와 인용은 KOSHA GUIDE 번호로 공단 누리집의 원문에서
+                확인하세요.
               </li>
               <li>
-                검색은 낱말 일치(BM25)와 현장 용어→표준 용어 확장으로 찾습니다. 뜻이 비슷한 다른
-                표현은 못 찾을 수 있습니다.
+                검색은 낱말 일치(BM25), 현장 용어→표준 용어 확장, 의미(벡터) 검색을 합칩니다. 의미
+                검색 서버가 쉬면 낱말 일치만 씁니다.
               </li>
               <li>
-                연관 개념은 지침 구간의 9.8%에서만 추출된 관계이며 정확도 검증이 끝나지 않았습니다.
+                연관 개념은 1.0.0 자료의 일부 구간에서만 추출된 관계이며 정확도 검증이 끝나지 않았습니다.
               </li>
               <li>
                 AI 답변은 선택한 발췌와 조문의 요약이며 법적 판단이 아닙니다. 자료 이용 조건은
@@ -892,7 +893,7 @@ function App() {
               </li>
             </ul>
             <p className="osh-help">
-              자료: KOSHA Guide GraphRAG 데이터 1.0.0 (연세대학교 산업보건연구소, 2026-10-06) ·
+              자료: KOSHA GUIDE 섹션별 자료 2.0.0 (연세대학교 산업보건연구소, 2026-12-26) ·
               화면 {__KG_BUILD__}
             </p>
           </section>
@@ -951,7 +952,8 @@ function ContextSearch(p: ContextProps) {
         <p className="osh-help kg-wide">
           질문을 상황 그대로 적으면 AI가 개념으로 풀어 지식 그래프(지침에서 뽑은 개체·관계,
           커뮤니티 보고서)와 지침 본문·조문을 함께 찾고, 찾은 근거만으로 답합니다. 두 번의 AI
-          호출로 10~20초 걸리며 하루 이용 한도가 있습니다. 질문은 저장하지 않습니다.
+          호출로 10~20초 걸리며 하루 이용 한도가 있습니다. 질문은 저장하지 않습니다.{" "}
+          <strong>지금은 940편 자료에 맞춰 지식 그래프를 준비하는 중이라 쓸 수 없습니다.</strong>
         </p>
         <label className="osh-field kg-grow kg-wide">
           <span className="osh-label">질문</span>

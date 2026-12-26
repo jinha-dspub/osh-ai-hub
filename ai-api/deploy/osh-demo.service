@@ -15,6 +15,8 @@ ExecStart=/home/shield/osh-ai-hub/ai-api/.venv/bin/python -m uvicorn app.demo_ga
 Environment=COPD_ALLOW_LOCAL_PREVIEW=false
 Environment=OMP_NUM_THREADS=4
 Environment=NAS_DATA=/nas
+# KOSHA GUIDE 검색은 NAS가 아니라 이 서버의 배포본을 읽는다.
+Environment=KOSHA_GRAPHRAG_ROOT=/home/shield/osh-ai-hub/local_asset/kosha-guide-search-2.0.0
 # Opens only /demo/lanyard/ without the Basic-auth user; .3 must still be the peer.
 Environment=OSH_PUBLIC_DEMOS=lanyard
 # auto = GPU with most free memory (torch cu128 for driver 570), CPU if none is free.

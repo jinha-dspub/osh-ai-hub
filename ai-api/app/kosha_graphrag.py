@@ -40,18 +40,35 @@ from app import support_programs_ai as shared
 
 PREFIX = "/demo/kosha-guide-graphrag"
 PROJECT = "kosha-guide-graphrag"
-ROOT = Path(os.environ.get("NAS_DATA", "/nas")) / PROJECT / "serving/current"
+# KOSHA_GRAPHRAG_ROOT points at a local release so the search does not depend on the NAS mount.
+ROOT = Path(
+    os.environ.get("KOSHA_GRAPHRAG_ROOT")
+    or Path(os.environ.get("NAS_DATA", "/nas")) / PROJECT / "serving/current"
+)
 STATIC = Path(__file__).resolve().parents[1] / "static/kosha-guide-graphrag"
-VERSION = "1.0.0"
+VERSION = "2.0.0"
 # sha256 of "\n".join(sorted(f"{path}\t{sha256}")) over every file under serving/current except
-# RELEASE.md: serving v3 = the 42-file subset of the 2026-10-06 handoff package + its chunk
-# vectors + the merged stage-1/stage-2 graph with community reports (50 files). A new release
-# needs a new digest here.
-DIGEST = "f22c857e279a13e80b32684299b553ab888c9c1e801e4049066721ca04536221"
+# RELEASE.md: 2.0.0 = the 940-guide section edition in the package's file layout, built by
+# local_asset/sectioned-v2/scripts/build_search_release.py + embed_release.py. It has no
+# community graph, so 맥락 검색 answers 503. The previous NAS serving v3 (658 guides) was
+# f22c857e279a13e80b32684299b553ab888c9c1e801e4049066721ca04536221. A new release needs a new
+# digest here.
+DIGEST = "99f07313a5936e2e3df80c8c81f83d7a2d264cc997702b56627947bb1557c2e9"
 G = "data/graphrag"
 BM25 = f"{G}/bm25_sparse/graphrag-20260801T074800Z-m3-file-bm25-u2-r60"
 RT = "data/runtime/storage"
-DOMAINS = ["화학안전", "기계안전", "전기안전", "일반안전", "건설안전", "리스크관리"]
+DOMAINS = [
+    "화학안전",
+    "산업위생",
+    "기계안전",
+    "전기안전",
+    "산업안전일반",
+    "산업보건일반",
+    "산업의학",
+    "건설안전",
+    "산업독성",
+    "리스크관리",
+]
 PAGE = 10
 MAX_PAGES = 5
 EXPANSION_WEIGHT = 0.6

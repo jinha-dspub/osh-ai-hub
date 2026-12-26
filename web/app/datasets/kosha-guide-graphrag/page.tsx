@@ -13,7 +13,8 @@ export const metadata = { title: "KOSHA GUIDE 지침 자료" };
 
 // 2.0.0 (2026-12-26): 940 guides split into section → paragraph by rule from the owner's
 // paragraph file; opened at the owner's decision. Its files sit in the same bucket and manifest
-// as the 1.0.0 package. The search DEMO still reads 1.0.0 (658 guides).
+// as the 1.0.0 package. The search DEMO reads a 2.0.0 index
+// built from the same chunks (ai-api/app/kosha_graphrag.py).
 
 // Counts from the 1.0.0 handoff package (dataset.json, README.md, 2026-10-06) and the
 // serving release the gateway reads (ai-api/app/kosha_graphrag.py). Files stay on the NAS;
@@ -207,9 +208,10 @@ export default async function KoshaGraphragPage() {
               지침→조문 1,692 · 지침→지침 1,035
             </strong>
           </p>
-          <h2 className="osh-heading">검색 DEMO가 쓰는 1.0.0 자료</h2>
+          <h2 className="osh-heading">검색용 1.0.0 자료</h2>
           <p className="osh-copy">
-            검색 DEMO는 아직 지침 658건으로 만든 1.0.0 자료를 씁니다. 본문을 18,659구간으로 나누고, 낱말 색인과
+            1.0.0은 지침 658건으로 만든 이전 검색용 묶음이며 그대로 받을 수
+            있습니다. 검색 DEMO는 이제 940편으로 만든 색인을 씁니다. 본문을 18,659구간으로 나누고, 낱말 색인과
             개념 색인, 지침에서 뽑은 개체 관계 그래프, 지침이 인용한 법령 조문
             원문, 조문을 인용한 판례 번호, 현장 용어→표준 용어 사전을 한 묶음으로
             연결했습니다. “아시바 위에서 작업할 때 난간은 어떻게 해야 하나?”처럼
@@ -281,7 +283,7 @@ export default async function KoshaGraphragPage() {
         />
 
         <DataIndex
-          lead="검색 화면이 읽는 파일은 아래와 같습니다. 패키지에는 이 밖에 Qwen3-Embedding-4B 임베딩 벡터(183MB), BM25 색인 변형 4개, 서술문 점검 MVP의 판정 규칙·참조 앱이 더 있으며 Hub 서비스는 그것들을 쓰지 않습니다."
+          lead="1.0.0 패키지의 주요 파일입니다. 패키지에는 이 밖에 Qwen3-Embedding-4B 임베딩 벡터(183MB), BM25 색인 변형 4개, 서술문 점검 MVP의 판정 규칙·참조 앱이 더 있으며 Hub 서비스는 그것들을 쓰지 않습니다."
           tables={indexTables}
           sources={indexSources}
           note="가공물(구간 분할·색인·그래프·인용표)의 권리는 연세대학교 산업보건연구소에 있고 라이선스 문구는 아직 정하지 않았습니다. 패키지는 전체 파일을 ‘누구나 공개’로 표시했지만 공개 상태는 모두 ‘검토(review)’입니다."
@@ -296,7 +298,8 @@ export default async function KoshaGraphragPage() {
                 낱말 일치(BM25)로 지침 구간을 찾습니다. ‘아시바’, ‘공구리’ 같은
                 현장 용어는 통제어휘로 ‘비계·작업발판’, ‘콘크리트’를 함께 찾고,
                 ‘안전난간을’처럼 조사가 붙은 말도 맞춥니다. 뜻이 비슷한 다른
-                표현은 못 찾을 수 있습니다(의미 검색 없음).
+                표현은 의미(벡터) 검색으로 함께 찾습니다. 의미 검색 서버가
+                쉬면 낱말 일치만 씁니다.
               </p>
             </article>
             <article className="osh-card">
