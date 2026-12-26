@@ -8,7 +8,7 @@ test("all seven public introductions show the release and researcher without raw
   request,
 }) => {
   await page.goto("/datasets/sanje");
-  await expect(page.locator("h1")).toHaveText("산재 판정사례");
+  await expect(page.locator("h1")).toHaveText("업무상질병 판정서 (7개 질환군)");
   await expect(page.locator("#studies .osh-card")).toHaveCount(7);
   for (const study of sanjeCatalog.groups) {
     await page.goto(studyPage(study.id));

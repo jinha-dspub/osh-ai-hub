@@ -5,17 +5,17 @@ test("public home and catalog show published resources, with working search", as
   await page.goto("/");
   await expect(page.locator(".dataset-card")).toHaveCount(3);
   await expect(
-    page.locator(".dataset-card").filter({ hasText: "산재 판정사례" }),
+    page.locator(".dataset-card").filter({ hasText: "업무상질병 판정서 (7개 질환군)" }),
   ).toHaveCount(1);
   await expect(page.getByText("건설현장 안전보호구 이미지")).toHaveCount(0);
   await page.getByRole("textbox", { name: "데이터 검색어" }).fill("COPD");
   await page.getByRole("button", { name: "검색", exact: true }).click();
   await expect(page.locator(".dataset-card")).toHaveCount(1);
   await page
-    .getByRole("heading", { name: "산재 판정사례", exact: true })
+    .getByRole("heading", { name: "업무상질병 판정서 (7개 질환군)", exact: true })
     .getByRole("link")
     .click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("산재 판정사례");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("업무상질병 판정서 (7개 질환군)");
   await page.getByRole("link", {name:"COPD 자료 소개", exact:true}).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("COPD 산재 판정 사례");
   await expect(

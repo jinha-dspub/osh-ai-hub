@@ -1,0 +1,30 @@
+/* 산업안전 판례 검색: what the shared KOSHA GUIDE search styles do not cover. */
+.osh-app .pc-search {
+  grid-template-columns: minmax(0, 1fr) 130px 150px auto;
+}
+.osh-app .pc-summary {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: var(--osh-radius-badge);
+  background: var(--osh-primary-soft);
+}
+.osh-app .pc-links {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.osh-app .pc-sub {
+  margin: 16px 0 6px;
+  font-size: 16px;
+}
+@media (max-width: 900px) {
+  .osh-app .pc-search {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .osh-app .pc-search > .kg-grow,
+  .osh-app .pc-search > .kg-actions {
+    grid-column: 1 / -1;
+  }
+}

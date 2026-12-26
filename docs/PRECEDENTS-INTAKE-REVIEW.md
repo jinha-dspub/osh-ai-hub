@@ -49,3 +49,13 @@
 3. 포털 이용약관, 가공물 라이선스 문구, 공개 문의처·갱신 계획(연구팀).
 4. 이름 누락 신고 창구: 문의처가 정해질 때까지 Hub 운영진. 고친 판본은 새 serving 버전 + 다이제스트 갱신 + 재시작.
 5. 새 판본: `nas-put osh-precedents serving <폴더>` → `safetybread_apps.py`의 digest 갱신 → `current` 전환 → 관문 재시작.
+
+## 2026-12-26: 검색 DEMO 교체
+
+Hub 운영자 요청으로 `/demo/osh-precedents/`를 패키지 참조 앱에서 KOSHA GUIDE 검색과 같은 모양의 Hub 화면으로 바꿨다.
+
+- 코드: `ai-api/app/precedents.py`, `web/demo/osh-precedents/`(`npm run build:osh-precedents-demo`). 순위 계산은 `kosha_graphrag.Index`를 물려받는다.
+- 자료: `ai-api/scripts/build_precedents_search.py`가 만든 `local_asset/osh-precedents-search-1.0.0/`. NAS가 없어도 동작한다. 다이제스트로 고정한다.
+- 검색: 낱말(BM25) + 의미(판결문 구간 벡터 4,632개). AI가 쓴 사건 카드·판시 요지는 검색과 AI 답변의 근거에 넣지 않고 ‘검수 전’으로 표시만 한다.
+- AI 답변: 고른 발췌(최대 6)와 현행 조문(최대 3)만 근거로 쓴다. 하루 한도와 방문자별 횟수는 KOSHA GUIDE 검색과 함께 쓴다.
+- **이름 삭제 누락 발견:** 공개 중인 표 `judgment_units.csv`의 `source_excerpt`와 `sentence_units.csv`의 `sentencing_reason`에 재판부 서명으로 보이는 이름 7개(약 17칸)가 남아 있다. 새 DEMO에는 나오지 않는다. 받기 파일은 고친 판본으로 바꿔야 한다.

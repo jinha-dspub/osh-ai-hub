@@ -749,7 +749,7 @@ def material(idx: Index, body: Ask):
     return joined, ids
 
 
-def call_claude(question: str, material_text: str):
+def call_claude(question: str, material_text: str, system: str = SYSTEM):
     import anthropic
 
     token = budget.reserve(PROVIDER, RESERVE, daily_krw())
@@ -757,7 +757,7 @@ def call_claude(question: str, material_text: str):
         response = shared.claude_client().messages.create(
             model=MODEL,
             max_tokens=MAX_TOKENS,
-            system=SYSTEM,
+            system=system,
             output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
             messages=[
                 {

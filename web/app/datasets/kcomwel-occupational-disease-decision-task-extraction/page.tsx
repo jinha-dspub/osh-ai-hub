@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isAdmin } from "@/lib/admin";
 import { kcomwelTasksPublic } from "@/lib/catalog";
@@ -25,6 +26,11 @@ export default async function KcomwelTasksPage() {
             근로복지공단 업무상질병 판정서 61,566건에서 신청인이 하던 작업
             309,976개를 가려내고, 작업마다 행위·대상·수단·공간을 원문 낱말로
             적었습니다. 라벨은 Claude Haiku 5.5가 만들었고 사람 검수는 없습니다.
+            판정서 원문과 질환별 검색은 같은 판정서로 만든{" "}
+            <Link className="osh-link" href="/datasets/sanje">
+              업무상질병 판정서 (7개 질환군)
+            </Link>
+            에 있습니다.
           </p>
         ),
         stats:

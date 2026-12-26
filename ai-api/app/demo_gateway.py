@@ -14,6 +14,7 @@ from app.kosha_graphrag import register as register_kosha_graphrag
 from app.lanyard import register as register_lanyard
 from app.life_years import register as register_life_years
 from app.oshmaster import register as register_oshmaster
+from app.precedents import register as register_precedents
 from app.public_ohs_readiness import register as register_public_ohs_readiness
 from app.safetybread_apps import register as register_safetybread_apps
 from app.sems_air import register as register_sems_air
@@ -31,6 +32,7 @@ register_public_ohs_readiness(app)
 register_chemreg(app)
 register_kosha_graphrag(app)
 register_kosha_context(app)
+register_precedents(app)
 register_safetybread_apps(app)
 register_sems_air(app)
 register_static_packages(app)
@@ -53,8 +55,8 @@ def demo_index():
     )
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="robots" content="noindex,nofollow"><title>산재 판정사례 검색</title>
+    <meta name="robots" content="noindex,nofollow"><title>업무상질병 판정서 검색</title>
     <link rel="stylesheet" href="/demo/copd/assets/app.css"></head><body>
     <main class="container copd-page"><a href="https://osh.ai.kr/datasets/sanje">OSH AI Hub · 자료 소개</a>
-    <header class="copd-heading"><h1>산재 판정사례 검색</h1><p>질환군을 선택해 원문·AI 라벨·측정치·근무시간을 살펴보세요.</p></header>
+    <header class="copd-heading"><h1>업무상질병 판정서 검색</h1><p>질환군을 선택해 원문·AI 라벨·측정치·근무시간을 살펴보세요.</p></header>
     <div class="tool-grid">{cards}</div></main></body></html>"""

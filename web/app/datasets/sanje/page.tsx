@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { DataIndex } from "@/components/data-index";
 import {
   DatasetPage,
@@ -7,7 +8,7 @@ import {
   UseCases,
 } from "@/components/dataset-page";
 import { sanjeCatalog as data, studyDemo, studyPage } from "@/lib/sanje";
-export const metadata = { title: "산재 판정사례 · 7개 질환군" };
+export const metadata = { title: "업무상질병 판정서 (7개 질환군)" };
 
 const n = (v: number) => v.toLocaleString("ko-KR");
 
@@ -15,12 +16,27 @@ export default function SanjePage() {
   return (
     <DatasetPage
       badge="실제 자료 · 연구용 검토"
-      title="산재 판정사례"
+      title="업무상질병 판정서 (7개 질환군)"
       intro={
         <>
           <p className="osh-copy">
-            7개 질환군의 판정 사례를 모았습니다. 질환별 소개와 검색 DEMO에서
-            자료의 구성과 근거를 확인하세요.
+            근로복지공단 업무상질병판정위원회가 쓴 판정서 {n(data.total_cases)}
+            건을 병 종류에 따라 7개 질환군으로 나눴습니다. 신청한 병이 업무
+            때문인지 심의한 문서이며, 법원 판례가 아닙니다.
+          </p>
+          <p className="osh-copy">
+            같은 판정서에서 작업만 뽑은 자료는{" "}
+            <Link
+              className="osh-link"
+              href="/datasets/kcomwel-occupational-disease-decision-task-extraction"
+            >
+              업무상질병 판정서 작업 추출
+            </Link>
+            , 법원 판결문은{" "}
+            <Link className="osh-link" href="/datasets/osh-precedents">
+              산업안전 판례 데이터
+            </Link>
+            에 있습니다.
           </p>
           <p className="osh-help">
             연구자: {data.researcher} · {data.affiliation} · 버전 {data.version}{" "}
@@ -29,7 +45,7 @@ export default function SanjePage() {
           </p>
         </>
       }
-      stats={`중복 없는 사례 ${n(data.total_cases)}건 · 7개 질환군 · 청구 연도 2015–2021`}
+      stats={`판정서 ${n(data.total_cases)}건 · 7개 질환군 · 청구 연도 2015–2021`}
       actions={[
         { label: "데이터 받기", href: "#download" },
         { label: "DEMO 보기", href: "#studies", secondary: true },
@@ -40,14 +56,14 @@ export default function SanjePage() {
         tables={data.groups.map((g) => ({
           name: g.title,
           size: `${n(g.cases)}개 사례`,
-          row: `판정 사례 한 건. 측정치 ${n(g.measurements)}행 · 근무시간 ${n(g.worktime_cases)}사례 · 표준 라벨 후보 ${n(g.labels)}개`,
-          source: "근로복지공단 판정 사례",
+          row: `판정서 한 건. 측정치 ${n(g.measurements)}행 · 근무시간 ${n(g.worktime_cases)}사례 · 표준 라벨 후보 ${n(g.labels)}개`,
+          source: "근로복지공단 업무상질병 판정서",
         }))}
         sources={[
           {
             name: "근로복지공단",
             href: data.source_url,
-            got: "판정 사례 원문. 청구 연도 2015–2021",
+            got: "판정서 원문. 청구 연도 2015–2021",
             terms: "최종 라이선스 검수 진행 중",
           },
         ]}

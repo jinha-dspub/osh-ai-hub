@@ -50,7 +50,7 @@ export default async function Tools() {
             <div>
               <span className="badge">실제 자료 · 검수 중</span>
             </div>
-            <h3>산재 판정사례 · 7개 질환 검색</h3>
+            <h3>업무상질병 판정서 · 7개 질환 검색</h3>
             <p>
               COPD·뇌심혈관·암·감염성질환·난청·근골격계·기타 사례의 원문과 근거를 비교합니다. 검색
               DEMO에서 사례를 살펴볼 수 있습니다.

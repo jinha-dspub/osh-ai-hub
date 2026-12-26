@@ -17,9 +17,8 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "산업안전 판례 데이터" };
 
 // Counts from the 1.0.0 handoff package (dataset.json, README.md, reports/export_stats.json,
-// 2026-10-06). The search app and files come from NAS osh-precedents/serving/current (v2 = the
-// package with four remaining name strings removed on the owner's instruction), served by the
-// /demo gateway; downloads are 60-second signed links from private object storage.
+// 2026-10-06). The search DEMO (ai-api/app/precedents.py, web/demo/osh-precedents) reads a local
+// release built from the same files; downloads are 60-second signed links from private object storage.
 const TOOL = "/demo/osh-precedents/";
 const DOWNLOAD = "/demo/osh-precedents/download/";
 
@@ -117,7 +116,7 @@ const indexTables: readonly IndexTable[] = [
     name: "검색 벡터 (indexes)",
     size: "4,883 × 2560 · 50MB",
     row: "구간·사건 카드·판시 요지 1건의 벡터",
-    source: "Qwen3-Embedding-4B. Hub 검색은 쓰지 않음(키워드만)",
+    source: "Qwen3-Embedding-4B. DEMO 검색은 본문 구간 벡터만 씀",
   },
 ];
 const indexSources: readonly IndexSource[] = [
@@ -145,11 +144,7 @@ export default async function PrecedentsPage() {
             “비슷한 사고에서 법원은 어떤 조문을 어떻게 판단했나”를 사고 상황과
             조문으로 찾아 읽기 위한 자료입니다.
           </p>
-          <p className="osh-note osh-note--error" role="status">
-            <strong>검색 기능 임시 수정 중.</strong> 판례 검색은 현재 정상
-            동작하지 않습니다(키워드 일치만 되고 의미 검색은 꺼져 있음). 데이터
-            내려받기는 그대로 쓸 수 있습니다.
-          </p>
+
           <p className="osh-help">
             연구책임자 윤진하 · 대표 연구자·가공 변재욱 (연세대학교
             산업보건연구소). 이번 169건은 첫 공개분이며, 판례를 차후 계속 추가해
@@ -161,7 +156,7 @@ export default async function PrecedentsPage() {
       stats="판결문 169건 · 사건 카드 106 · 조문별 판단 151 · 선고형 86 · 인용 조문 1,405 · 본문 구간 4,632"
       actions={[
         { label: "데이터 받기", href: "#download" },
-        { label: "DEMO 보기 (수정 중)", href: TOOL, secondary: true },
+        { label: "DEMO 보기", href: TOOL, secondary: true },
       ]}
     >
       <DataIndex
@@ -211,7 +206,7 @@ export default async function PrecedentsPage() {
         items={[
           {
             title: "사고 상황으로 검색",
-            body: "판결문 원문·사건 요약·판시 요지를 키워드로 찾고, 법원·심급·사건 유형·사고 유형·업종·관련 조문으로 거릅니다. 결과마다 어느 종류에서 걸렸는지 표시합니다. 의미(벡터) 검색은 꺼져 있어 현재 검색 기능은 임시 수정 중입니다.",
+            body: "현장 말로 판결문 본문을 찾습니다. ‘아시바’처럼 현장에서 쓰는 말은 표준 용어로도 찾고, 낱말 일치와 의미(벡터) 검색을 합칩니다. 사건번호로 바로 찾거나 종류·심급으로 거를 수 있습니다.",
           },
           {
             title: "조문으로 넓히기",

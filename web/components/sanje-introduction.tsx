@@ -8,7 +8,7 @@ export function SanjeIntroduction({ study }: { study: SanjeStudy }) {
   return (
     <div className="container copd-page">
       <Link href="/datasets/sanje" className="text-link">
-        ← 산재 판정사례 전체 보기
+        ← 업무상질병 판정서 전체 보기
       </Link>
       <SanjeHeading study={study} />
       <section className="copd-start" aria-labelledby="copd-start-title">

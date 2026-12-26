@@ -1,8 +1,8 @@
 """Research handoff apps served as packaged under the /demo gateway, plus private object-storage
 downloads for the three 2026-10-06 safetybread datasets and the KSIC and OIICS workbooks.
 
-판례 (osh-precedents) and 유사어휘 (osh-synonym-vocab) ship a read-only FastAPI + Jinja2 search
-app whose links are built from the ASGI root_path, so each is mounted at /demo/<slug> from NAS
+유사어휘 (osh-synonym-vocab) ships a read-only FastAPI + Jinja2 search app whose links are built
+from the ASGI root_path, so it is mounted at /demo/<slug> from NAS
 serving/current (rule 6) with semantic search off (no embedding model on this server) and the
 forwarded client address trusted for its own per-IP limit. The whole release is pinned by one
 digest: a changed, added or missing file makes the app answer 503 instead of serving it. The
@@ -38,8 +38,7 @@ REPO = Path(__file__).resolve().parents[2]
 PACKAGES = {
     "osh-precedents": {
         "title": "산업안전 판례 검색",
-        "module": "oshp.app",
-        "env": "OSHP",
+        "module": None,  # screen and API live in app.precedents
         "version": "1.0.0",
         "bucket": "osh-precedents-research",
         # serving v2 = the 2026-10-06 handoff package with four remaining name strings removed

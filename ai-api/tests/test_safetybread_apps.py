@@ -11,7 +11,7 @@ from app import safetybread_apps as sb
 from app.demo_gateway import app
 
 HEADERS = {"X-OSH-Authenticated-User": "DEMO-user"}
-SLUG = "osh-precedents"
+SLUG = "osh-synonym-vocab"
 PREFIX = sb.prefix(SLUG)
 # A DEMO stand-in for the packaged app: same shape (lifespan-loaded engine, root_path links,
 # /files route), no real data.
@@ -27,7 +27,7 @@ APP_PY = textwrap.dedent(
     @asynccontextmanager
     async def lifespan(_):
         global engine
-        engine = {"semantic": os.environ.get("OSHP_SEMANTIC"), "forwarded": os.environ.get("OSHP_TRUST_FORWARDED")}
+        engine = {"semantic": os.environ.get("OSHV_SEMANTIC"), "forwarded": os.environ.get("OSHV_TRUST_FORWARDED")}
         yield
 
     app = FastAPI(lifespan=lifespan)
@@ -45,9 +45,9 @@ APP_PY = textwrap.dedent(
 
 
 def write_release(root):
-    (root / "demo/oshp").mkdir(parents=True)
-    (root / "demo/oshp/__init__.py").write_text("")
-    (root / "demo/oshp/app.py").write_text(APP_PY)
+    (root / "demo/oshv").mkdir(parents=True)
+    (root / "demo/oshv/__init__.py").write_text("")
+    (root / "demo/oshv/app.py").write_text(APP_PY)
     (root / "data").mkdir()
     (root / "data/cases.csv").write_text("case_number\nDEMO-1\n")
     (root / "RELEASE.md").write_text("DEMO release notes, not pinned")
@@ -65,19 +65,19 @@ def release(tmp_path, monkeypatch):
     root = tmp_path / SLUG / "serving/current"
     digest = write_release(root)
     monkeypatch.setitem(sb.PACKAGES[SLUG], "digest", digest)
-    monkeypatch.setenv("OSHP_SEMANTIC", "off")
-    monkeypatch.delenv("OSHP_TRUST_FORWARDED", raising=False)
+    monkeypatch.setenv("OSHV_SEMANTIC", "off")
+    monkeypatch.delenv("OSHV_TRUST_FORWARDED", raising=False)
     sb.verify.cache_clear()
-    sys.modules.pop("oshp.app", None)
-    sys.modules.pop("oshp", None)
+    sys.modules.pop("oshv.app", None)
+    sys.modules.pop("oshv", None)
     # A fresh wrapper for each test: the gateway's mount keeps its own instance.
     for route in app.router.routes:
         if getattr(route, "name", "") == f"{SLUG}-app":
             route.app = sb.Packaged(SLUG)
     yield root
     sb.verify.cache_clear()
-    sys.modules.pop("oshp.app", None)
-    sys.modules.pop("oshp", None)
+    sys.modules.pop("oshv.app", None)
+    sys.modules.pop("oshv", None)
 
 
 def client():
@@ -121,19 +121,19 @@ def test_download_redirects_to_signed_url(tmp_path, monkeypatch):
     manifest = {
         "version": "1.0.0",
         "verified": True,
-        "bucket": "osh-precedents-research",
+        "bucket": "osh-synonym-vocab-research",
         "project": "https://demo.supabase.co",
         "files": [
             {
                 "id": "release-zip",
-                "name": "osh-precedents-1.0.0.zip",
-                "object": "osh-precedents/1.0.0/abcd/osh-precedents-1.0.0.zip",
+                "name": "osh-synonym-vocab-1.0.0.zip",
+                "object": "osh-synonym-vocab/1.0.0/abcd/osh-synonym-vocab-1.0.0.zip",
                 "bytes": 3,
                 "sha256": "0" * 64,
             }
         ],
     }
-    (tmp_path / "osh-precedents-storage-manifest.json").write_text(json.dumps(manifest))
+    (tmp_path / "osh-synonym-vocab-storage-manifest.json").write_text(json.dumps(manifest))
     monkeypatch.setattr(sb, "REPO", tmp_path.parent)
     monkeypatch.setattr(
         sb, "manifest_path", lambda slug: tmp_path / f"{slug}-storage-manifest.json"
@@ -162,10 +162,10 @@ def test_download_redirects_to_signed_url(tmp_path, monkeypatch):
     got = c.get(PREFIX + "/download/release-zip", headers=HEADERS, follow_redirects=False)
     assert got.status_code == 302
     assert got.headers["location"].startswith(
-        "https://demo.supabase.co/storage/v1/object/sign/osh-precedents-research/osh-precedents/1.0.0/abcd/"
+        "https://demo.supabase.co/storage/v1/object/sign/osh-synonym-vocab-research/osh-synonym-vocab/1.0.0/abcd/"
     )
-    assert got.headers["location"].endswith("&download=osh-precedents-1.0.0.zip")
-    assert calls[0][0] == "osh-precedents-research" and calls[0][2] == {"expiresIn": 60}
+    assert got.headers["location"].endswith("&download=osh-synonym-vocab-1.0.0.zip")
+    assert calls[0][0] == "osh-synonym-vocab-research" and calls[0][2] == {"expiresIn": 60}
     assert c.get(PREFIX + "/download/nope", headers=HEADERS).status_code == 404
     assert c.get(PREFIX + "/download/..%2Fx", headers=HEADERS).status_code == 404
 
@@ -190,7 +190,7 @@ def test_ksic_downloads_use_their_own_bucket_and_prefix(tmp_path, monkeypatch):
         "files": [
             {"id": "idx-ksic-codes", "name": "ksic_codes.csv", "object": good},
             # DEMO: an entry pointing at another dataset's objects must never be signed.
-            {"id": "idx-other", "name": "x.zip", "object": "osh-precedents/1.0.0/abcd/x.zip"},
+            {"id": "idx-other", "name": "x.zip", "object": "osh-synonym-vocab/1.0.0/abcd/x.zip"},
         ],
     }
     for f in manifest["files"]:
