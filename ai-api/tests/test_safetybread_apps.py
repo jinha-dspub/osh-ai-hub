@@ -237,6 +237,12 @@ def test_oiics_is_download_only_with_its_own_bucket():
     assert len(buckets) == len(set(buckets))
 
 
+def test_hidden_dataset_has_no_download_route():
+    paths = {getattr(r, "path", "") for r in app.routes}
+    assert "/demo/ksic-crosswalk/download/{file_id}" in paths
+    assert not [p for p in paths if p.startswith("/demo/oiics-field-terms")]
+
+
 def test_hazard_public_subset_leaves_raw_and_workbook_out():
     """Case tables opened at the owner's decision; raw/ snapshots and the workbook stay back."""
     source = sb.REPO / "opendata/osh-hazard-classification"

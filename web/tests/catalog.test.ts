@@ -148,13 +148,14 @@ describe("OIICS–KOSHA mapping visibility", () => {
 });
 
 describe("OIICS field-term candidates visibility", () => {
-  it("lists the field-term candidates for every visitor once published", async () => {
+  it("keeps the field-term candidates hidden from visitors", async () => {
     const { visibleDatasets, oiicsTermsPublic } = await import(
       "../lib/catalog"
     );
     const slugs = (admin: boolean) => visibleDatasets(admin).map((d) => d.slug);
     expect(slugs(true)).toContain("oiics-field-terms");
-    expect(slugs(false).includes("oiics-field-terms")).toBe(oiicsTermsPublic);
+    expect(oiicsTermsPublic).toBe(false);
+    expect(slugs(false)).not.toContain("oiics-field-terms");
   });
 });
 
@@ -250,7 +251,7 @@ describe("overview table and tags", () => {
   });
   it("requires every selected tag to match exactly", async () => {
     const { visibleDatasets, tagCounts } = await import("../lib/catalog");
-    const all = visibleDatasets();
+    const all = visibleDatasets(true);
     const slugs = (tags: string[]) =>
       filterDatasets({ tags }, all).map((d) => d.slug);
     expect(slugs(["기인물", "현장 용어"])).toEqual(["oiics-field-terms"]);

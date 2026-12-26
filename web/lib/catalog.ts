@@ -839,9 +839,9 @@ export const oiicsTermsDataset: Dataset = {
   sample: [],
   variables: [],
 };
-// Public at the owner's decision (2026-12-10) as unreviewed embedding candidates; the embedding
-// model, the priority rule and the term sources are unconfirmed (docs/OIICS-KOSHA-INTAKE-REVIEW.md).
-export const oiicsTermsPublic = true;
+// Hidden at the owner's decision (2026-12-26): the term sources are unconfirmed and may be accident
+// reports. The gateway's download route is off too (docs/OIICS-KOSHA-INTAKE-REVIEW.md).
+export const oiicsTermsPublic = false;
 export const hazardDataset: Dataset = {
   isReal: true,
   slug: "osh-hazard-classification",
@@ -914,7 +914,7 @@ export const moelWorkCodeDataset: Dataset = {
   map: { subject: "작업·직무", nature: "분류·용어" },
   title: "고용노동부 작업코드 행위 분해표",
   description:
-    "고용노동부 산업재해 작업내용 코드 268개의 이름을 행위·대상·수단·함께 하던 작업·조건으로 나눈 표입니다. 라벨은 LLM이 만들고 178개를 사람이 확인했습니다.",
+    "산업재해조사표에 쓰는 고용노동부 작업내용 코드 268개의 이름을 행위·대상·수단·함께 하던 작업·조건으로 나눈 표입니다. 라벨은 LLM이 만들고 178개를 사람이 확인했습니다.",
   category: "작업·직무",
   format: "CSV",
   kind: "text",
@@ -925,6 +925,7 @@ export const moelWorkCodeDataset: Dataset = {
     "작업 추출",
     "LLM 라벨",
     "산업재해",
+    "산업재해조사표",
     "직무",
   ],
   updated: "2026-12-10",

@@ -90,6 +90,7 @@ PACKAGES = {
         "version": "1.0",
         "bucket": "oiics-field-terms-research",
         "digest": None,
+        "hidden": True,  # no routes; the owner hid this dataset on 2026-12-26
     },
     # 표준분류체계 2.0 task-extraction packages (2026-12-10, docs/TASK-EXTRACTION-INTAKE-REVIEW.md):
     # downloads only, the kit-1.2 package folders as delivered plus a `downloads` list in the
@@ -358,6 +359,8 @@ def dataset_download(slug: str, file_id: str):
 def register(app):
     mounted = []
     for slug, spec in PACKAGES.items():
+        if spec.get("hidden"):
+            continue
         # Routes first: a mount would otherwise swallow /api/downloads and /download/.
 
         def make(slug=slug):
