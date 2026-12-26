@@ -200,6 +200,22 @@ describe("SEMS air emissions", () => {
   });
 });
 
+describe("highway, image and exposure datasets", () => {
+  it("lists the three 2026-12-26 datasets once published", async () => {
+    const catalog = await import("../lib/catalog");
+    const slugs = (admin: boolean) =>
+      catalog.visibleDatasets(admin).map((d) => d.slug);
+    for (const [slug, isPublic] of [
+      ["highway-crash-weather-traffic", catalog.highwayPublic],
+      ["osh-material-ppe-images", catalog.materialPpePublic],
+      ["workplace-exposure-evidence", catalog.exposureEvidencePublic],
+    ] as const) {
+      expect(slugs(true)).toContain(slug);
+      expect(slugs(false).includes(slug)).toBe(isPublic);
+    }
+  });
+});
+
 describe("overview table and tags", () => {
   it("places every published dataset and gives it several unique tags", async () => {
     const { visibleDatasets } = await import("../lib/catalog");

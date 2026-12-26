@@ -241,6 +241,42 @@ SPECS = {
             range(5, 8),
         )
     ],
+    # The package's own three-row candidates: aggregated conditions, and hand-made examples.
+    "highway-crash-weather-traffic": lambda d: [
+        table(
+            d,
+            "highway-crash-weather-traffic",
+            "조건별 집계 패널",
+            "preview.csv",
+            [
+                ("노선", "노선"),
+                ("시", "시"),
+                ("요일구분", "요일"),
+                ("날씨구분", "날씨"),
+                ("칸수", "시간 칸 수"),
+                ("통행_전체", "통행량(대)"),
+                ("사고", "사고"),
+            ],
+            "맑음·비·눈마다 시간 칸이 가장 많은 조건 하나씩",
+        )
+        | {"file": "panel_conditions.csv", "total": 114047}
+    ],
+    "osh-material-ppe-images": lambda d: [
+        table(
+            d,
+            "osh-material-ppe-images",
+            "합성 예시",
+            "preview.csv",
+            [
+                ("record_id", "ID"),
+                ("dataset", "자료"),
+                ("category", "분류"),
+                ("condition", "조건"),
+                ("synthetic_count", "합성 이미지 수"),
+            ],
+            "패키지가 손으로 만든 예시 3행",
+        )
+    ],
     "task-word-code-trace": lambda d: [
         table(
             d,

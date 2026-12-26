@@ -1074,16 +1074,87 @@ export const semsAirDataset: Dataset = {
   category: "작업환경·건강",
   format: "CSV",
   kind: "statistics",
-  tags: [
-    "SEMS",
-    "대기배출",
-    "배출량",
-    "방지시설",
-    "대기질",
-    "NIOSH",
-    "업종",
-  ],
+  tags: ["SEMS", "대기배출", "배출량", "방지시설", "대기질", "NIOSH", "업종"],
   updated: "2026-12-21",
+  year: 2026,
+  api: false,
+  ai: false,
+  accent: "blue",
+  sample: [],
+  variables: [],
+};
+// 2026-12-26 handoffs (docs/HIGHWAY-PPE-EXPOSURE-INTAKE-REVIEW.md): intro and DEMO public at the owner's decision. Files stay
+// closed because source terms are unconfirmed.
+export const highwayPublic = true;
+export const highwayDataset: Dataset = {
+  isReal: true,
+  slug: "highway-crash-weather-traffic",
+  map: { subject: "재해·질병", nature: "사례·현황" },
+  title: "고속도로 사고·기상·교통량 결합 자료",
+  description:
+    "한국도로공사 고속도로 사고 4,458건(2023~2025)에 기상청 시간 관측과 AVC 차종별 교통량을 시간 단위로 붙였습니다. 날씨·시간대·화물차 비율별 사고율을 비교하며, 위성지도와 위험 계산기 DEMO가 있습니다.",
+  category: "산재·직업병",
+  format: "CSV",
+  kind: "statistics",
+  tags: [
+    "고속도로",
+    "교통사고",
+    "화물차",
+    "기상",
+    "교통량",
+    "사고율",
+    "운수업",
+  ],
+  updated: "2026-12-26",
+  year: 2026,
+  api: false,
+  ai: false,
+  accent: "blue",
+  sample: [],
+  variables: [],
+};
+export const materialPpePublic = true;
+export const materialPpeDataset: Dataset = {
+  isReal: true,
+  slug: "osh-material-ppe-images",
+  map: { subject: "유해·위험요인", nature: "사례·현황" },
+  title: "산업재해 기인물·보호구 이미지",
+  description:
+    "기인물 35종과 보호구의 합성 이미지 4,824장, 원본 사진 기반 마스킹 샘플 162개, OIICS·KOSHA 코드표를 묶은 자료입니다. 코드·명칭으로 찾아 이미지와 마스크를 보는 DEMO가 있습니다.",
+  category: "이미지·AI 학습",
+  format: "IMAGE",
+  kind: "image",
+  tags: ["기인물", "보호구", "합성 이미지", "마스크", "OIICS", "객체 탐지"],
+  updated: "2026-12-26",
+  year: 2026,
+  api: false,
+  ai: false,
+  accent: "blue",
+  sample: [],
+  variables: [],
+};
+export const exposureEvidencePublic = true;
+export const exposureEvidenceDataset: Dataset = {
+  isReal: true,
+  slug: "workplace-exposure-evidence",
+  map: { subject: "유해·위험요인", nature: "사례·현황" },
+  title: "작업환경 유해인자 노출평가 자료",
+  description:
+    "용접·도장·분체이동·연마의 문헌 시험값과 수식 추정값을 정리한 표 90개, 4,883행입니다. 가상 작업장의 환기·설비·동선을 바꿔 노출을 비교하는 시뮬레이션과 문헌 곡선 DEMO가 있습니다.",
+  category: "작업환경·건강",
+  format: "CSV",
+  kind: "statistics",
+  tags: [
+    "유해인자",
+    "노출평가",
+    "용접",
+    "도장",
+    "분체",
+    "연마",
+    "환기",
+    "시뮬레이션",
+  ],
+  updated: "2026-12-26",
   year: 2026,
   api: false,
   ai: false,
@@ -1178,6 +1249,9 @@ export function visibleDatasets(admin = false): Dataset[] {
     [ksco8TasksDataset, ksco8TasksPublic],
     [taskWordTraceDataset, taskWordTracePublic],
     [semsAirDataset, semsAirPublic],
+    [highwayDataset, highwayPublic],
+    [materialPpeDataset, materialPpePublic],
+    [exposureEvidenceDataset, exposureEvidencePublic],
   ] as const;
   const published = [
     lifeYearsDataset,

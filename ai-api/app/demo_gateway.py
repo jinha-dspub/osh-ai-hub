@@ -17,6 +17,7 @@ from app.oshmaster import register as register_oshmaster
 from app.public_ohs_readiness import register as register_public_ohs_readiness
 from app.safetybread_apps import register as register_safetybread_apps
 from app.sems_air import register as register_sems_air
+from app.static_packages import register as register_static_packages
 from app.support_programs import register as register_support_programs
 from app.voice import register
 
@@ -32,6 +33,7 @@ register_kosha_graphrag(app)
 register_kosha_context(app)
 register_safetybread_apps(app)
 register_sems_air(app)
+register_static_packages(app)
 
 
 @app.get("/demo")
