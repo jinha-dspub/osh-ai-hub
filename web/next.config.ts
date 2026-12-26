@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
+import { pausedDatasets } from "./lib/paused-datasets";
 const config: NextConfig = {
   poweredByHeader: false,
   skipTrailingSlashRedirect: true,
+  async redirects() {
+    return pausedDatasets.map((slug) => ({
+      source: `/datasets/${slug}/:path*`,
+      destination: "/datasets",
+      permanent: false,
+    }));
+  },
   async rewrites() {
     return [
       {

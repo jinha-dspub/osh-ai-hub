@@ -1,3 +1,4 @@
+import { pausedDatasets } from "@/lib/paused-datasets";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -168,24 +169,38 @@ export function DatasetArt({
     </div>
   );
 }
+export function PausedBadge() {
+  return <span className="badge">준비 중</span>;
+}
 export function DatasetCard({ dataset: d }: { dataset: Dataset }) {
+  const paused = pausedDatasets.includes(d.slug);
   return (
-    <article className="dataset-card">
-      <Link
-        href={`/datasets/${d.slug}`}
-        className="card-art-link"
-        tabIndex={-1}
-        aria-hidden="true"
-      >
-        <DatasetArt dataset={d} />
-      </Link>
+    <article className={`dataset-card${paused ? " is-paused" : ""}`}>
+      {paused ? (
+        <div className="card-art-link" aria-hidden="true">
+          <DatasetArt dataset={d} />
+        </div>
+      ) : (
+        <Link
+          href={`/datasets/${d.slug}`}
+          className="card-art-link"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <DatasetArt dataset={d} />
+        </Link>
+      )}
       <div className="dataset-card-body">
         <div className="card-meta">
           <span>{d.category}</span>
-          {d.kind === "guide" ? <span className="badge">공개 제작 양식</span> : d.kind === "design" ? <span className="badge">공개 디자인 키트</span> : d.isReal ? <span className="badge">실제 자료 · 검수 중</span> : <DemoBadge />}
+          {paused ? <PausedBadge /> : d.kind === "guide" ? <span className="badge">공개 제작 양식</span> : d.kind === "design" ? <span className="badge">공개 디자인 키트</span> : d.isReal ? <span className="badge">실제 자료 · 검수 중</span> : <DemoBadge />}
         </div>
         <h3>
-          <Link href={`/datasets/${d.slug}`}>{d.title}</Link>
+          {paused ? (
+            d.title
+          ) : (
+            <Link href={`/datasets/${d.slug}`}>{d.title}</Link>
+          )}
         </h3>
         <p>{d.description}</p>
         <div className="tags">
@@ -202,7 +217,7 @@ export function DatasetCard({ dataset: d }: { dataset: Dataset }) {
           <span>
             {d.api && <b>API</b>}
             {d.ai && <b>AI 학습</b>}
-            <ArrowUpRight size={16} />
+            {!paused && <ArrowUpRight size={16} />}
           </span>
         </div>
       </div>

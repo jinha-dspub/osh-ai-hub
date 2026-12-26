@@ -50,6 +50,8 @@ PACKAGES = {
         "env": "OSHV",
         "version": "1.0.0",
         "bucket": "osh-synonym-vocab-research",
+        # Owner closed downloads on 2026-12-26 until four sources' terms of use are confirmed.
+        "closed": True,
         # serving v1 = the 2026-10-06 handoff package copied by nas-put (172 files).
         "digest": "ee07444314b08f61038fdbb57e6b266a50f519e7b73f617c4dc382f6bc639b33",
     },
@@ -354,6 +356,11 @@ def dataset_download(slug: str, file_id: str):
     return {"url": f"{cfg['url']}/storage/v1{signed}&download={name}", "expires_in": 60}
 
 
+def check_open(slug: str):
+    if PACKAGES[slug].get("closed"):
+        raise HTTPException(403, "이용 조건을 확인하는 동안 받기를 닫았습니다.")
+
+
 def register(app):
     mounted = []
     for slug, spec in PACKAGES.items():
@@ -364,10 +371,12 @@ def register(app):
         def make(slug=slug):
             @app.get(prefix(slug) + "/api/downloads")
             def downloads():
+                check_open(slug)
                 return dataset_files(slug)
 
             @app.api_route(prefix(slug) + "/download/{file_id}", methods=["GET", "HEAD"])
             def download(file_id: str):
+                check_open(slug)
                 if not FILE_ID.match(file_id):
                     raise HTTPException(404, "등록된 파일이 아닙니다.")
                 link = dataset_download(slug, file_id)

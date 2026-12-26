@@ -3328,3 +3328,7 @@ tr:last-child td {
   font-size: 11px;
   color: #acb8c9;
 }
+
+/* Listed but not open: no link, and no hover that suggests one. */
+.dataset-card.is-paused, .dataset-card.is-paused:hover { transform: none; box-shadow: none; border-color: var(--line); }
+.dataset-card.is-paused h3 { color: var(--muted); }

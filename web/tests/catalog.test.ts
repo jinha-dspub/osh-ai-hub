@@ -259,3 +259,13 @@ describe("overview table and tags", () => {
     for (const [tag, n] of tagCounts(all)) expect(slugs([tag])).toHaveLength(n);
   });
 });
+
+describe("paused datasets", () => {
+  it("stay listed for visitors", async () => {
+    const { visibleDatasets } = await import("../lib/catalog");
+    const { pausedDatasets } = await import("../lib/paused-datasets");
+    const slugs = visibleDatasets(false).map((d) => d.slug);
+    expect(pausedDatasets).toHaveLength(5);
+    for (const slug of pausedDatasets) expect(slugs).toContain(slug);
+  });
+});

@@ -1,8 +1,11 @@
 import { test, expect } from "@playwright/test";
+import { pausedDatasets } from "../lib/paused-datasets";
 
 const slug = "ei-nhis-life-years-lost";
 const prefix = `/demo/${slug}/`;
 const backend = "http://127.0.0.1:8113";
+
+test.skip(pausedDatasets.includes(slug), "dataset page is paused");
 
 test("published guide, real calculator, files and input error states", async ({
   page,

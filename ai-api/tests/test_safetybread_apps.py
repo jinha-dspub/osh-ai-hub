@@ -118,6 +118,7 @@ def test_gateway_only(release, monkeypatch):
 
 
 def test_download_redirects_to_signed_url(tmp_path, monkeypatch):
+    monkeypatch.delitem(sb.PACKAGES[SLUG], "closed")
     manifest = {
         "version": "1.0.0",
         "verified": True,
@@ -251,3 +252,9 @@ def test_hazard_public_subset_leaves_raw_and_workbook_out():
     files = {p.relative_to(source).as_posix() for p in source.rglob("*") if p.is_file()}
     assert {"data/hazard_items.csv", "data/case_evidence.csv"} <= files
     assert not any(f.startswith(("raw/", "release/")) for f in files)
+
+
+def test_closed_dataset_gives_no_file():
+    c = TestClient(app)
+    for path in ("/download/full-zip", "/download/release-zip", "/api/downloads"):
+        assert c.get(PREFIX + path, headers=HEADERS, follow_redirects=False).status_code == 403

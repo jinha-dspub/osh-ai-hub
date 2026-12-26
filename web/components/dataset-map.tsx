@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { mapNatures, mapSubjects, type Dataset } from "@/lib/catalog";
-import { DatasetCard, DemoBadge } from "@/components/ui";
+import { pausedDatasets } from "@/lib/paused-datasets";
+import { DatasetCard, DemoBadge, PausedBadge } from "@/components/ui";
 import "./dataset-map.css";
 
 // Explicit roles: the phone layout sets display:block, which drops native table semantics.
@@ -45,8 +46,13 @@ export function DatasetMap({ datasets }: { datasets: Dataset[] }) {
                     {items.map((d) => (
                       <article className="map-item" key={d.slug}>
                         <h3>
-                          <Link href={`/datasets/${d.slug}`}>{d.title}</Link>
+                          {pausedDatasets.includes(d.slug) ? (
+                            d.title
+                          ) : (
+                            <Link href={`/datasets/${d.slug}`}>{d.title}</Link>
+                          )}
                         </h3>
+                        {pausedDatasets.includes(d.slug) && <PausedBadge />}
                         {!d.isReal && <DemoBadge />}
                         <p>{d.description}</p>
                         <div className="tags">
