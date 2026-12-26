@@ -9,7 +9,11 @@ import {
 } from "@/components/data-index";
 import "../../../../design/osh-family/osh-family.css";
 export const dynamic = "force-dynamic";
-export const metadata = { title: "KOSHA GUIDE 그래프 검색 자료" };
+export const metadata = { title: "KOSHA GUIDE 지침 자료" };
+
+// 2.0.0 (2026-12-26): 940 guides split into section → paragraph by rule from the owner's
+// paragraph file; opened at the owner's decision. Its files sit in the same bucket and manifest
+// as the 1.0.0 package. The search DEMO still reads 1.0.0 (658 guides).
 
 // Counts from the 1.0.0 handoff package (dataset.json, README.md, 2026-10-06) and the
 // serving release the gateway reads (ai-api/app/kosha_graphrag.py). Files stay on the NAS;
@@ -19,12 +23,28 @@ const TOOL = "/demo/kosha-guide-graphrag/";
 const DOWNLOAD = "/demo/kosha-guide-graphrag/download/";
 const downloads = [
   [
-    "전체 패키지 (zip)",
+    "섹션별 자료 2.0.0 전체 (zip)",
+    "sections-full-zip",
+    "지침 940편의 섹션·문단·AI용 청크(CSV·JSONL), 조문·지침·판례 연결표, 조문 본문, 표, 설명서. 약 51MB",
+  ],
+  [
+    "섹션 본문 (csv)",
+    "sections-csv",
+    "섹션 20,651행. 긴 본문은 Excel에서 잘릴 수 있어 전체 zip의 JSONL을 권합니다. 약 28MB",
+  ],
+  ["지침 목록 (csv)", "documents-csv", "지침 940행: 번호·연도·제목·분야·글의 출처"],
+  [
+    "조문별 지침·판례 (csv)",
+    "article-bridge-csv",
+    "법령 조문 949개마다 그 조문을 인용한 지침 번호와 판례 사건번호",
+  ],
+  [
+    "검색용 1.0.0 전체 패키지 (zip)",
     "full-zip",
     "청크 본문·임베딩 벡터·어휘 색인·BM25 색인 5종·개체 관계·법령 751건·점검 MVP 산출물·설명 문서 전부 (약 880MB를 압축)",
   ],
   [
-    "핵심 묶음 (zip)",
+    "검색용 1.0.0 핵심 묶음 (zip)",
     "release-zip",
     "청크 18,659·문서·제목 계층·개체 관계·법령 마크다운 751건 + 설명 문서. 약 14MB",
   ],
@@ -37,6 +57,44 @@ const preview = [
   ["E-94-2011 산업용 기계설비의 전기장치 설치에 관한 기술 기준", "전기안전", "200", "243"],
 ] as const;
 
+const sectionTables: readonly IndexTable[] = [
+  {
+    name: "지침 목록 (documents)",
+    size: "940행",
+    row: "지침 한 편: 지침번호·연도·제목·분야·글의 출처",
+    source: "2025 기술지원규정 PDF 1,040편(2026-01-30 공표분 포함) 가운데 940편",
+  },
+  {
+    name: "섹션 (sections)",
+    size: "20,651행",
+    row: "섹션 하나: 번호·제목·상위 섹션·본문/부록 구분·본문",
+    source: "문단에 적힌 자리(제목 경로)로 묶음",
+  },
+  {
+    name: "문단 (paragraphs)",
+    size: "135,742행",
+    row: "문단 하나: 소속 섹션·항목 기호·글",
+    source: "923편은 PDF 글자 추출, 17편은 문자 인식",
+  },
+  {
+    name: "AI용 청크 (chunks)",
+    size: "24,320행",
+    row: "섹션 안에서 문단을 약 1,000자까지 묶은 글과 제목 경로",
+    source: "규칙으로 묶음. 섹션 경계를 넘지 않음",
+  },
+  {
+    name: "지침→조문, 지침→지침 (links)",
+    size: "1,692행 · 1,035행",
+    row: "문단 하나가 인용한 법령 조문 또는 다른 지침",
+    source: "본문 언급을 규칙으로 찾음. 사람 검수 없음",
+  },
+  {
+    name: "조문별 지침·판례 (article_bridge)",
+    size: "949행",
+    row: "조문 하나를 인용한 지침 번호와 판례 사건번호",
+    source: "위 연결표와 산업안전 판례 169건, 1.0.0 본문의 조문 인용을 합침",
+  },
+];
 const indexTables: readonly IndexTable[] = [
   {
     name: "지침 본문 구간 (chunks.jsonl)",
@@ -103,9 +161,9 @@ const indexSources: readonly IndexSource[] = [
   {
     name: "한국산업안전보건공단 KOSHA GUIDE 안전보건기술지침",
     href: "https://www.kosha.or.kr/kosha/info/searchTechnicalGuidelines.do",
-    got: "수집일 기록 없음(가공 실행 2026-08-01). 지침 PDF 658건을 OCR한 본문. 원본 PDF(약 3GB)는 싣지 않음",
+    got: "수집일 기록 없음(가공 실행 2026-08-01). 1.0.0은 지침 PDF 658건을 OCR한 본문, 2.0.0은 940편의 문단 글. 원본 PDF는 싣지 않음",
     terms:
-      "미확인. 공공누리 유형과 재배포 조건을 원문 페이지에서 확인하지 못함 — 그래서 본문 파일은 내려받지 못하고 화면에 발췌만 보여 줌",
+      "자료 소유자가 이용 허락을 확인해 공개. 공공누리 유형은 원문 페이지에서 확인하지 못함",
   },
   {
     name: "국가법령정보센터 (법제처)",
@@ -135,11 +193,23 @@ export default async function KoshaGraphragPage() {
           ← 데이터 목록으로
         </Link>
         <header className="osh-section">
-          <span className="osh-badge">실제 자료 · 검토 중 · 1.0.0 (2026-10-06)</span>
-          <h1 className="osh-title">KOSHA GUIDE 그래프 검색 자료</h1>
+          <span className="osh-badge">실제 자료 · 2.0.0 (2026-12-26)</span>
+          <h1 className="osh-title">KOSHA GUIDE 지침 자료</h1>
           <p className="osh-copy">
-            한국산업안전보건공단의 안전보건기술지침(KOSHA GUIDE) 658건을 검색할 수
-            있게 가공한 자료입니다. 본문을 18,659구간으로 나누고, 낱말 색인과
+            한국산업안전보건공단의 안전보건기술지침(KOSHA GUIDE) 940편을 문서,
+            섹션, 문단으로 나눈 자료입니다. 섹션 경계를 지킨 AI용 청크와, 지침이
+            인용한 법령 조문·다른 지침, 같은 조문을 인용한 판례를 잇는 연결표가
+            함께 있습니다.
+          </p>
+          <p className="osh-copy">
+            <strong>
+              지침 940편 · 섹션 20,651 · 문단 135,742 · AI용 청크 24,320 ·
+              지침→조문 1,692 · 지침→지침 1,035
+            </strong>
+          </p>
+          <h2 className="osh-heading">검색 DEMO가 쓰는 1.0.0 자료</h2>
+          <p className="osh-copy">
+            검색 DEMO는 아직 지침 658건으로 만든 1.0.0 자료를 씁니다. 본문을 18,659구간으로 나누고, 낱말 색인과
             개념 색인, 지침에서 뽑은 개체 관계 그래프, 지침이 인용한 법령 조문
             원문, 조문을 인용한 판례 번호, 현장 용어→표준 용어 사전을 한 묶음으로
             연결했습니다. “아시바 위에서 작업할 때 난간은 어떻게 해야 하나?”처럼
@@ -152,11 +222,11 @@ export default async function KoshaGraphragPage() {
             </strong>
           </p>
           <div className="osh-actions">
-            <a className="osh-button" href={TOOL}>
-              KOSHA GUIDE 그래프 검색 →
-            </a>
-            <a className="osh-button osh-button--secondary" href="#download">
+            <a className="osh-button" href="#download">
               데이터 받기
+            </a>
+            <a className="osh-button osh-button--secondary" href={TOOL}>
+              KOSHA GUIDE 그래프 검색 →
             </a>
           </div>
           <p className="osh-help">
@@ -168,7 +238,7 @@ export default async function KoshaGraphragPage() {
         <section className="osh-section">
           <h2 className="osh-heading">미리보기</h2>
           <p className="osh-copy">
-            DEMO 미리보기 · 실제 자료 일부. 패키지가 공개용으로 고른 3행이며
+            DEMO 미리보기 · 1.0.0 실제 자료 일부. 패키지가 공개용으로 고른 3행이며
             지침 이름·분야·구간 수만 있습니다(본문 없음). 대표성을 주장하지
             않습니다.
           </p>
@@ -202,6 +272,13 @@ export default async function KoshaGraphragPage() {
             </table>
           </div>
         </section>
+
+        <DataIndex
+          lead="섹션별 자료 2.0.0에 든 표입니다. 섹션·문단·청크는 CSV와 JSONL이 함께 있고, 지침번호(guide_code)와 조문 키(entity_key)로 잇습니다."
+          tables={sectionTables}
+          sources={indexSources.slice(0, 3)}
+          note="표지·그림·그림 이름은 빠져 있고, 표는 1.0.0과 겹치는 595편만 따로 실었습니다. 위첨자가 풀린 수치(예: 10의 4제곱이 104)가 있으니 수치는 원문 PDF에서 확인하세요. 문자 인식한 17편은 잡음이 많습니다."
+        />
 
         <DataIndex
           lead="검색 화면이 읽는 파일은 아래와 같습니다. 패키지에는 이 밖에 Qwen3-Embedding-4B 임베딩 벡터(183MB), BM25 색인 변형 4개, 서술문 점검 MVP의 판정 규칙·참조 앱이 더 있으며 Hub 서비스는 그것들을 쓰지 않습니다."
@@ -246,7 +323,7 @@ export default async function KoshaGraphragPage() {
           <h2 className="osh-heading">데이터 받기</h2>
           <p className="osh-copy">
             버튼을 누르면 60초 동안 유효한 주소로 바로 내려받습니다. 파일의 SHA-256은
-            전체 패키지 안의 files.csv에 있습니다. 임베딩 벡터(Qwen3-Embedding-4B,
+            각 전체 zip 안의 files.csv에 있습니다. 1.0.0의 임베딩 벡터(Qwen3-Embedding-4B,
             18,659 × 2560 float32, 183MB)와 BM25·어휘 색인은 전체 패키지에 들어
             있습니다.
           </p>
@@ -285,7 +362,7 @@ export default async function KoshaGraphragPage() {
           <h2 className="osh-heading">이용 조건</h2>
           <p className="osh-copy">
             KOSHA GUIDE 본문은 자료 소유자가 이용 허락을 받았다고 확인해 2026-10-06
-            공개했습니다. 패키지의 ACCESS.md에는 재배포 조건이 ‘미확인’으로 남아
+            공개했고, 2026-12-26 섹션별 자료 2.0.0도 같은 결정으로 공개했습니다. 1.0.0 패키지의 ACCESS.md에는 재배포 조건이 ‘미확인’으로 남아
             있으니, 다시 배포할 때는 한국산업안전보건공단의 조건을 직접 확인하세요.
           </p>
           <p className="osh-copy">
@@ -296,7 +373,7 @@ export default async function KoshaGraphragPage() {
             4개였습니다.
           </p>
           <p className="osh-copy">
-            본문은 PDF를 문자 인식한 글이라 오자와 깨진 표·수식이 있습니다.
+            1.0.0 본문은 PDF를 문자 인식한 글이라 오자와 깨진 표·수식이 있습니다.
             지침의 제·개정 연도는 지침 이름에 있으며 현행 여부는 공단 누리집에서
             확인하세요.
           </p>
