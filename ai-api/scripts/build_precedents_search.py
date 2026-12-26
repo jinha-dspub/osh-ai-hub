@@ -15,7 +15,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-PACKAGE = "osh-precedents-upload/osh-precedents-1.0.0-full.zip"
+PACKAGE = "osh-precedents-upload/osh-precedents-1.0.1-full.zip"
 SECTIONED = "sectioned-v2"
 VOCAB = "kosha-guide-search-2.0.0/data/runtime/storage/통제어휘.db"
 # The free-text sentencing reason is left out: it is not shown and can carry a judge's name.

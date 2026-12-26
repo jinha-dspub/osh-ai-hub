@@ -16,7 +16,8 @@ import {
 export const dynamic = "force-dynamic";
 export const metadata = { title: "산업안전 판례 데이터" };
 
-// Counts from the 1.0.0 handoff package (dataset.json, README.md, reports/export_stats.json,
+// 1.0.1 removes judges' names left in two tables (ai-api/scripts/redact_precedents.py); counts
+// are unchanged from the 1.0.0 handoff package (dataset.json, README.md, reports/export_stats.json,
 // 2026-10-06). The search DEMO (ai-api/app/precedents.py, web/demo/osh-precedents) reads a local
 // release built from the same files; downloads are 60-second signed links from private object storage.
 const TOOL = "/demo/osh-precedents/";
@@ -133,7 +134,7 @@ export default async function PrecedentsPage() {
   if (!precedentsPublic && !(await isAdmin())) notFound();
   return (
     <DatasetPage
-      badge="실제 자료 · 1.0.0 (2026-10-06)"
+      badge="실제 자료 · 1.0.1 (2026-12-26)"
       title="산업안전 판례 데이터"
       intro={
         <>
@@ -226,8 +227,10 @@ export default async function PrecedentsPage() {
           규칙으로 찾아 515곳을 ‘[삭제: … 이름]’으로 바꿨습니다. 삭제 뒤 남은
           후보 26건은 ‘검사 결과’ 같은 일반 낱말이었고, 자료 소유자가 결과를
           육안으로 확인했습니다. Hub 배포본(v2)에서는 본문에 남아 있던 이름 표기
-          4종(대리인·변호사 이름 2, 법무법인명 2)을 추가로 지웠습니다. 회사·기관
-          이름은 그대로 있습니다.
+          4종(대리인·변호사 이름 2, 법무법인명 2)을 추가로 지웠습니다.
+          1.0.1(2026-12-26)에서는 조문별 판단 표와 선고형 표의 28칸에 남아 있던
+          판사·대법관 이름을 지웠습니다. 1.0.0을 받으셨다면 새 판본으로 바꿔
+          주세요. 회사·기관 이름은 그대로 있습니다.
         </p>
         <p className="osh-copy">
           원문에서 누락을 발견하면 자료 소개 문의처가 정해질 때까지 Hub
@@ -276,7 +279,7 @@ export default async function PrecedentsPage() {
           <>
             출처: 대법원 사법정보공개포털. 가공: 변재욱(연세대학교
             산업보건연구소). 인용: 윤진하·변재욱, 「산업안전 판례 데이터」
-            1.0.0, 연세대학교 산업보건연구소, 2026-10-06.
+            1.0.1, 연세대학교 산업보건연구소, 2026-12-26.
           </>
         }
       >

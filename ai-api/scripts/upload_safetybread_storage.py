@@ -43,7 +43,7 @@ SKIP_DIRS = {"__pycache__", "var", ".venv", "excel"}
 # Where the bytes come from: the serving release (판례 v2 has the owner's name removal), or
 # the handoff package for KOSHA (the serving folder is the screen's subset).
 SOURCES = {
-    "osh-precedents": sb.root("osh-precedents"),
+    "osh-precedents": sb.REPO / "opendata/osh-precedents",
     "osh-synonym-vocab": sb.root("osh-synonym-vocab"),
     "kosha-guide-graphrag": sb.NAS / "safetybread/processed/kosha-guide-graphrag-current",
     # Local package built by scripts/prepare_ksic.py (gitignored under opendata/).

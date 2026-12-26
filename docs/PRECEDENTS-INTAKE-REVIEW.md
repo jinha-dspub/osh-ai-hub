@@ -58,4 +58,4 @@ Hub 운영자 요청으로 `/demo/osh-precedents/`를 패키지 참조 앱에서
 - 자료: `ai-api/scripts/build_precedents_search.py`가 만든 `local_asset/osh-precedents-search-1.0.0/`. NAS가 없어도 동작한다. 다이제스트로 고정한다.
 - 검색: 낱말(BM25) + 의미(판결문 구간 벡터 4,632개). AI가 쓴 사건 카드·판시 요지는 검색과 AI 답변의 근거에 넣지 않고 ‘검수 전’으로 표시만 한다.
 - AI 답변: 고른 발췌(최대 6)와 현행 조문(최대 3)만 근거로 쓴다. 하루 한도와 방문자별 횟수는 KOSHA GUIDE 검색과 함께 쓴다.
-- **이름 삭제 누락 발견:** 공개 중인 표 `judgment_units.csv`의 `source_excerpt`와 `sentence_units.csv`의 `sentencing_reason`에 재판부 서명으로 보이는 이름 7개(약 17칸)가 남아 있다. 새 DEMO에는 나오지 않는다. 받기 파일은 고친 판본으로 바꿔야 한다.
+- **이름 삭제 누락과 1.0.1:** `judgment_units.csv`의 `source_excerpt` 18칸과 `sentence_units.csv`의 `sentencing_reason` 10칸에 재판부 서명의 이름 33개가 남아 있었다. 운영자 지시로 같은 날 지우고(`ai-api/scripts/redact_precedents.py`) 받기 파일을 1.0.1로 바꿨다. 이름을 지운 판결문에 없는 낱말이 이 두 칸에 하나도 남지 않은 것과, 전체 파일·zip 안에 그 이름이 없는 것을 확인했다. 나머지 값과 벡터는 1.0.0과 같다. 배포본 원본은 이제 `opendata/osh-precedents/`(NAS 아님)다. 패키지 `validate.py`의 실패 2건(구간 위치값, 벡터 입력 해시)은 1.0.0에도 있던 것이다.

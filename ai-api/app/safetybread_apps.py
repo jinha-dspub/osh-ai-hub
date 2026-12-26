@@ -39,11 +39,10 @@ PACKAGES = {
     "osh-precedents": {
         "title": "산업안전 판례 검색",
         "module": None,  # screen and API live in app.precedents
-        "version": "1.0.0",
+        # 1.0.1 = 1.0.0 without the judges' names left in two tables (scripts/redact_precedents.py).
+        "version": "1.0.1",
         "bucket": "osh-precedents-research",
-        # serving v2 = the 2026-10-06 handoff package with four remaining name strings removed
-        # on the owner's instruction (CHANGES-v2.md; 343 files).
-        "digest": "bece32593194a8fa5fc296525530fd4926c18c07d558a31cf79d11b5717c70b9",
+        "digest": None,
     },
     "osh-synonym-vocab": {
         "title": "산업안전 유사어휘 검색",

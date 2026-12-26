@@ -37,11 +37,11 @@ from app import support_programs_ai as shared
 PREFIX = "/demo/osh-precedents"
 REPO = Path(__file__).resolve().parents[2]
 ROOT = Path(
-    os.environ.get("PRECEDENTS_SEARCH_ROOT") or REPO / "local_asset/osh-precedents-search-1.0.0"
+    os.environ.get("PRECEDENTS_SEARCH_ROOT") or REPO / "local_asset/osh-precedents-search-1.0.1"
 )
 STATIC = Path(__file__).resolve().parents[1] / "static/osh-precedents"
 # sha256 of "\n".join(sorted(f"{name}\t{sha256}")) over the release, printed by the build script.
-DIGEST = "78a8e50f9226a023f168de3b841ed034a00735950a4407d63f6585d566c7aac2"
+DIGEST = "ba22544c105010715a896877f4a889ce1aefaddc768f5db10fc286c16d8a14aa"
 KINDS = ["형사", "민사", "행정"]
 INSTANCES = ["1심", "항소심(2심)", "상고심(3심)"]
 PAGE = 10
