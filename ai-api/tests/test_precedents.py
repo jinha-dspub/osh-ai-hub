@@ -20,6 +20,11 @@ CASES = [
     ("2098노2", "DEMO지방법원", "2098-03-02", "DEMO 산업안전보건법위반", "형사", "항소심(2심)"),
     ("2097가합3", "DEMO지방법원", "2097-03-02", "DEMO 손해배상(산)", "민사", "1심"),
 ]
+# Unrelated judgments, so that a word in two judgments is not "in most of them".
+OTHERS = [
+    (f"2096다{n}", "대법원", "2096-03-02", "DEMO 임금", "민사", "상고심(3심)") for n in range(5)
+]
+FILL = [(f"{c[0]}#0001", c[0], 1, "이유", "DEMO 임금 청구이다.") for c in OTHERS]
 CHUNKS = [
     ("2099도1#0001", "2099도1", 1, "주문", "상고를 기각한다."),
     (
@@ -48,13 +53,13 @@ def client(tmp_path, monkeypatch):
     write(
         root / "cases.csv",
         ["case_number", "court", "decision_date", "title", "case_kind", "instance", "source_url"],
-        [(*c, "https://portal.scourt.go.kr/DEMO") for c in CASES],
+        [(*c, "https://portal.scourt.go.kr/DEMO") for c in CASES + OTHERS],
     )
     write(root / "sections.csv", ["section_id", "section_name"], [])
     write(
         root / "chunks.csv",
         ["chunk_id", "case_number", "seq", "section_id", "section_std", "text"],
-        [(cid, case, seq, "", section, text) for cid, case, seq, section, text in CHUNKS],
+        [(cid, case, seq, "", section, text) for cid, case, seq, section, text in CHUNKS + FILL],
     )
     write(
         root / "case_article_links.csv",
@@ -100,9 +105,11 @@ def client(tmp_path, monkeypatch):
     write(
         root / "doc_vector_index.csv",
         ["row", "doc_id", "kind"],
-        [(i, c[0], "chunk") for i, c in enumerate(CHUNKS)] + [(4, "card:2099도1", "card")],
+        [(i, c[0], "chunk") for i, c in enumerate(CHUNKS)]
+        + [(4, "card:2099도1", "card")]
+        + [(5 + i, c[0], "chunk") for i, c in enumerate(FILL)],
     )
-    vectors = np.zeros((5, 2560), dtype=np.float32)
+    vectors = np.zeros((10, 2560), dtype=np.float32)
     vectors[np.arange(5), np.arange(5)] = 1
     np.save(root / "doc_vectors.f32.npy", vectors)
     db = sqlite3.connect(root / "vocab.db")
@@ -213,3 +220,24 @@ def test_page_is_served_with_and_without_the_trailing_slash(client, tmp_path, mo
     for path in (pr.PREFIX, pr.PREFIX + "/"):
         got = client.get(path, headers=HEADERS, follow_redirects=False)
         assert got.status_code == 200 and got.text == "DEMO page"
+
+
+def test_particles_share_one_weight_and_common_words_do_not_decide():
+    idx = object.__new__(pr.Judgments)
+    texts = [
+        "지게차를 운전하였다",
+        "사고가 사고를 사고로 사고는 사고의",
+        "사고가 났다",
+        *["사고가 났다"] * 9,
+        *["임금"] * 8,
+    ]
+    idx.folded = texts
+    idx.rows = [str(n) for n in range(20)]
+    idx.case_list = list("ABCDEFGHIJKLMNOPQRST")
+    idx.case_of = np.arange(20)
+    idx.dl = np.array([len(t) for t in texts], dtype=float)
+    idx.N, idx.avgdl, idx.vocab = 20, float(idx.dl.mean()), {}
+    groups, _ = idx.terms_of("지게차가 사고")
+    assert groups == [["지게차"], ["사고"]]
+    assert idx.rank(groups, None, set(idx.case_list))[0][0] == "A"
+    assert idx.rank([["폭염"]], None, set(idx.case_list)) == []

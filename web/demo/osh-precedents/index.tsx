@@ -67,6 +67,7 @@ type Search = {
   semantic: "on" | "down";
   highlight: string[];
   expansion: { from: string; to: string; kind: string }[];
+  missing: string[];
   results: Result[];
   laws: Law[];
   links: Link[];
@@ -164,8 +165,12 @@ function App() {
   const [error, setError] = useState("");
   const [picked, setPicked] = useState<string[]>([]);
   const [pickedLaws, setPickedLaws] = useState<string[]>([]);
-  const [open, setOpen] = useState<Record<string, Chunk | "loading" | undefined>>({});
-  const [lawOpen, setLawOpen] = useState<Record<string, Law | "loading" | undefined>>({});
+  const [open, setOpen] = useState<
+    Record<string, Chunk | "loading" | undefined>
+  >({});
+  const [lawOpen, setLawOpen] = useState<
+    Record<string, Law | "loading" | undefined>
+  >({});
   const [question, setQuestion] = useState(first.q);
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [asking, setAsking] = useState(false);
@@ -178,7 +183,13 @@ function App() {
       .catch(() => setStatus(null));
   }, []);
 
-  async function run(query: string, k: string, inst: string, page: number, push = true) {
+  async function run(
+    query: string,
+    k: string,
+    inst: string,
+    page: number,
+    push = true,
+  ) {
     const trimmed = query.trim();
     if (!trimmed) {
       setError("검색어를 적어 주세요.");
@@ -310,15 +321,20 @@ function App() {
           <section className="osh-intro">
             <h1 className="osh-title">산업안전 판례 검색</h1>
             <p className="osh-copy">
-              산업안전보건법 위반, 업무상과실치사상, 산재 손해배상 등 공개 판결문{" "}
-              {status ? status.cases : 169}건
-              {status ? `(${status.years[0]}~${status.years[1]}년 선고)` : ""}을 현장 말로
-              검색합니다. 판결마다 인용한 법령 조문과 원심·참조 판례를 함께 보여 줍니다. 원하면
-              선택한 판결문 발췌와 조문만 근거로 AI(Claude)가 짧게 답합니다.
+              산업안전보건법 위반, 업무상과실치사상, 산재 손해배상 등 공개
+              판결문 {status ? status.cases : 169}건
+              {status ? `(${status.years[0]}~${status.years[1]}년 선고)` : ""}을
+              현장 말로 검색합니다. 판결마다 인용한 법령 조문과 원심·참조 판례를
+              함께 보여 줍니다. 원하면 선택한 판결문 발췌와 조문만 근거로
+              AI(Claude)가 짧게 답합니다.
             </p>
           </section>
 
-          <form className="osh-panel kg-search pc-search" role="search" onSubmit={submit}>
+          <form
+            className="osh-panel kg-search pc-search"
+            role="search"
+            onSubmit={submit}
+          >
             <label className="osh-field kg-grow">
               <span className="osh-label">검색어 또는 사건번호</span>
               <input
@@ -387,8 +403,8 @@ function App() {
             <div className="kg-layout" ref={resultsRef}>
               <div className="kg-results">
                 <p className="osh-copy kg-summary" aria-live="polite">
-                  “{data.query}”에 맞는 판결 <strong>{data.total}</strong>건을 관련도순으로 보여
-                  줍니다
+                  “{data.query}”에 맞는 판결 <strong>{data.total}</strong>건을
+                  관련도순으로 보여 줍니다
                   {data.kind || data.instance
                     ? ` (${[data.kind, data.instance].filter(Boolean).join(" · ")})`
                     : ""}
@@ -399,7 +415,7 @@ function App() {
                   {data.expansion.length > 0 && (
                     <>
                       {" "}
-                      표준 용어로도 찾았습니다:{" "}
+                      이런 말로도 찾았습니다:{" "}
                       {data.expansion.map((x) => (
                         <span className="kg-expand" key={`${x.from}-${x.to}`}>
                           {x.from} → {x.to}
@@ -408,23 +424,38 @@ function App() {
                       ))}
                     </>
                   )}
+                  {data.missing.length > 0 && (
+                    <>
+                      {" "}
+                      판결문 169건에 없는 말:{" "}
+                      {data.missing.map((word) => `‘${word}’`).join(", ")}
+                    </>
+                  )}
                 </p>
 
                 {data.results.length === 0 ? (
                   <p className="osh-note">
-                    맞는 판결이 없습니다. 다른 말로 바꾸거나 종류·심급을 ‘전체’로 해 보세요.
+                    맞는 판결이 없습니다. 다른 말로 바꾸거나 종류·심급을
+                    ‘전체’로 해 보세요.
                   </p>
                 ) : (
                   <>
-                    <section className="osh-card kg-ai" aria-labelledby="ai-title">
+                    <section
+                      className="osh-card kg-ai"
+                      aria-labelledby="ai-title"
+                    >
                       <h2 className="osh-card-title" id="ai-title">
-                        AI 답변 <span className="osh-badge">Claude · 선택한 근거만</span>
+                        AI 답변{" "}
+                        <span className="osh-badge">
+                          Claude · 선택한 근거만
+                        </span>
                       </h2>
                       <p className="osh-help">
-                        체크한 판결문 발췌(최대 {MAX_CHUNKS}개)와 조문(최대 {MAX_LAWS}개)만 읽고
-                        답합니다. 문장마다 근거 번호가 붙고, 근거가 확인되지 않는 문장은 표시하지
-                        않습니다. 질문은 저장하지 않으며 하루 이용 한도가 있습니다. 법률 자문이
-                        아닌 자료 요약입니다.
+                        체크한 판결문 발췌(최대 {MAX_CHUNKS}개)와 조문(최대{" "}
+                        {MAX_LAWS}개)만 읽고 답합니다. 문장마다 근거 번호가
+                        붙고, 근거가 확인되지 않는 문장은 표시하지 않습니다.
+                        질문은 저장하지 않으며 하루 이용 한도가 있습니다. 법률
+                        자문이 아닌 자료 요약입니다.
                       </p>
                       <div className="kg-ask">
                         <label className="osh-field kg-grow">
@@ -440,10 +471,16 @@ function App() {
                           <button
                             type="button"
                             className="osh-button"
-                            disabled={asking || !picked.length || question.trim().length < 2}
+                            disabled={
+                              asking ||
+                              !picked.length ||
+                              question.trim().length < 2
+                            }
                             onClick={() => void ask()}
                           >
-                            {asking ? "답변 만드는 중…" : `발췌 ${picked.length}개로 답변`}
+                            {asking
+                              ? "답변 만드는 중…"
+                              : `발췌 ${picked.length}개로 답변`}
                           </button>
                         </div>
                       </div>
@@ -477,16 +514,21 @@ function App() {
                           {answer.insufficient && (
                             <p className="osh-note">
                               선택한 자료만으로는 충분히 답하지 못했습니다.
-                              {answer.note ? ` ${answer.note}` : ""} 발췌나 조문을 바꿔 보세요.
+                              {answer.note ? ` ${answer.note}` : ""} 발췌나
+                              조문을 바꿔 보세요.
                             </p>
                           )}
                           {answer.dropped > 0 && (
                             <p className="osh-help">
-                              근거가 확인되지 않은 문장 {answer.dropped}개는 표시하지 않았습니다.
+                              근거가 확인되지 않은 문장 {answer.dropped}개는
+                              표시하지 않았습니다.
                             </p>
                           )}
                           <p className="osh-help">
-                            근거: {Object.keys(answer.sources).map(sourceLabel).join(" · ")}
+                            근거:{" "}
+                            {Object.keys(answer.sources)
+                              .map(sourceLabel)
+                              .join(" · ")}
                           </p>
                         </div>
                       )}
@@ -501,10 +543,15 @@ function App() {
                           words={words}
                           detail={open[r.case_number]}
                           picked={picked}
-                          onPick={(id) => setPicked((p) => toggled(p, id, MAX_CHUNKS))}
+                          onPick={(id) =>
+                            setPicked((p) => toggled(p, id, MAX_CHUNKS))
+                          }
                           onShow={(id) => void show(r.case_number, id)}
                           onClose={() =>
-                            setOpen((o) => ({ ...o, [r.case_number]: undefined }))
+                            setOpen((o) => ({
+                              ...o,
+                              [r.case_number]: undefined,
+                            }))
                           }
                           onCase={searchFor}
                         />
@@ -514,13 +561,21 @@ function App() {
                 )}
 
                 {data.pages > 1 && (
-                  <nav className="osh-actions kg-pager" aria-label="결과 페이지">
+                  <nav
+                    className="osh-actions kg-pager"
+                    aria-label="결과 페이지"
+                  >
                     <button
                       type="button"
                       className="osh-button osh-button--secondary"
                       disabled={data.page <= 1 || loading}
                       onClick={() =>
-                        void run(data.query, data.kind, data.instance, data.page - 1)
+                        void run(
+                          data.query,
+                          data.kind,
+                          data.instance,
+                          data.page - 1,
+                        )
                       }
                     >
                       ← 이전
@@ -533,7 +588,12 @@ function App() {
                       className="osh-button osh-button--secondary"
                       disabled={data.page >= data.pages || loading}
                       onClick={() =>
-                        void run(data.query, data.kind, data.instance, data.page + 1)
+                        void run(
+                          data.query,
+                          data.kind,
+                          data.instance,
+                          data.page + 1,
+                        )
                       }
                     >
                       다음 →
@@ -546,11 +606,14 @@ function App() {
                 <section className="osh-card">
                   <h2 className="osh-card-title">관련 법령 조문</h2>
                   <p className="osh-help">
-                    위쪽 판결들이 많이 인용한 조문의 현행 본문입니다. 판결 당시 조문과 다를 수
-                    있습니다. 체크하면 AI 답변의 근거에 들어갑니다.
+                    위쪽 판결들이 많이 인용한 조문의 현행 본문입니다. 판결 당시
+                    조문과 다를 수 있습니다. 체크하면 AI 답변의 근거에
+                    들어갑니다.
                   </p>
                   {data.laws.length === 0 ? (
-                    <p className="osh-help">본문을 볼 수 있는 조문이 없습니다.</p>
+                    <p className="osh-help">
+                      본문을 볼 수 있는 조문이 없습니다.
+                    </p>
                   ) : (
                     <ul className="kg-laws">
                       {data.laws.map((l) => {
@@ -563,10 +626,13 @@ function App() {
                                 type="checkbox"
                                 checked={pickedLaws.includes(l.key)}
                                 disabled={
-                                  !pickedLaws.includes(l.key) && pickedLaws.length >= MAX_LAWS
+                                  !pickedLaws.includes(l.key) &&
+                                  pickedLaws.length >= MAX_LAWS
                                 }
                                 onChange={() =>
-                                  setPickedLaws((p) => toggled(p, l.key, MAX_LAWS))
+                                  setPickedLaws((p) =>
+                                    toggled(p, l.key, MAX_LAWS),
+                                  )
                                 }
                               />
                               <strong>
@@ -575,7 +641,9 @@ function App() {
                             </label>
                             <p className="osh-help">
                               {l.title} · 이 결과의 판결 {l.cited}건이 인용
-                              {l.guides ? ` · KOSHA GUIDE ${l.guides}편이 인용` : ""}
+                              {l.guides
+                                ? ` · KOSHA GUIDE ${l.guides}편이 인용`
+                                : ""}
                             </p>
                             <p className="kg-excerpt">
                               {full
@@ -593,14 +661,16 @@ function App() {
                                   ? "조문 접기"
                                   : "조문 전체 보기"}
                             </button>
-                            {full?.guide_codes && full.guide_codes.length > 0 && (
-                              <p className="osh-help">
-                                이 조문을 인용한 KOSHA GUIDE: {full.guide_codes.join(", ")}
-                                {l.guides > full.guide_codes.length
-                                  ? ` 외 ${l.guides - full.guide_codes.length}편`
-                                  : ""}
-                              </p>
-                            )}
+                            {full?.guide_codes &&
+                              full.guide_codes.length > 0 && (
+                                <p className="osh-help">
+                                  이 조문을 인용한 KOSHA GUIDE:{" "}
+                                  {full.guide_codes.join(", ")}
+                                  {l.guides > full.guide_codes.length
+                                    ? ` 외 ${l.guides - full.guide_codes.length}편`
+                                    : ""}
+                                </p>
+                              )}
                           </li>
                         );
                       })}
@@ -611,8 +681,8 @@ function App() {
                 <section className="osh-card">
                   <h2 className="osh-card-title">이어지는 판례</h2>
                   <p className="osh-help">
-                    결과 판결의 원심(1·2심)과, 판결문이 인용한 판례입니다. 파란 사건번호는 이
-                    자료에 있어 바로 열립니다.
+                    결과 판결의 원심(1·2심)과, 판결문이 인용한 판례입니다. 파란
+                    사건번호는 이 자료에 있어 바로 열립니다.
                   </p>
                   <Links links={data.links} onCase={searchFor} withSource />
                 </section>
@@ -624,22 +694,24 @@ function App() {
             <h2 className="osh-heading">알아 둘 것</h2>
             <ul className="osh-copy">
               <li>
-                대법원 사법정보공개포털의 공개 판결문 일부입니다. 산업안전 판례 전체가 아니므로
-                건수로 경향을 판단하지 마세요.
+                대법원 사법정보공개포털의 공개 판결문 일부입니다. 산업안전 판례
+                전체가 아니므로 건수로 경향을 판단하지 마세요.
               </li>
               <li>
-                발췌에는 당사자의 주장이나 원심 판단을 옮긴 부분도 있습니다. 앞뒤 구간과 원문을
-                함께 확인하세요.
+                발췌에는 당사자의 주장이나 원심 판단을 옮긴 부분도 있습니다.
+                앞뒤 구간과 원문을 함께 확인하세요.
               </li>
               <li>
-                ‘AI 사건 요약’과 ‘AI가 정리한 판단 요지’는 사람이 검수하지 않았습니다. 검색과 AI
-                답변의 근거로 쓰지 않습니다.
+                ‘AI 사건 요약’과 ‘AI가 정리한 판단 요지’는 사람이 검수하지
+                않았습니다. 검색과 AI 답변의 근거로 쓰지 않습니다.
               </li>
-              <li>AI 답변은 선택한 발췌와 조문의 요약이며 법률 자문이 아닙니다.</li>
+              <li>
+                AI 답변은 선택한 발췌와 조문의 요약이며 법률 자문이 아닙니다.
+              </li>
             </ul>
             <p className="osh-help">
-              자료: 산업안전 판례 데이터 1.0.1 (연세대학교 산업보건연구소, 2026-12-26) · 화면{" "}
-              {__KG_BUILD__}
+              자료: 산업안전 판례 데이터 1.0.1 (연세대학교 산업보건연구소,
+              2026-12-26) · 화면 {__KG_BUILD__}
             </p>
           </section>
         </div>
@@ -664,7 +736,8 @@ function Links({
   onCase: (n: string) => void;
   withSource?: boolean;
 }) {
-  if (!links.length) return <p className="osh-help">이어지는 판례가 없습니다.</p>;
+  if (!links.length)
+    return <p className="osh-help">이어지는 판례가 없습니다.</p>;
   return (
     <ul className="pc-links">
       {links.map((l) => (
@@ -672,7 +745,11 @@ function Links({
           {withSource && <span className="osh-help">{l.source}의 </span>}
           <span className="kg-rel">{l.relation}</span>{" "}
           {l.linked ? (
-            <button type="button" className="kg-chip" onClick={() => onCase(l.target)}>
+            <button
+              type="button"
+              className="kg-chip"
+              onClick={() => onCase(l.target)}
+            >
               {l.target}
             </button>
           ) : (
@@ -723,7 +800,11 @@ function ResultItem({
     </label>
   );
   return (
-    <li className="osh-card kg-result" id={`case-${r.case_number}`} tabIndex={-1}>
+    <li
+      className="osh-card kg-result"
+      id={`case-${r.case_number}`}
+      tabIndex={-1}
+    >
       <div className="kg-result-head">
         <span className="kg-n">{n}</span>
         <div className="kg-grow">
@@ -731,18 +812,21 @@ function ResultItem({
             {r.court} {r.case_number}
           </h3>
           <p className="osh-help">
-            <span className="osh-badge">{r.kind}</span> {r.instance} · {r.date} 선고 · {r.title}
+            <span className="osh-badge">{r.kind}</span> {r.instance} · {r.date}{" "}
+            선고 · {r.title}
           </p>
         </div>
         {pickBox(r.chunk_id, "AI 근거")}
       </div>
       {r.summary && (
         <p className="pc-summary">
-          <span className="osh-badge">AI 사건 요약 · 검수 전</span> {r.summary.text}
+          <span className="osh-badge">AI 사건 요약 · 검수 전</span>{" "}
+          {r.summary.text}
         </p>
       )}
       <p className="kg-snippet">
-        <strong>[{r.section}]</strong> <Highlight text={r.snippet} words={words} />
+        <strong>[{r.section}]</strong>{" "}
+        <Highlight text={r.snippet} words={words} />
       </p>
       {r.more.length > 0 && (
         <p className="osh-help">
@@ -760,7 +844,9 @@ function ResultItem({
         </p>
       )}
       {r.laws.length > 0 && (
-        <p className="osh-help">인용 조문: {r.laws.map((l) => l.name).join(" · ")}</p>
+        <p className="osh-help">
+          인용 조문: {r.laws.map((l) => l.name).join(" · ")}
+        </p>
       )}
       <div className="osh-actions">
         <button
@@ -769,10 +855,19 @@ function ResultItem({
           aria-expanded={Boolean(full)}
           onClick={() => (detail ? onClose() : onShow(r.chunk_id))}
         >
-          {detail === "loading" ? "불러오는 중…" : full ? "판결문 닫기" : "판결문 펼치기"}
+          {detail === "loading"
+            ? "불러오는 중…"
+            : full
+              ? "판결문 닫기"
+              : "판결문 펼치기"}
         </button>
         {r.source_url && (
-          <a className="osh-link" href={r.source_url} target="_blank" rel="noreferrer">
+          <a
+            className="osh-link"
+            href={r.source_url}
+            target="_blank"
+            rel="noreferrer"
+          >
             법원 원문 보기 ↗
           </a>
         )}
