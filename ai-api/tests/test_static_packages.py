@@ -19,8 +19,9 @@ FILES = {
     },
     "workplace-exposure-web": {
         "web/index.html": b"<!doctype html>",
-        "web/anylogic.html": b'<a href="models/flow.zip" download>x</a><details id="modelHelp">',
-        "web/models/flow.zip": b"PK",
+        "web/simulation/index.html": b"<!doctype html>",
+        "web/simulation/anylogic.html": b'<a href="models/flow.zip" download>x</a><details id="modelHelp">',
+        "web/simulation/models/flow.zip": b"PK",
         "server.py": b"DEMO",
     },
 }
@@ -72,7 +73,7 @@ def test_entry_and_policy(client):
         HW + "/data/crashes.csv",
         HW + "/%2e%2e/%2e%2e/data/crashes.csv",
         HW + "/files.csv",
-        EXP + "/models/flow.zip",
+        EXP + "/simulation/models/flow.zip",
         EXP + "/server.py",
     ],
 )
@@ -81,12 +82,23 @@ def test_everything_else_is_missing(client, path):
 
 
 def test_models_hidden_and_key(client, monkeypatch):
-    page = client.get(EXP + "/anylogic.html").text
+    page = client.get(EXP + "/simulation/anylogic.html").text
     assert " download>" not in page and '<details id="modelHelp" hidden>' in page
     monkeypatch.setenv("VWORLD_KEY", '";alert(1)//')
     assert client.get(HW + "/vworld_key.js").text == 'window.VWORLD_KEY="";'
     monkeypatch.setenv("VWORLD_KEY", "DEMO-KEY-1")
     assert client.get(HW + "/vworld_key.js").text == 'window.VWORLD_KEY="DEMO-KEY-1";'
+
+
+def test_addresses_of_the_previous_exposure_screens_still_work(client):
+    for old, new in {
+        "curves.html": "index.html#curves",
+        "anylogic.html": "simulation/anylogic.html",
+    }.items():
+        response = client.get(f"{EXP}/{old}")
+        assert response.status_code == 307
+        assert response.headers["location"] == f"{EXP}/{new}"
+        assert client.get(response.headers["location"].split("#")[0]).status_code == 200
 
 
 def test_changed_file_or_listing_is_not_served(client, tmp_path):

@@ -1,11 +1,11 @@
 """Finished static DEMO screens of delivered packages, served from opendata/<package>/ as is.
 
-Three 2026-12-26 handoffs ship a complete static app next to their data:
+Three handoffs ship a complete static app next to their data:
 
 - highway-crash-weather-traffic: satellite map and risk calculator (demo/web/)
 - osh-material-ppe-images: 기인물·보호구 image browser (demo/)
-- workplace-exposure-web: four-hall exposure simulation (web/), without its Django server, so the
-  per-layout AnyLogic ZIP is not offered
+- workplace-exposure-web: weather, curve and exposure tables with the four-hall simulation (web/ of
+  the OSH MASTER kit, listed by scripts/prepare_exposure.py)
 
 Only files listed in the package's files.csv under that one folder and with a web file type are
 served, each checked against its listed SHA-256; files.csv itself is pinned here. Raw data, tables
@@ -80,11 +80,16 @@ PACKAGES = {
     },
     "workplace-exposure-web": {
         "folder": "web/",
-        "files_sha256": "e7feab06a82decd5612777a7ec6eb105c03bb4d4ddb05984f903d6008ca6d814",
+        # Addresses of the 1.10 screens, still linked from elsewhere.
+        "moved": {
+            "curves.html": "index.html#curves",
+            "anylogic.html": "simulation/anylogic.html",
+        },
+        "files_sha256": "6d05a3f4a2449f309ad901ff339809bd274d985497d24a98ee0000999457f5da",
         "csp": SELF,
     },
 }
-# Same edit as the package's own server.py makes for viewers without model permission.
+# The model ZIPs are not served (redistribution unconfirmed), so their buttons are hidden.
 ANYLOGIC = (
     (" download>", " hidden>"),
     (
@@ -133,7 +138,7 @@ def read(slug: str, name: str):
         raise HTTPException(
             503, "DEMO 파일을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."
         ) from None
-    if slug == "workplace-exposure-web" and name == "anylogic.html":
+    if slug == "workplace-exposure-web" and name == "simulation/anylogic.html":
         text = content.decode()
         for old, new in ANYLOGIC:
             text = text.replace(old, new)
@@ -180,6 +185,9 @@ def register(app):
 
         @app.api_route(prefix(slug) + "/{name:path}", methods=["GET", "HEAD"])
         def file(name: str, request: Request):
+            moved = PACKAGES[slug].get("moved", {}).get(name)
+            if moved:
+                return RedirectResponse(f"{prefix(slug)}/{moved}", status_code=307)
             return serve(slug, name, request)
 
     for slug in PACKAGES:

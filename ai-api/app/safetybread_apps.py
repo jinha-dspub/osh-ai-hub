@@ -172,9 +172,9 @@ PACKAGES = {
         "digest": None,
     },
     "workplace-exposure-evidence": {
-        "title": "작업환경 유해인자 노출평가 자료",
+        "title": "OSH MASTER 네 직종 작업환경 노출자료",
         "module": None,
-        "version": "1.10.0-draft.7",
+        "version": "2.4.1",
         "bucket": "workplace-exposure-research",
         "digest": None,
     },

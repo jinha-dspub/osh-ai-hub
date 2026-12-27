@@ -43,3 +43,14 @@
 1. 연구책임자·문의처·원자료 이용 조건 확인.
 2. 이미지 DEMO의 가상 받기 버튼 정리, 얼굴 사진 처리.
 3. 브이월드 키 발급.
+
+## 노출평가 2.4.1로 교체 (2026-12-27)
+
+Hub 운영자가 홈 폴더로 준 `OSH-MASTER-2.4.1-opendata-kit-1.2.zip`(SHA-256 `ef36ea8aca413011…`)으로 1.10.0-draft.7을 교체했다. 위 표와 확인 내용 중 노출평가 부분은 이전 판 기록이다.
+
+- `scripts/prepare_exposure.py <zip>`이 `SHA256SUMS`를 대조하며 `opendata/workplace-exposure-evidence/`와 `opendata/workplace-exposure-web/`를 만든다. 받은 웹 폴더에는 `files.csv`가 없어 이 스크립트가 만들고, 그 해시를 `static_packages.py`에 고정한다.
+- 확인: `SHA256SUMS` 전체 일치, 패키지의 `validate.py` 통과(31개 표, 계산표 8개 재계산 일치).
+- 표 구성이 90개에서 31개로 새로 짜였다. 이전 엑셀 2개, `웹측정58`, `근거목록`은 새 판에 없다.
+- DEMO 첫 화면은 자료 조회(`index.html`)이고 시뮬레이션은 `simulation/`에 있다. 이전 주소 `curves.html`과 `anylogic.html`은 새 화면으로 보낸다. 웹의 표시는 2.4.0이며 제작자가 그대로 둔 것이다.
+- AnyLogic 모델 zip은 계속 막는다. 원자료 시간 CSV(`reproduction/`)와 통합 ZIP은 받기에 넣지 않는다.
+- 패키지는 여전히 외부 공개 승인과 웹 전용 계수의 재배포 권리가 미확인이라고 적는다(`web/access.txt`). 2026-12-26 공개 결정에 따라 같은 범위로 유지했다.

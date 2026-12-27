@@ -126,12 +126,13 @@ SPLIT = {
     "workplace-exposure-evidence": {
         "zips": {"dataset-zip": ("dataset", ("",), ())},
         "files": {
-            "workbook": "release/네직종_문헌과_연속추정_1.10.xlsx",
-            "conditional-workbook": "release/조건부_절대값_대조.xlsx",
+            "workbook": "release/OSH-MASTER-2.4.1.xlsx",
+            "literature": "data/직종문헌.csv",
+            "osha-exposure": "data/노출통계.csv",
             "series": "data/계열.csv",
             "estimates": "data/구간추정.csv",
-            "measurements": "data/웹측정58.csv",
-            "sources": "data/근거목록.csv",
+            "weather-monthly": "data/기상월별2025.csv",
+            "sources": "data/출처와이용조건.csv",
             "data-dictionary": "data_dictionary.csv",
         },
     },
